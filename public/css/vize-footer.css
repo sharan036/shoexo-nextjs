@@ -1,0 +1,79 @@
+/* Vize-inspired layered footer, using Shoexo's existing typography and palette. */
+.shoexo-vize-footer {
+  --vize-ink:#252e38; --vize-muted:#665e56; --vize-line:#ded7cd;
+  --vize-ease:cubic-bezier(.16,1,.3,1);
+  padding:clamp(40px,5vw,74px) 0 12px;
+  background:radial-gradient(ellipse at 50% 100%,#e5ded4 0%,#f1ede7 58%,#f7f5f1 100%);
+  color:var(--vize-ink);
+  overflow:clip;
+}
+.shoexo-vize-shell {
+  background:#eae5dd; border:1px solid var(--vize-line);
+  border-radius:clamp(20px,3vw,42px); padding:7px;
+  box-shadow:0 8px 30px #40352a0b;
+}
+.shoexo-vize-card {
+  background:#fff; border:1px solid #ffffffc9;
+  border-radius:clamp(15px,2.5vw,34px);
+  padding:clamp(22px,3.4vw,46px);
+  box-shadow:0 4px 14px #40352a0c;
+}
+.shoexo-vize-grid {
+  display:grid; grid-template-columns:minmax(0,1.13fr) minmax(0,.72fr) minmax(0,.94fr) minmax(0,1.3fr);
+  gap:clamp(20px,3vw,42px);
+  align-items:start;
+}
+.shoexo-vize-grid > * {min-width:0;}
+.shoexo-vize-logo {display:inline-flex; align-items:center; margin-bottom:20px;}
+.shoexo-vize-logo img {display:block; width:158px; max-width:100%; height:auto;}
+.shoexo-vize-tagline {font-size:15px; font-weight:600; color:var(--vize-ink); margin:0 0 14px;}
+.shoexo-vize-brand address {font-style:normal; margin:0;}
+.shoexo-vize-brand address p {font-size:13px; color:var(--vize-muted); line-height:1.6; margin:0; overflow-wrap:anywhere;}
+.shoexo-vize-brand address p + p {padding-top:14px; margin-top:14px; border-top:1px solid #e9e4dd;}
+.shoexo-vize-grid h2 {font:600 14px/1.4 var(--default-font); color:var(--vize-muted); margin:0 0 16px;}
+.shoexo-vize-links ul {list-style:none; padding:0; margin:0; display:grid; gap:3px;}
+.shoexo-vize-links a {display:inline-block; color:var(--vize-ink); font-size:14px; line-height:1.5; padding:5px 0; font-weight:500; transition:color .25s,transform .35s var(--vize-ease);}
+.shoexo-vize-links a:hover {color:#8c6547; transform:translateX(3px);}
+.shoexo-vize-newsletter > p:not(.shoexo-vize-status) {color:var(--vize-muted); font-size:13px; line-height:1.55; margin:0 0 16px;}
+.shoexo-vize-newsletter form {display:flex; flex-direction:column; gap:8px; margin:0;}
+.shoexo-vize-newsletter input {width:100%; min-width:0; height:46px; border:1px solid #ded7cd; border-radius:12px; padding:0 12px; background:#faf8f5; color:var(--vize-ink); font:400 13px var(--default-font);}
+.shoexo-vize-newsletter button {display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:46px; border:0; border-radius:12px; padding:10px 14px; color:white; background:#252e38; font:600 14px var(--default-font); cursor:pointer; transition:background .3s;}
+.shoexo-vize-newsletter button svg {transition:transform .4s var(--vize-ease);}
+.shoexo-vize-newsletter button:hover {background:#69513d;}
+.shoexo-vize-newsletter button:hover svg {transform:translateX(4px);}
+.shoexo-vize-status {color:#69513d; font-size:12px; line-height:1.5; margin:8px 0 0;}
+.shoexo-vize-status:empty {display:none;}
+.shoexo-vize-payments {display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin-top:20px;}
+.shoexo-vize-payments img {display:block; width:39px; height:27px; object-fit:contain; border-radius:4px; box-shadow:0 1px 3px #252e3815;}
+.shoexo-vize-legal {display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; padding:20px clamp(16px,3vw,42px); font-size:13px; line-height:1.5; color:var(--vize-muted);}
+.shoexo-vize-legal p {margin:0;}
+.shoexo-vize-legal nav {display:flex; flex-wrap:wrap; gap:10px 0; align-items:center;}
+.shoexo-vize-legal a {color:inherit; transition:color .25s;}
+.shoexo-vize-legal a + a {border-left:1px solid #bfb5a8; padding-left:16px; margin-left:16px;}
+.shoexo-vize-legal a:hover {color:var(--vize-ink);}
+.shoexo-vize-footer :is(a,button,input):focus-visible {outline:2px solid #8d6c4c; outline-offset:3px;}
+.shoexo-vize-sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
+.shoexo-vize-wordmark {position:relative; width:100%; margin:0 auto; user-select:none; pointer-events:none;}
+.shoexo-vize-filter {position:absolute; width:0; height:0;}
+.shoexo-vize-wordmark-art {display:block; width:100%; height:auto; overflow:visible; font-family:var(--accent-font); font-size:248px; font-weight:700; letter-spacing:-.025em;}
+@media (max-width:1199px) {
+  .shoexo-vize-grid {grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px;}
+  .shoexo-vize-brand {grid-column:1; grid-row:1;}
+  .shoexo-vize-newsletter {grid-column:2; grid-row:1;}
+}
+@media (max-width:575px) {
+  .shoexo-vize-footer {padding-top:28px;}
+  .shoexo-vize-shell {padding:5px;}
+  .shoexo-vize-card {padding:20px 16px;}
+  .shoexo-vize-grid {gap:26px 16px;}
+  .shoexo-vize-brand,.shoexo-vize-newsletter {grid-column:1/-1; grid-row:auto;}
+  .shoexo-vize-links a {font-size:13px; padding:8px 0;}
+  .shoexo-vize-legal {justify-content:center; text-align:center; gap:10px; padding:16px 8px;}
+  .shoexo-vize-legal nav {justify-content:center;}
+  .shoexo-vize-legal a + a {padding-left:10px; margin-left:10px;}
+  .shoexo-vize-wordmark {margin-top:5px;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .shoexo-vize-footer *, .shoexo-vize-footer *::before, .shoexo-vize-footer *::after {animation:none!important;transition:none!important;}
+  .shoexo-vize-links a:hover,.shoexo-vize-newsletter button:hover svg {transform:none;}
+}
