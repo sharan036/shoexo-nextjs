@@ -49,27 +49,27 @@ export default function Footer() {
                   <ul>
                     {" "}
                     <li>
-                      <a href={"/index-2.html"}>{"Home"}</a>
+                      <a href={"/index-2"}>{"Home"}</a>
                     </li>
                     {" "}
                     <li>
-                      <a href={"/about.html"}>{"About Us"}</a>
+                      <a href={"/about"}>{"About Us"}</a>
                     </li>
                     {" "}
                     <li>
-                      <a href={"/products.html"}>{"New Arrivals"}</a>
+                      <a href={"/products"}>{"New Arrivals"}</a>
                     </li>
                     {" "}
                     <li>
-                      <a href={"/products.html"}>{"Best Sellers"}</a>
+                      <a href={"/products"}>{"Best Sellers"}</a>
                     </li>
                     {" "}
                     <li>
-                      <a href={"/blog.html"}>{"Latest Blog"}</a>
+                      <a href={"/blog"}>{"Latest Blog"}</a>
                     </li>
                     {" "}
                     <li>
-                      <a href={"/contact.html"}>{"Contact Us"}</a>
+                      <a href={"/contact"}>{"Contact Us"}</a>
                     </li>
                     {" "}
                   </ul>
@@ -85,27 +85,27 @@ export default function Footer() {
                   <ul>
                     {" "}
                     <li>
-                      <a href={"/account-dashboard.html"}>{"My Account"}</a>
+                      <a href={"/account-dashboard"}>{"My Account"}</a>
                     </li>
                     {" "}
                     <li>
-                      <a href={"/privacy-policy.html"}>{"Privacy Policy"}</a>
+                      <a href={"/privacy-policy"}>{"Privacy Policy"}</a>
                     </li>
                     {" "}
                     <li>
-                      <a href={"/refund-return.html"}>{"Return & Exchange"}</a>
+                      <a href={"/refund-return"}>{"Return & Exchange"}</a>
                     </li>
                     {" "}
                     <li>
-                      <a href={"/faqs.html"}>{"FAQs"}</a>
+                      <a href={"/faqs"}>{"FAQs"}</a>
                     </li>
                     {" "}
                     <li>
-                      <a href={"/order-received.html"}>{"Track Order"}</a>
+                      <a href={"/order-received"}>{"Track Order"}</a>
                     </li>
                     {" "}
                     <li>
-                      <a href={"/term-condition.html"}>{"Terms & Conditions"}</a>
+                      <a href={"/term-condition"}>{"Terms & Conditions"}</a>
                     </li>
                     {" "}
                   </ul>
