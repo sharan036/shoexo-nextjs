@@ -21,7 +21,7 @@ export default function AnimatedHero() {
             <p>{current.description}</p>
           </div>
           <div className="hero-content-btn shoe-hero-cta">
-            <a href="/products.html" className="btn-default">Explore Collection</a>
+            <a href="/products" className="btn-default">Explore Collection</a>
             <div className="shoe-hero-offer"><strong>75% OFF</strong><span>Limited Offer</span></div>
           </div>
         </div>
