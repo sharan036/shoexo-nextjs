@@ -118,22 +118,22 @@ export default function AnimatedFeatured() {
             </div>
             <a className="shoexo-feature-link" href="/products">Explore Collection <Arrow /></a>
           </div>
-          <div className="shoexo-feature-collection-grid">
+          <div className="featured-collection-item-list">
             {collections.map((collection,index) => (
-              <div className="shoexo-feature-reveal" key={collection.id} data-feature-reveal={index}>
-                <a className="shoexo-feature-collection-card" href="/products" style={{ '--feature-tint': collection.tint, '--feature-ink': collection.ink }}>
-                  <div className="shoexo-feature-collection-copy">
-                    <span className="shoexo-feature-number" aria-hidden="true">{String(collection.id).padStart(2,'0')}</span>
-                    <h3>{collection.name}</h3>
+              <a key={collection.id} href="/products" className={`featured-collection-item item-${collection.id}`} data-feature-reveal={index}>
+                <div className="featured-collection-item-body">
+                  <div className="featured-collection-item-content">
+                    <h2>{collection.name.split(' ')[0]} <span>Shoes</span></h2>
                     <p>On Orders $154 + Use Code : GET25% Off</p>
-                    <span className="shoexo-feature-collection-cta">Shop Now <Arrow /></span>
                   </div>
-                  <div className="shoexo-feature-collection-art">
-                    <figure className="shoexo-feature-lifestyle"><img src={`/images/featured-collection-image-${collection.id}.jpg`} alt="" loading="lazy" decoding="async" /></figure>
-                    <figure className="shoexo-feature-cutout"><img src={`/images/feature-collection-body-image-${collection.id}.png`} alt="" loading="lazy" decoding="async" /></figure>
+                  <div className="feature-collection-body-image">
+                    <figure><img src={`/images/feature-collection-body-image-${collection.id}.png`} alt="" loading="lazy" decoding="async" /></figure>
                   </div>
-                </a>
-              </div>
+                </div>
+                <div className="featured-collection-item-image">
+                  <figure><img src={`/images/featured-collection-image-${collection.id}.jpg`} alt="" loading="lazy" decoding="async" /></figure>
+                </div>
+              </a>
             ))}
           </div>
         </div>
