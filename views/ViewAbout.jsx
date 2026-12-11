@@ -20,7 +20,7 @@ export default function ViewAbout() {
                   <ol className={"breadcrumb"}>
                     {" "}
                     <li className={"breadcrumb-item"}>
-                      <a href={"/index.html"}>{"Home"}</a>
+                      <a href={"/"}>{"Home"}</a>
                     </li>
                     {" "}
                     <li className={"breadcrumb-item active"} aria-current={"page"}>{"About Us"}</li>
@@ -111,7 +111,7 @@ export default function ViewAbout() {
                 {" "}
                 <div className={"about-us-btn wow fadeInUp"} data-wow-delay={"0.4s"}>
                   {" "}
-                  <a href={"/products.html"} className={"readmore-btn"}>{"View Collection"}</a>
+                  <a href={"/products"} className={"readmore-btn"}>{"View Collection"}</a>
                   {" "}
                 </div>
                 {" "}
@@ -227,7 +227,7 @@ export default function ViewAbout() {
                     <div className={"exclusive-offer-item-body"}>
                       {" "}
                       <h3>
-                        <a href={"/products.html"}>{"Casual Collection"}</a>
+                        <a href={"/products"}>{"Casual Collection"}</a>
                       </h3>
                       {" "}
                       <p>{"Everyday comfort style"}</p>
@@ -253,7 +253,7 @@ export default function ViewAbout() {
                     <div className={"exclusive-offer-item-body"}>
                       {" "}
                       <h3>
-                        <a href={"/products.html"}>{"Running Footwear"}</a>
+                        <a href={"/products"}>{"Running Footwear"}</a>
                       </h3>
                       {" "}
                       <p>{"Explore trail confidently."}</p>
@@ -279,7 +279,7 @@ export default function ViewAbout() {
                     <div className={"exclusive-offer-item-body"}>
                       {" "}
                       <h3>
-                        <a href={"/products.html"}>{"Step in Style"}</a>
+                        <a href={"/products"}>{"Step in Style"}</a>
                       </h3>
                       {" "}
                       <p>{"Footwear crafted for every journey."}</p>
@@ -288,7 +288,7 @@ export default function ViewAbout() {
                     {" "}
                     <div className={"exclusive-offer-item-btn"}>
                       {" "}
-                      <a href={"/products.html"} className={"btn-default"}>{"Shop Now"}</a>
+                      <a href={"/products"} className={"btn-default"}>{"Shop Now"}</a>
                       {" "}
                     </div>
                     {" "}
@@ -400,7 +400,7 @@ export default function ViewAbout() {
                   <div className={"why-choose-us-item-content"}>
                     {" "}
                     <h3>
-                      <a href={"/products.html"}>{"Premium Quality"}</a>
+                      <a href={"/products"}>{"Premium Quality"}</a>
                     </h3>
                     {" "}
                     <p>{"Crafted from premium materials for lasting comfort."}</p>
@@ -422,7 +422,7 @@ export default function ViewAbout() {
                   <div className={"why-choose-us-item-content"}>
                     {" "}
                     <h3>
-                      <a href={"/delivery-policy.html"}>{"Fast Delivery"}</a>
+                      <a href={"/delivery-policy"}>{"Fast Delivery"}</a>
                     </h3>
                     {" "}
                     <p>{"Crafted from premium materials for lasting comfort."}</p>
@@ -444,7 +444,7 @@ export default function ViewAbout() {
                   <div className={"why-choose-us-item-content"}>
                     {" "}
                     <h3>
-                      <a href={"/refund-return.html"}>{"Easy Returns"}</a>
+                      <a href={"/refund-return"}>{"Easy Returns"}</a>
                     </h3>
                     {" "}
                     <p>{"Crafted from premium materials for lasting comfort."}</p>
@@ -466,7 +466,7 @@ export default function ViewAbout() {
                   <div className={"why-choose-us-item-content"}>
                     {" "}
                     <h3>
-                      <a href={"/privacy-policy.html"}>{"Secure Payments"}</a>
+                      <a href={"/privacy-policy"}>{"Secure Payments"}</a>
                     </h3>
                     {" "}
                     <p>{"Crafted from premium materials for lasting comfort."}</p>
@@ -502,7 +502,7 @@ export default function ViewAbout() {
                   <div className={"why-choose-highlighted-item-content"}>
                     {" "}
                     <h3>
-                      <a href={"/products.html"}>
+                      <a href={"/products"}>
                         <span>{"RUN YOUR"}</span>
                         {" OWN BETTER"}
                       </a>
@@ -529,7 +529,7 @@ export default function ViewAbout() {
                   <div className={"why-choose-highlighted-item-content"}>
                     {" "}
                     <h3>
-                      <a href={"/products.html"}>
+                      <a href={"/products"}>
                         {"STYLE THAT "}
                         <span>{"MOVES YOU"}</span>
                       </a>
@@ -556,7 +556,7 @@ export default function ViewAbout() {
                   <div className={"why-choose-highlighted-item-content"}>
                     {" "}
                     <h3>
-                      <a href={"/products.html"}>
+                      <a href={"/products"}>
                         {"CHIC LOOKS "}
                         <span>{"ALL DAY LONG"}</span>
                       </a>
@@ -926,7 +926,7 @@ export default function ViewAbout() {
                   {" "}
                   <div className={"faq-cta-box-btn"}>
                     {" "}
-                    <a href={"/faqs.html"} className={"btn-default btn-highlighted btn-accent"}>{"View all questions"}</a>
+                    <a href={"/faqs"} className={"btn-default btn-highlighted btn-accent"}>{"View all questions"}</a>
                     {" "}
                   </div>
                   {" "}
@@ -1415,7 +1415,7 @@ export default function ViewAbout() {
                       {" "}
                       <div className={"company-logo-slide"}>
                         {" "}
-                        <a href={"/products.html"}>
+                        <a href={"/products"}>
                           {" "}
                           <img src={"/images/company-logo-image-1.svg"} alt={""} />
                           {" "}
@@ -1431,7 +1431,7 @@ export default function ViewAbout() {
                       {" "}
                       <div className={"company-logo-slide"}>
                         {" "}
-                        <a href={"/products.html"}>
+                        <a href={"/products"}>
                           {" "}
                           <img src={"/images/company-logo-image-2.svg"} alt={""} />
                           {" "}
@@ -1447,7 +1447,7 @@ export default function ViewAbout() {
                       {" "}
                       <div className={"company-logo-slide"}>
                         {" "}
-                        <a href={"/products.html"}>
+                        <a href={"/products"}>
                           {" "}
                           <img src={"/images/company-logo-image-3.svg"} alt={""} />
                           {" "}
@@ -1463,7 +1463,7 @@ export default function ViewAbout() {
                       {" "}
                       <div className={"company-logo-slide"}>
                         {" "}
-                        <a href={"/products.html"}>
+                        <a href={"/products"}>
                           {" "}
                           <img src={"/images/company-logo-image-4.svg"} alt={""} />
                           {" "}
@@ -1479,7 +1479,7 @@ export default function ViewAbout() {
                       {" "}
                       <div className={"company-logo-slide"}>
                         {" "}
-                        <a href={"/products.html"}>
+                        <a href={"/products"}>
                           {" "}
                           <img src={"/images/company-logo-image-5.svg"} alt={""} />
                           {" "}
@@ -1495,7 +1495,7 @@ export default function ViewAbout() {
                       {" "}
                       <div className={"company-logo-slide"}>
                         {" "}
-                        <a href={"/products.html"}>
+                        <a href={"/products"}>
                           {" "}
                           <img src={"/images/company-logo-image-3.svg"} alt={""} />
                           {" "}
