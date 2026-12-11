@@ -20,7 +20,7 @@ export default function ViewForgotPassword() {
                   <ol className={"breadcrumb"}>
                     {" "}
                     <li className={"breadcrumb-item"}>
-                      <a href={"/index.html"}>{"Home"}</a>
+                      <a href={"/"}>{"Home"}</a>
                     </li>
                     {" "}
                     <li className={"breadcrumb-item active"} aria-current={"page"}>{"Forgot Password"}</li>
@@ -92,7 +92,7 @@ export default function ViewForgotPassword() {
                         {" "}
                         <div className={"login-content-form-btn login-now-btn"}>
                           {" "}
-                          <a href={"/login.html"}>{"Have Account? Login now"}</a>
+                          <a href={"/login"}>{"Have Account? Login now"}</a>
                           {" "}
                         </div>
                         {" "}
