@@ -1,39 +1,18 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
+import ProductGrid from './ProductGrid';
 
-const products = [
-  { id: 1, name: 'Floral Print Casual Sneakers', price: 850, original: 920 },
-  { id: 2, name: 'Beige Comfort Slide Sandals', price: 370, original: 540 },
-  { id: 3, name: 'Performance Running Shoes', price: 1250, original: 1500 },
-  { id: 4, name: 'Kids Floral Garden Clogs', price: 630, original: 850 },
-];
 const collections = [
   { id: 1, name: 'Sports Shoes', tint: '#e0edf2', ink: '#24536a' },
   { id: 2, name: 'Formal Shoes', tint: '#e9e0da', ink: '#493733' },
   { id: 3, name: 'Casual Shoes', tint: '#e1eee7', ink: '#2c6252' },
 ];
-const money = amount => '₹' + amount.toFixed(2);
-const productImage = product => `/images/product-image-${product.id}.jpg`;
-
 function Arrow() {
   return <span className="shoexo-feature-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg></span>;
 }
-function Price({ product }) {
-  return <div className="shoexo-feature-price"><strong>{money(product.price)}</strong><del>{money(product.original)}</del></div>;
-}
-function Rating() {
-  return <span className="shoexo-feature-rating" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></span>;
-}
-function Icon({ name }) {
-  return <img src={`/images/icon-${name}-primary.svg`} width="19" height="19" alt="" />;
-}
-
 export default function AnimatedFeatured() {
   const root = useRef(null);
-  const dialog = useRef(null);
-  const trigger = useRef(null);
-  const [preview, setPreview] = useState(null);
 
   useEffect(() => {
     if (!root.current || !('IntersectionObserver' in window)) return;
@@ -61,18 +40,6 @@ export default function AnimatedFeatured() {
     return () => { observer.disconnect(); reduced.removeEventListener('change', onPreference); animations.forEach(a => a.cancel()); };
   }, []);
 
-  useEffect(() => {
-    if (preview && dialog.current && !dialog.current.open) dialog.current.showModal();
-  }, [preview]);
-
-  function openPreview(product, event) {
-    trigger.current = event.currentTarget;
-    setPreview(product);
-  }
-  function closePreview() {
-    setPreview(null);
-    trigger.current?.focus();
-  }
 
   return (
     <div ref={root} className="shoexo-featured">
@@ -85,28 +52,7 @@ export default function AnimatedFeatured() {
             </div>
             <a className="shoexo-feature-link" href="/products">View All Products <Arrow /></a>
           </div>
-          <div className="shoexo-feature-product-grid">
-            {products.map((product, index) => (
-              <div key={product.id} className="shoexo-feature-reveal" data-feature-reveal={index}>
-                <article className="shoexo-feature-product">
-                  <div className="shoexo-feature-media">
-                    <a href="/product-single" aria-label={`View ${product.name}`}><img src={productImage(product)} alt={product.name} loading="lazy" decoding="async" /></a>
-                    <span className="shoexo-feature-discount">-{Math.round((1-product.price/product.original)*100)}%</span>
-                    <div className="shoexo-feature-actions">
-                      <a href="/account-wishlist" aria-label={`View wishlist for ${product.name}`} title="Wishlist"><Icon name="wishlist" /></a>
-                      <button type="button" onClick={event => openPreview(product,event)} aria-label={`Quick view ${product.name}`} title="Quick view"><Icon name="preview" /></button>
-                      <a href="/cart" aria-label="View shopping bag" title="Shopping bag"><Icon name="cart" /></a>
-                    </div>
-                  </div>
-                  <div className="shoexo-feature-product-body">
-                    <Rating />
-                    <h3><a href="/product-single">{product.name}</a></h3>
-                    <Price product={product} />
-                  </div>
-                </article>
-              </div>
-            ))}
-          </div>
+          <ProductGrid ids={[1,2,3,4]} />
         </div>
       </section>
       <section className="featured-collection shoexo-feature-section" aria-labelledby="featured-collection-title">
@@ -138,19 +84,6 @@ export default function AnimatedFeatured() {
           </div>
         </div>
       </section>
-      <dialog ref={dialog} className="shoexo-feature-dialog" aria-labelledby="featured-preview-title" onClose={closePreview} onClick={event => { if (event.target === dialog.current) dialog.current.close(); }} data-lenis-prevent>
-        {preview && <div className="shoexo-feature-dialog-content">
-          <button className="shoexo-feature-dialog-close" type="button" aria-label="Close quick view" onClick={() => dialog.current.close()} autoFocus>×</button>
-          <img className="shoexo-feature-dialog-image" src={productImage(preview)} alt={preview.name} />
-          <div className="shoexo-feature-dialog-copy">
-            <span className="shoexo-feature-number">Quick view</span>
-            <Rating />
-            <h2 id="featured-preview-title">{preview.name}</h2>
-            <Price product={preview} />
-            <a className="shoexo-feature-link" href="/product-single">View Product <Arrow /></a>
-          </div>
-        </div>}
-      </dialog>
     </div>
   );
 }
