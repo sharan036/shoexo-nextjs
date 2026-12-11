@@ -80,7 +80,7 @@ export default function AnimatedCategories() {
       <div className="shoexo-category-grid">
         {categories.map(([name, subtitle, color], index) => (
           <div key={name} className="shoexo-category-reveal" data-category-reveal={index % 3}>
-            <a className="shoexo-category-card" href="/products.html" style={{ '--category-tint': color }} aria-label={`Shop ${name}`}>
+            <a className="shoexo-category-card" href="/products" style={{ '--category-tint': color }} aria-label={`Shop ${name}`}>
               <div className="shoexo-category-content">
                 <span className="shoexo-category-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                 <h3>{name}</h3>
@@ -99,12 +99,12 @@ export default function AnimatedCategories() {
       <section className="shoexo-audience" aria-labelledby="shoexo-audience-title">
         <div className="shoexo-collection-heading" data-category-reveal="0">
           <div><span className="shoexo-collection-kicker">Find your fit</span><h2 id="shoexo-audience-title">Style for every step</h2></div>
-          <a className="shoexo-collection-link" href="/products.html">Explore Collection <CategoryArrow /></a>
+          <a className="shoexo-collection-link" href="/products">Explore Collection <CategoryArrow /></a>
         </div>
         <div className="shoexo-collection-grid">
           {audiences.map(([name, description, tint], index) => (
             <div className="shoexo-category-reveal" data-category-reveal={index} key={name}>
-              <a href="/products.html" className="shoexo-collection-card shoexo-audience-card" style={{ '--category-tint': tint }}>
+              <a href="/products" className="shoexo-collection-card shoexo-audience-card" style={{ '--category-tint': tint }}>
                 <figure className="shoexo-collection-image">
                   <img src={`/images/featured-category-item-image-${index + 1}.jpg`} alt="" loading="lazy" decoding="async" />
                 </figure>
@@ -127,7 +127,7 @@ export default function AnimatedCategories() {
         <div className="shoexo-collection-grid">
           {promotions.map(([label, name, offer, code, tint], index) => (
             <div className="shoexo-category-reveal" data-category-reveal={index} key={code}>
-              <a href="/products.html" className="shoexo-collection-card shoexo-promo-card" style={{ '--category-tint': tint }}>
+              <a href="/products" className="shoexo-collection-card shoexo-promo-card" style={{ '--category-tint': tint }}>
                 <figure className="shoexo-collection-image">
                   <img src={`/images/promo-code-item-image-${index + 1}.jpg`} alt="" loading="lazy" decoding="async" />
                   <span className="shoexo-promo-label">{label}</span>
