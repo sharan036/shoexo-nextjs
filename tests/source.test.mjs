@@ -123,7 +123,7 @@ test('audience and promotional collections preserve all original assets, copy an
   const home=read('views/ViewIndex.jsx');
   const component=read('components/AnimatedCategories.jsx');
   assert.match(home,/<AnimatedCategories\s*\/>/);
-  assert.match(home,/featured-products/);
+  assert.match(home,/<AnimatedFeatured\s*\/>/);
   for (const name of ['For Men','For Women','For Kids','Premium Collection','Best Seller','Limited Offer','SANDAL20','STYLE25','BOOT30','On Orders $149 & Above','Buy Any Two & Save 25%','Flat 30% Off Winter Collection']) assert.ok(component.includes(name),name);
   for (let i=1;i<=3;i++) {
     assert.ok(existsSync(new URL(`public/images/featured-category-item-image-${i}.jpg`,root)));
@@ -144,4 +144,23 @@ test('all storefront pages use clean URLs and legacy addresses redirect', async 
   for (const file of sources) {
     assert.doesNotMatch(read(file), /["']\/?[a-z0-9-]+\.html(?:[?#][^"']*)?["']/i, file);
   }
+});
+
+test('featured sections retain original products, prices, collections and offer', () => {
+  const home=read('views/ViewIndex.jsx');
+  const feature=read('components/AnimatedFeatured.jsx');
+  const css=read('public/css/animated-featured.css');
+  assert.match(home,/<AnimatedFeatured\s*\/>/);
+  assert.match(home,/intro-video dark-section/);
+  for (const name of ['Floral Print Casual Sneakers','Beige Comfort Slide Sandals','Performance Running Shoes','Kids Floral Garden Clogs','Sports Shoes','Formal Shoes','Casual Shoes','GET25% Off']) assert.ok(feature.includes(name),name);
+  for(const pair of [[850,920],[370,540],[1250,1500],[630,850]]) assert.ok(feature.includes(`price: ${pair[0]}, original: ${pair[1]}`));
+  for(let i=1;i<=4;i++) assert.ok(existsSync(new URL(`public/images/product-image-${i}.jpg`,root)));
+  for(let i=1;i<=3;i++) {
+    assert.ok(existsSync(new URL(`public/images/featured-collection-image-${i}.jpg`,root)));
+    assert.ok(existsSync(new URL(`public/images/feature-collection-body-image-${i}.png`,root)));
+  }
+  assert.match(feature,/showModal\(\)/);
+  assert.match(feature,/IntersectionObserver/);
+  assert.match(css,/prefers-reduced-motion/);
+  assert.match(read('app/layout.jsx'),/animated-featured\.css/);
 });
