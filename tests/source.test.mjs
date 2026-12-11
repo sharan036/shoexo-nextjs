@@ -40,6 +40,8 @@ test('all CSS media references resolve (webfonts installed by postinstall)', () 
 test('animated hero uses ten local storefront images and clamps navigation', async () => {
   const { slides, clampIndex } = await import('../components/hero-data.mjs');
   assert.equal(slides.length, 10);
+  assert.equal(slides[0].label, 'Premium Footwear');
+  assert.equal(new Set(slides.map(s=>s.label)).size, slides.length);
   assert.equal(new Set(slides.map(s=>s.id)).size, slides.length);
   assert.equal(clampIndex(-1),0);
   assert.equal(clampIndex(100),9);
@@ -56,7 +58,9 @@ test('home uses the new hero without replacing other storefront sections', () =>
   assert.match(home,/our-category/);
   const hero=read('components/AnimatedHero.jsx');
   assert.match(hero,/Explore Collection/);
-  assert.match(hero,/Premium <span>Footwear/);
+  assert.match(hero,/useState\(slides\[0\]\.label\)/);
+  assert.match(hero,/mountHero\(root\.current, setHeadline\)/);
+  assert.match(read('components/hero-motion.mjs'),/onHeadlineChange\(slides\[i\]\.label\)/);
   assert.doesNotMatch(hero,/Member points|GOLD|Add to bag|free shipping|Size guide/);
   assert.match(read('app/layout.jsx'),/animated-hero\.css/);
 });
