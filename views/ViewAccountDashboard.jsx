@@ -20,7 +20,7 @@ export default function ViewAccountDashboard() {
                   <ol className={"breadcrumb"}>
                     {" "}
                     <li className={"breadcrumb-item"}>
-                      <a href={"/index.html"}>{"Home"}</a>
+                      <a href={"/"}>{"Home"}</a>
                     </li>
                     {" "}
                     <li className={"breadcrumb-item active"} aria-current={"page"}>{"My Account"}</li>
@@ -56,49 +56,49 @@ export default function ViewAccountDashboard() {
                   <ul>
                     {" "}
                     <li>
-                      <a href={"/account-dashboard.html"}>
+                      <a href={"/account-dashboard"}>
                         <img src={"/images/icon-dashboard-primary.svg"} alt={""} />
                         {"Dashboard"}
                       </a>
                     </li>
                     {" "}
                     <li>
-                      <a href={"/account-order.html"}>
+                      <a href={"/account-order"}>
                         <img src={"/images/icon-cart-primary.svg"} alt={""} />
                         {"Orders"}
                       </a>
                     </li>
                     {" "}
                     <li>
-                      <a href={"/account-download.html"}>
+                      <a href={"/account-download"}>
                         <img src={"/images/icon-downloads-primary.svg"} alt={""} />
                         {"Downloads"}
                       </a>
                     </li>
                     {" "}
                     <li>
-                      <a href={"/account-address.html"}>
+                      <a href={"/account-address"}>
                         <img src={"/images/icon-location-primary.svg"} alt={""} />
                         {"Addresses"}
                       </a>
                     </li>
                     {" "}
                     <li>
-                      <a href={"/account-details.html"}>
+                      <a href={"/account-details"}>
                         <img src={"/images/icon-user-primary.svg"} alt={""} />
                         {"Account details"}
                       </a>
                     </li>
                     {" "}
                     <li>
-                      <a href={"/account-wishlist.html"}>
+                      <a href={"/account-wishlist"}>
                         <img src={"/images/icon-wishlist-primary.svg"} alt={""} />
                         {"Wishlist"}
                       </a>
                     </li>
                     {" "}
                     <li>
-                      <a href={"/index-2.html"}>
+                      <a href={"/index-2"}>
                         <img src={"/images/icon-logout-primary.svg"} alt={""} />
                         {"Logout"}
                       </a>
@@ -123,17 +123,17 @@ export default function ViewAccountDashboard() {
                   {"Hello "}
                   <b>{"Ava Thompson"}</b>
                   {" (not Ava Thompson? "}
-                  <a href={"/index-2.html"}>{"Log out"}</a>
+                  <a href={"/index-2"}>{"Log out"}</a>
                   {")"}
                 </p>
                 {" "}
                 <p>
                   {"From your account dashboard you can view your "}
-                  <a href={"/account-order.html"}>{"recent orders"}</a>
+                  <a href={"/account-order"}>{"recent orders"}</a>
                   {", manage your "}
-                  <a href={"/account-address.html"}>{"shipping & billing addresses"}</a>
+                  <a href={"/account-address"}>{"shipping & billing addresses"}</a>
                   {", and "}
-                  <a href={"/account-details.html"}>{"edit your password and account details."}</a>
+                  <a href={"/account-details"}>{"edit your password and account details."}</a>
                 </p>
                 {" "}
               </div>
