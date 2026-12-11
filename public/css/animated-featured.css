@@ -87,3 +87,8 @@
   .shoexo-featured *, .shoexo-featured *::before, .shoexo-featured *::after { transition:none!important; animation:none!important; }
   .shoexo-feature-product,.shoexo-feature-collection-card,.shoexo-feature-media img,.shoexo-feature-cutout img,.shoexo-feature-lifestyle img,.shoexo-feature-arrow { transform:none!important; }
 }
+
+/* Preserve the original split-image collection cards and their legacy responsive layout. */
+@media (prefers-reduced-motion:reduce) {
+  .shoexo-featured .featured-collection-item-image figure img { transform:none!important; }
+}
