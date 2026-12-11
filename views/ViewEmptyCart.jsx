@@ -20,7 +20,7 @@ export default function ViewEmptyCart() {
                   <ol className={"breadcrumb"}>
                     {" "}
                     <li className={"breadcrumb-item"}>
-                      <a href={"/index.html"}>{"Home"}</a>
+                      <a href={"/"}>{"Home"}</a>
                     </li>
                     {" "}
                     <li className={"breadcrumb-item active"} aria-current={"page"}>{"Empty Cart"}</li>
@@ -71,7 +71,7 @@ export default function ViewEmptyCart() {
                   {" "}
                   <div className={"empty-cart-page-content-body"}>
                     {" "}
-                    <a className={"btn-default wow fadeInUp"} data-wow-delay={"0.4s"} href={"/products.html"}>
+                    <a className={"btn-default wow fadeInUp"} data-wow-delay={"0.4s"} href={"/products"}>
                       <span>{"Back To Shop"}</span>
                     </a>
                     {" "}
