@@ -46,7 +46,7 @@ export default function ViewIndex() {
                     {" "}
                     <div className={"product-item-image"}>
                       {" "}
-                      <a href={"/product-single.html"}>
+                      <a href={"/product-single"}>
                         {" "}
                         <figure>
                           {" "}
@@ -63,7 +63,7 @@ export default function ViewIndex() {
                       <ul>
                         {" "}
                         <li>
-                          <a href={"/account-wishlist.html"}>
+                          <a href={"/account-wishlist"}>
                             <img src={"/images/icon-wishlist-primary.svg"} alt={""} />
                           </a>
                         </li>
@@ -75,7 +75,7 @@ export default function ViewIndex() {
                         </li>
                         {" "}
                         <li>
-                          <a href={"/cart.html"}>
+                          <a href={"/cart"}>
                             <img src={"/images/icon-cart-primary.svg"} alt={""} />
                           </a>
                         </li>
@@ -103,7 +103,7 @@ export default function ViewIndex() {
                     </span>
                     {" "}
                     <h2>
-                      <a href={"/product-single.html"}>{"Floral Print Casual Sneakers"}</a>
+                      <a href={"/product-single"}>{"Floral Print Casual Sneakers"}</a>
                     </h2>
                     {" "}
                     <h3>
@@ -123,7 +123,7 @@ export default function ViewIndex() {
                     {" "}
                     <div className={"product-item-image"}>
                       {" "}
-                      <a href={"/product-single.html"}>
+                      <a href={"/product-single"}>
                         {" "}
                         <figure>
                           {" "}
@@ -140,7 +140,7 @@ export default function ViewIndex() {
                       <ul>
                         {" "}
                         <li>
-                          <a href={"/account-wishlist.html"}>
+                          <a href={"/account-wishlist"}>
                             <img src={"/images/icon-wishlist-primary.svg"} alt={""} />
                           </a>
                         </li>
@@ -152,7 +152,7 @@ export default function ViewIndex() {
                         </li>
                         {" "}
                         <li>
-                          <a href={"/cart.html"}>
+                          <a href={"/cart"}>
                             <img src={"/images/icon-cart-primary.svg"} alt={""} />
                           </a>
                         </li>
@@ -180,7 +180,7 @@ export default function ViewIndex() {
                     </span>
                     {" "}
                     <h2>
-                      <a href={"/product-single.html"}>{"Beige Comfort Slide Sandals"}</a>
+                      <a href={"/product-single"}>{"Beige Comfort Slide Sandals"}</a>
                     </h2>
                     {" "}
                     <h3>
@@ -200,7 +200,7 @@ export default function ViewIndex() {
                     {" "}
                     <div className={"product-item-image"}>
                       {" "}
-                      <a href={"/product-single.html"}>
+                      <a href={"/product-single"}>
                         {" "}
                         <figure>
                           {" "}
@@ -217,7 +217,7 @@ export default function ViewIndex() {
                       <ul>
                         {" "}
                         <li>
-                          <a href={"/account-wishlist.html"}>
+                          <a href={"/account-wishlist"}>
                             <img src={"/images/icon-wishlist-primary.svg"} alt={""} />
                           </a>
                         </li>
@@ -229,7 +229,7 @@ export default function ViewIndex() {
                         </li>
                         {" "}
                         <li>
-                          <a href={"/cart.html"}>
+                          <a href={"/cart"}>
                             <img src={"/images/icon-cart-primary.svg"} alt={""} />
                           </a>
                         </li>
@@ -257,7 +257,7 @@ export default function ViewIndex() {
                     </span>
                     {" "}
                     <h2>
-                      <a href={"/product-single.html"}>{"Performance Running Shoes"}</a>
+                      <a href={"/product-single"}>{"Performance Running Shoes"}</a>
                     </h2>
                     {" "}
                     <h3>
@@ -277,7 +277,7 @@ export default function ViewIndex() {
                     {" "}
                     <div className={"product-item-image"}>
                       {" "}
-                      <a href={"/product-single.html"}>
+                      <a href={"/product-single"}>
                         {" "}
                         <figure>
                           {" "}
@@ -294,7 +294,7 @@ export default function ViewIndex() {
                       <ul>
                         {" "}
                         <li>
-                          <a href={"/account-wishlist.html"}>
+                          <a href={"/account-wishlist"}>
                             <img src={"/images/icon-wishlist-primary.svg"} alt={""} />
                           </a>
                         </li>
@@ -306,7 +306,7 @@ export default function ViewIndex() {
                         </li>
                         {" "}
                         <li>
-                          <a href={"/cart.html"}>
+                          <a href={"/cart"}>
                             <img src={"/images/icon-cart-primary.svg"} alt={""} />
                           </a>
                         </li>
@@ -334,7 +334,7 @@ export default function ViewIndex() {
                     </span>
                     {" "}
                     <h2>
-                      <a href={"/product-single.html"}>{"Kids Floral Garden Clogs"}</a>
+                      <a href={"/product-single"}>{"Kids Floral Garden Clogs"}</a>
                     </h2>
                     {" "}
                     <h3>
@@ -394,7 +394,7 @@ export default function ViewIndex() {
                     <div className={"featured-collection-item-content"}>
                       {" "}
                       <h2>
-                        <a href={"/products.html"}>
+                        <a href={"/products"}>
                           {"Sports "}
                           <span>{"Shoes"}</span>
                         </a>
@@ -437,7 +437,7 @@ export default function ViewIndex() {
                     <div className={"featured-collection-item-content"}>
                       {" "}
                       <h2>
-                        <a href={"/products.html"}>
+                        <a href={"/products"}>
                           {"Formal "}
                           <span>{"Shoes"}</span>
                         </a>
@@ -480,7 +480,7 @@ export default function ViewIndex() {
                     <div className={"featured-collection-item-content"}>
                       {" "}
                       <h2>
-                        <a href={"/products.html"}>
+                        <a href={"/products"}>
                           {"Casual"}
                           <span>{"Shoes"}</span>
                         </a>
@@ -617,7 +617,7 @@ export default function ViewIndex() {
                   <div className={"why-choose-us-item-content"}>
                     {" "}
                     <h3>
-                      <a href={"/products.html"}>{"Premium Quality"}</a>
+                      <a href={"/products"}>{"Premium Quality"}</a>
                     </h3>
                     {" "}
                     <p>{"Crafted from premium materials for lasting comfort."}</p>
@@ -639,7 +639,7 @@ export default function ViewIndex() {
                   <div className={"why-choose-us-item-content"}>
                     {" "}
                     <h3>
-                      <a href={"/delivery-policy.html"}>{"Fast Delivery"}</a>
+                      <a href={"/delivery-policy"}>{"Fast Delivery"}</a>
                     </h3>
                     {" "}
                     <p>{"Crafted from premium materials for lasting comfort."}</p>
@@ -661,7 +661,7 @@ export default function ViewIndex() {
                   <div className={"why-choose-us-item-content"}>
                     {" "}
                     <h3>
-                      <a href={"/refund-return.html"}>{"Easy Returns"}</a>
+                      <a href={"/refund-return"}>{"Easy Returns"}</a>
                     </h3>
                     {" "}
                     <p>{"Crafted from premium materials for lasting comfort."}</p>
@@ -683,7 +683,7 @@ export default function ViewIndex() {
                   <div className={"why-choose-us-item-content"}>
                     {" "}
                     <h3>
-                      <a href={"/privacy-policy.html"}>{"Secure Payments"}</a>
+                      <a href={"/privacy-policy"}>{"Secure Payments"}</a>
                     </h3>
                     {" "}
                     <p>{"Crafted from premium materials for lasting comfort."}</p>
@@ -719,7 +719,7 @@ export default function ViewIndex() {
                   <div className={"why-choose-highlighted-item-content"}>
                     {" "}
                     <h3>
-                      <a href={"/products.html"}>
+                      <a href={"/products"}>
                         <span>{"RUN YOUR"}</span>
                         {" OWN BETTER"}
                       </a>
@@ -746,7 +746,7 @@ export default function ViewIndex() {
                   <div className={"why-choose-highlighted-item-content"}>
                     {" "}
                     <h3>
-                      <a href={"/products.html"}>
+                      <a href={"/products"}>
                         {"STYLE THAT "}
                         <span>{"MOVES YOU"}</span>
                       </a>
@@ -773,7 +773,7 @@ export default function ViewIndex() {
                   <div className={"why-choose-highlighted-item-content"}>
                     {" "}
                     <h3>
-                      <a href={"/products.html"}>
+                      <a href={"/products"}>
                         {"CHIC LOOKS "}
                         <span>{"ALL DAY LONG"}</span>
                       </a>
@@ -830,7 +830,7 @@ export default function ViewIndex() {
                     {" "}
                     <div className={"product-item-image"}>
                       {" "}
-                      <a href={"/product-single.html"}>
+                      <a href={"/product-single"}>
                         {" "}
                         <figure>
                           {" "}
@@ -847,7 +847,7 @@ export default function ViewIndex() {
                       <ul>
                         {" "}
                         <li>
-                          <a href={"/account-wishlist.html"}>
+                          <a href={"/account-wishlist"}>
                             <img src={"/images/icon-wishlist-primary.svg"} alt={""} />
                           </a>
                         </li>
@@ -859,7 +859,7 @@ export default function ViewIndex() {
                         </li>
                         {" "}
                         <li>
-                          <a href={"/cart.html"}>
+                          <a href={"/cart"}>
                             <img src={"/images/icon-cart-primary.svg"} alt={""} />
                           </a>
                         </li>
@@ -887,7 +887,7 @@ export default function ViewIndex() {
                     </span>
                     {" "}
                     <h2>
-                      <a href={"/product-single.html"}>{"Classic Black Ankle Boots"}</a>
+                      <a href={"/product-single"}>{"Classic Black Ankle Boots"}</a>
                     </h2>
                     {" "}
                     <h3>
@@ -907,7 +907,7 @@ export default function ViewIndex() {
                     {" "}
                     <div className={"product-item-image"}>
                       {" "}
-                      <a href={"/product-single.html"}>
+                      <a href={"/product-single"}>
                         {" "}
                         <figure>
                           {" "}
@@ -924,7 +924,7 @@ export default function ViewIndex() {
                       <ul>
                         {" "}
                         <li>
-                          <a href={"/account-wishlist.html"}>
+                          <a href={"/account-wishlist"}>
                             <img src={"/images/icon-wishlist-primary.svg"} alt={""} />
                           </a>
                         </li>
@@ -936,7 +936,7 @@ export default function ViewIndex() {
                         </li>
                         {" "}
                         <li>
-                          <a href={"/cart.html"}>
+                          <a href={"/cart"}>
                             <img src={"/images/icon-cart-primary.svg"} alt={""} />
                           </a>
                         </li>
@@ -964,7 +964,7 @@ export default function ViewIndex() {
                     </span>
                     {" "}
                     <h2>
-                      <a href={"/product-single.html"}>{"Premium Casual Sneakers"}</a>
+                      <a href={"/product-single"}>{"Premium Casual Sneakers"}</a>
                     </h2>
                     {" "}
                     <h3>
@@ -984,7 +984,7 @@ export default function ViewIndex() {
                     {" "}
                     <div className={"product-item-image"}>
                       {" "}
-                      <a href={"/product-single.html"}>
+                      <a href={"/product-single"}>
                         {" "}
                         <figure>
                           {" "}
@@ -1001,7 +1001,7 @@ export default function ViewIndex() {
                       <ul>
                         {" "}
                         <li>
-                          <a href={"/account-wishlist.html"}>
+                          <a href={"/account-wishlist"}>
                             <img src={"/images/icon-wishlist-primary.svg"} alt={""} />
                           </a>
                         </li>
@@ -1013,7 +1013,7 @@ export default function ViewIndex() {
                         </li>
                         {" "}
                         <li>
-                          <a href={"/cart.html"}>
+                          <a href={"/cart"}>
                             <img src={"/images/icon-cart-primary.svg"} alt={""} />
                           </a>
                         </li>
@@ -1041,7 +1041,7 @@ export default function ViewIndex() {
                     </span>
                     {" "}
                     <h2>
-                      <a href={"/product-single.html"}>{"Elegant Bow Block Heels"}</a>
+                      <a href={"/product-single"}>{"Elegant Bow Block Heels"}</a>
                     </h2>
                     {" "}
                     <h3>
@@ -1061,7 +1061,7 @@ export default function ViewIndex() {
                     {" "}
                     <div className={"product-item-image"}>
                       {" "}
-                      <a href={"/product-single.html"}>
+                      <a href={"/product-single"}>
                         {" "}
                         <figure>
                           {" "}
@@ -1078,7 +1078,7 @@ export default function ViewIndex() {
                       <ul>
                         {" "}
                         <li>
-                          <a href={"/account-wishlist.html"}>
+                          <a href={"/account-wishlist"}>
                             <img src={"/images/icon-wishlist-primary.svg"} alt={""} />
                           </a>
                         </li>
@@ -1090,7 +1090,7 @@ export default function ViewIndex() {
                         </li>
                         {" "}
                         <li>
-                          <a href={"/cart.html"}>
+                          <a href={"/cart"}>
                             <img src={"/images/icon-cart-primary.svg"} alt={""} />
                           </a>
                         </li>
@@ -1118,7 +1118,7 @@ export default function ViewIndex() {
                     </span>
                     {" "}
                     <h2>
-                      <a href={"/product-single.html"}>{"Retro Orange Canvas Sneakers"}</a>
+                      <a href={"/product-single"}>{"Retro Orange Canvas Sneakers"}</a>
                     </h2>
                     {" "}
                     <h3>
@@ -1203,7 +1203,7 @@ export default function ViewIndex() {
                     {" "}
                     <div className={"limited-offer-btn wow fadeInUp"} data-wow-delay={"0.2s"}>
                       {" "}
-                      <a href={"/products.html"} className={"btn-default btn-highlighted"}>{"Shop Now"}</a>
+                      <a href={"/products"} className={"btn-default btn-highlighted"}>{"Shop Now"}</a>
                       {" "}
                     </div>
                     {" "}
@@ -1588,7 +1588,7 @@ export default function ViewIndex() {
                       {" "}
                       <div className={"company-logo-slide"}>
                         {" "}
-                        <a href={"/products.html"}>
+                        <a href={"/products"}>
                           {" "}
                           <img src={"/images/company-logo-image-1.svg"} alt={""} />
                           {" "}
@@ -1604,7 +1604,7 @@ export default function ViewIndex() {
                       {" "}
                       <div className={"company-logo-slide"}>
                         {" "}
-                        <a href={"/products.html"}>
+                        <a href={"/products"}>
                           {" "}
                           <img src={"/images/company-logo-image-2.svg"} alt={""} />
                           {" "}
@@ -1620,7 +1620,7 @@ export default function ViewIndex() {
                       {" "}
                       <div className={"company-logo-slide"}>
                         {" "}
-                        <a href={"/products.html"}>
+                        <a href={"/products"}>
                           {" "}
                           <img src={"/images/company-logo-image-3.svg"} alt={""} />
                           {" "}
@@ -1636,7 +1636,7 @@ export default function ViewIndex() {
                       {" "}
                       <div className={"company-logo-slide"}>
                         {" "}
-                        <a href={"/products.html"}>
+                        <a href={"/products"}>
                           {" "}
                           <img src={"/images/company-logo-image-4.svg"} alt={""} />
                           {" "}
@@ -1652,7 +1652,7 @@ export default function ViewIndex() {
                       {" "}
                       <div className={"company-logo-slide"}>
                         {" "}
-                        <a href={"/products.html"}>
+                        <a href={"/products"}>
                           {" "}
                           <img src={"/images/company-logo-image-5.svg"} alt={""} />
                           {" "}
@@ -1668,7 +1668,7 @@ export default function ViewIndex() {
                       {" "}
                       <div className={"company-logo-slide"}>
                         {" "}
-                        <a href={"/products.html"}>
+                        <a href={"/products"}>
                           {" "}
                           <img src={"/images/company-logo-image-3.svg"} alt={""} />
                           {" "}
@@ -1727,7 +1727,7 @@ export default function ViewIndex() {
                   {" "}
                   <div className={"post-item-image"}>
                     {" "}
-                    <a href={"/blog-single.html"} data-cursor-text={"View"}>
+                    <a href={"/blog-single"} data-cursor-text={"View"}>
                       {" "}
                       <figure className={"image-anime"}>
                         {" "}
@@ -1744,14 +1744,14 @@ export default function ViewIndex() {
                     <div className={"post-item-content"}>
                       {" "}
                       <h2>
-                        <a href={"/blog-single.html"}>{"Walking Shoes That Deliver Ultimate Everyday Comfort"}</a>
+                        <a href={"/blog-single"}>{"Walking Shoes That Deliver Ultimate Everyday Comfort"}</a>
                       </h2>
                       {" "}
                     </div>
                     {" "}
                     <div className={"post-item-btn"}>
                       {" "}
-                      <a href={"/blog-single.html"} className={"readmore-btn"}>{"Read More"}</a>
+                      <a href={"/blog-single"} className={"readmore-btn"}>{"Read More"}</a>
                       {" "}
                     </div>
                     {" "}
@@ -1765,7 +1765,7 @@ export default function ViewIndex() {
                   {" "}
                   <div className={"post-item-image"}>
                     {" "}
-                    <a href={"/blog-single.html"} data-cursor-text={"View"}>
+                    <a href={"/blog-single"} data-cursor-text={"View"}>
                       {" "}
                       <figure className={"image-anime"}>
                         {" "}
@@ -1782,14 +1782,14 @@ export default function ViewIndex() {
                     <div className={"post-item-content"}>
                       {" "}
                       <h2>
-                        <a href={"/blog-single.html"}>{"Office Footwear Styles For Professional Everyday Wear"}</a>
+                        <a href={"/blog-single"}>{"Office Footwear Styles For Professional Everyday Wear"}</a>
                       </h2>
                       {" "}
                     </div>
                     {" "}
                     <div className={"post-item-btn"}>
                       {" "}
-                      <a href={"/blog-single.html"} className={"readmore-btn"}>{"Read More"}</a>
+                      <a href={"/blog-single"} className={"readmore-btn"}>{"Read More"}</a>
                       {" "}
                     </div>
                     {" "}
@@ -1803,7 +1803,7 @@ export default function ViewIndex() {
                   {" "}
                   <div className={"post-item-image"}>
                     {" "}
-                    <a href={"/blog-single.html"} data-cursor-text={"View"}>
+                    <a href={"/blog-single"} data-cursor-text={"View"}>
                       {" "}
                       <figure className={"image-anime"}>
                         {" "}
@@ -1820,14 +1820,14 @@ export default function ViewIndex() {
                     <div className={"post-item-content"}>
                       {" "}
                       <h2>
-                        <a href={"/blog-single.html"}>{"Step Into Style With Trending Footwear Collections"}</a>
+                        <a href={"/blog-single"}>{"Step Into Style With Trending Footwear Collections"}</a>
                       </h2>
                       {" "}
                     </div>
                     {" "}
                     <div className={"post-item-btn"}>
                       {" "}
-                      <a href={"/blog-single.html"} className={"readmore-btn"}>{"Read More"}</a>
+                      <a href={"/blog-single"} className={"readmore-btn"}>{"Read More"}</a>
                       {" "}
                     </div>
                     {" "}
