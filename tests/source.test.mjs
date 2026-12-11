@@ -186,3 +186,22 @@ test('all storefront product grids use the same Featured Products component', as
   assert.match(grid,/IntersectionObserver/);
   assert.match(read('components/AnimatedFeatured.jsx'),/featured-collection-item-body/);
 });
+
+
+test('shared Vize footer retains store links, addresses, newsletter and payment images', () => {
+  const footer=read('components/Footer.jsx');
+  const css=read('public/css/vize-footer.css');
+  for (const href of ['/', '/about','/products','/blog','/contact','/account-dashboard','/privacy-policy','/refund-return','/faqs','/order-received','/term-condition']) assert.ok(footer.includes(href),href);
+  for (const address of ['Ahmedabad, Gujarat 380009','Mumbai, Maharashtra 400001']) assert.ok(footer.includes(address));
+  for(let i=1;i<=6;i++) assert.ok(existsSync(new URL(`public/images/icon-payment-option-${i}.svg`,root)));
+  assert.match(footer,/id="newslettersForm"/);
+  assert.match(footer,/type="email"/);
+  assert.match(footer,/role="status"/);
+  assert.match(footer,/shoexo-footer-glass/);
+  assert.match(footer,/duration: wordmark \? 1800/);
+  assert.match(footer,/IntersectionObserver/);
+  assert.match(css,/max-width:1199px/);
+  assert.match(css,/max-width:575px/);
+  assert.match(css,/prefers-reduced-motion/);
+  assert.match(read('app/layout.jsx'),/vize-footer\.css/);
+});
