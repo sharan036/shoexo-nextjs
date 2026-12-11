@@ -20,7 +20,7 @@ export default function ViewLogin() {
                   <ol className={"breadcrumb"}>
                     {" "}
                     <li className={"breadcrumb-item"}>
-                      <a href={"/index.html"}>{"Home"}</a>
+                      <a href={"/"}>{"Home"}</a>
                     </li>
                     {" "}
                     <li className={"breadcrumb-item active"} aria-current={"page"}>{"Login & Sign Up"}</li>
@@ -116,7 +116,7 @@ export default function ViewLogin() {
                         {" "}
                         <div className={"login-content-form-btn"}>
                           {" "}
-                          <a href={"/forgot-password.html"}>{"Forgot your password?"}</a>
+                          <a href={"/forgot-password"}>{"Forgot your password?"}</a>
                           {" "}
                         </div>
                         {" "}
@@ -178,7 +178,7 @@ export default function ViewLogin() {
                           {" "}
                           <p>
                             {"Your personal data will be used to support your experience throughout this access to your account & for other purposes as in our "}
-                            <a href={"/privacy-policy.html"}>{"privacy policy."}</a>
+                            <a href={"/privacy-policy"}>{"privacy policy."}</a>
                           </p>
                           {" "}
                         </div>
