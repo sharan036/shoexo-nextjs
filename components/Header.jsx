@@ -90,7 +90,7 @@ export default function Header() {
             <a className="boutique-brand" href="/index.html" aria-label="Shoexo home">
               <img src="/images/logo.svg" alt="Shoexo" />
             </a>
-            <div id="shoexo-navigation" className="boutique-navigation" data-open={mobileOpen}>
+            <div id="shoexo-navigation" className="boutique-navigation" data-open={mobileOpen} data-lenis-prevent>
               <ul className="boutique-links">
                 {links.map((item, i) => (
                   <li key={item.label} className="boutique-nav-item" data-nav-group style={{ '--nav-index': i }}>
@@ -132,7 +132,7 @@ export default function Header() {
         </div>
       </header>
       <div className="header-action-details boutique-search-host">
-        <div className="modal fade" id="exampleModal" tabIndex={-1} role="dialog" aria-label="Search products" aria-hidden="true">
+        <div className="modal fade" id="exampleModal" tabIndex={-1} role="dialog" aria-label="Search products" aria-hidden="true" data-lenis-prevent>
           <div className="modal-dialog modal-dialog-centered">
             <div className="modal-content">
               <button type="button" className="close" data-bs-dismiss="modal" aria-label="Close"><i className="fa-solid fa-xmark" /></button>
