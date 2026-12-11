@@ -20,7 +20,7 @@ export default function ViewDeliveryPolicy() {
                   <ol className={"breadcrumb"}>
                     {" "}
                     <li className={"breadcrumb-item"}>
-                      <a href={"/index.html"}>{"Home"}</a>
+                      <a href={"/"}>{"Home"}</a>
                     </li>
                     {" "}
                     <li className={"breadcrumb-item active"} aria-current={"page"}>{"Shipping & Delivery Policy"}</li>
@@ -135,7 +135,7 @@ export default function ViewDeliveryPolicy() {
                   {" "}
                   <p>
                     {"Welcome to "}
-                    <a href={"/index-2.html"}>{"Shoexo"}</a>
+                    <a href={"/index-2"}>{"Shoexo"}</a>
                     {" we ensure safe and timely delivery of your orders."}
                   </p>
                   {" "}
