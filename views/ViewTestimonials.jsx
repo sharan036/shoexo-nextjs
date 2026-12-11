@@ -20,7 +20,7 @@ export default function ViewTestimonials() {
                   <ol className={"breadcrumb"}>
                     {" "}
                     <li className={"breadcrumb-item"}>
-                      <a href={"/index.html"}>{"Home"}</a>
+                      <a href={"/"}>{"Home"}</a>
                     </li>
                     {" "}
                     <li className={"breadcrumb-item active"} aria-current={"page"}>{"Testimonials"}</li>
@@ -536,7 +536,7 @@ export default function ViewTestimonials() {
                   <div className={"why-choose-us-item-content"}>
                     {" "}
                     <h3>
-                      <a href={"/products.html"}>{"Premium Quality"}</a>
+                      <a href={"/products"}>{"Premium Quality"}</a>
                     </h3>
                     {" "}
                     <p>{"Crafted from premium materials for lasting comfort."}</p>
@@ -558,7 +558,7 @@ export default function ViewTestimonials() {
                   <div className={"why-choose-us-item-content"}>
                     {" "}
                     <h3>
-                      <a href={"/delivery-policy.html"}>{"Fast Delivery"}</a>
+                      <a href={"/delivery-policy"}>{"Fast Delivery"}</a>
                     </h3>
                     {" "}
                     <p>{"Crafted from premium materials for lasting comfort."}</p>
@@ -580,7 +580,7 @@ export default function ViewTestimonials() {
                   <div className={"why-choose-us-item-content"}>
                     {" "}
                     <h3>
-                      <a href={"/refund-return.html"}>{"Easy Returns"}</a>
+                      <a href={"/refund-return"}>{"Easy Returns"}</a>
                     </h3>
                     {" "}
                     <p>{"Crafted from premium materials for lasting comfort."}</p>
@@ -602,7 +602,7 @@ export default function ViewTestimonials() {
                   <div className={"why-choose-us-item-content"}>
                     {" "}
                     <h3>
-                      <a href={"/privacy-policy.html"}>{"Secure Payments"}</a>
+                      <a href={"/privacy-policy"}>{"Secure Payments"}</a>
                     </h3>
                     {" "}
                     <p>{"Crafted from premium materials for lasting comfort."}</p>
@@ -638,7 +638,7 @@ export default function ViewTestimonials() {
                   <div className={"why-choose-highlighted-item-content"}>
                     {" "}
                     <h3>
-                      <a href={"/products.html"}>
+                      <a href={"/products"}>
                         <span>{"RUN YOUR"}</span>
                         {" OWN BETTER"}
                       </a>
@@ -665,7 +665,7 @@ export default function ViewTestimonials() {
                   <div className={"why-choose-highlighted-item-content"}>
                     {" "}
                     <h3>
-                      <a href={"/products.html"}>
+                      <a href={"/products"}>
                         {"STYLE THAT "}
                         <span>{"MOVES YOU"}</span>
                       </a>
@@ -692,7 +692,7 @@ export default function ViewTestimonials() {
                   <div className={"why-choose-highlighted-item-content"}>
                     {" "}
                     <h3>
-                      <a href={"/products.html"}>
+                      <a href={"/products"}>
                         {"CHIC LOOKS "}
                         <span>{"ALL DAY LONG"}</span>
                       </a>
@@ -1062,7 +1062,7 @@ export default function ViewTestimonials() {
                   {" "}
                   <div className={"faq-cta-box-btn"}>
                     {" "}
-                    <a href={"/faqs.html"} className={"btn-default btn-highlighted btn-accent"}>{"View all questions"}</a>
+                    <a href={"/faqs"} className={"btn-default btn-highlighted btn-accent"}>{"View all questions"}</a>
                     {" "}
                   </div>
                   {" "}
@@ -1270,7 +1270,7 @@ export default function ViewTestimonials() {
                     <div className={"exclusive-offer-item-body"}>
                       {" "}
                       <h3>
-                        <a href={"/products.html"}>{"Casual Collection"}</a>
+                        <a href={"/products"}>{"Casual Collection"}</a>
                       </h3>
                       {" "}
                       <p>{"Everyday comfort style"}</p>
@@ -1296,7 +1296,7 @@ export default function ViewTestimonials() {
                     <div className={"exclusive-offer-item-body"}>
                       {" "}
                       <h3>
-                        <a href={"/products.html"}>{"Running Footwear"}</a>
+                        <a href={"/products"}>{"Running Footwear"}</a>
                       </h3>
                       {" "}
                       <p>{"Explore trail confidently."}</p>
@@ -1322,7 +1322,7 @@ export default function ViewTestimonials() {
                     <div className={"exclusive-offer-item-body"}>
                       {" "}
                       <h3>
-                        <a href={"/products.html"}>{"Step in Style"}</a>
+                        <a href={"/products"}>{"Step in Style"}</a>
                       </h3>
                       {" "}
                       <p>{"Footwear crafted for every journey."}</p>
@@ -1331,7 +1331,7 @@ export default function ViewTestimonials() {
                     {" "}
                     <div className={"exclusive-offer-item-btn"}>
                       {" "}
-                      <a href={"/products.html"} className={"btn-default"}>{"Shop Now"}</a>
+                      <a href={"/products"} className={"btn-default"}>{"Shop Now"}</a>
                       {" "}
                     </div>
                     {" "}
