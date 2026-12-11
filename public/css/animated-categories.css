@@ -106,3 +106,62 @@
   .shoexo-category-card, .shoexo-category-card * { transition: none !important; animation: none !important; }
   .shoexo-category-card, .shoexo-category-card .shoexo-category-image, .shoexo-category-card .shoexo-category-image img, .shoexo-category-card .shoexo-category-arrow { transform: none !important; }
 }
+
+/* The audience and seasonal collection cards share the category motion system. */
+.shoexo-category-stack { --category-ink: #252e38; }
+.shoexo-audience, .shoexo-promotions { margin-top: clamp(48px, 6vw, 82px); }
+.shoexo-collection-heading { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: clamp(20px, 3vw, 32px); }
+.shoexo-collection-kicker { display: block; font-size: 12px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: #6e5947; margin-bottom: 9px; }
+.shoexo-collection-heading h2 { font-size: clamp(26px, 3.2vw, 42px); letter-spacing: -.035em; line-height: 1.12; }
+.shoexo-collection-link { display: inline-flex; align-items: center; gap: 10px; color: var(--category-ink); font-weight: 600; font-size: 14px; min-height: 44px; }
+.shoexo-collection-link:is(:hover,:focus-visible) { color: var(--category-ink); }
+.shoexo-collection-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(12px, 1.6vw, 22px); }
+.shoexo-collection-card {
+  display: flex; flex-direction: column; height: 100%; min-width: 0; overflow: hidden; isolation: isolate;
+  background: linear-gradient(145deg, color-mix(in srgb,var(--category-tint) 62%,white),var(--category-tint));
+  border: 1px solid color-mix(in srgb,var(--category-ink) 8%,transparent);
+  border-radius: 20px; color: var(--category-ink);
+  transition: transform .5s cubic-bezier(.22,1,.36,1), box-shadow .5s;
+}
+.shoexo-collection-image { position: relative; display: block; overflow: hidden; margin: 0; width: 100%; aspect-ratio: 4 / 3; background: var(--category-tint); }
+.shoexo-collection-image img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 35%; transition: transform .85s cubic-bezier(.22,1,.36,1); }
+.shoexo-collection-body { display: flex; flex: 1; gap: 14px; padding: clamp(16px,2vw,26px); }
+.shoexo-audience-card .shoexo-collection-body { align-items: center; justify-content: space-between; }
+.shoexo-collection-copy { min-width: 0; }
+.shoexo-collection-card h3 { color: var(--category-ink); font-size: clamp(20px,2.2vw,29px); line-height: 1.14; letter-spacing: -.035em; overflow-wrap: break-word; margin: 0 0 8px; }
+.shoexo-collection-card p { color: var(--category-ink); font-size: 14px; line-height: 1.5; opacity: .8; margin: 0; }
+.shoexo-collection-card .shoexo-category-arrow { flex: 0 0 36px; }
+.shoexo-promo-card .shoexo-collection-image { aspect-ratio: 16 / 10; }
+.shoexo-promo-card .shoexo-collection-image img { object-position: right center; }
+.shoexo-promo-label { position: absolute; top: 14px; left: 14px; border: 1px solid rgba(255,255,255,.8); border-radius: 100px; padding: 8px 12px; background: rgba(255,255,255,.93); color: var(--category-ink); font-size: 12px; font-weight: 600; line-height: 1.25; }
+.shoexo-promo-card .shoexo-collection-body { flex-direction: column; gap: 9px; }
+.shoexo-promo-card h3 { margin: 0; font-size: clamp(20px,2vw,26px); }
+.shoexo-promo-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 16px; margin-top: auto; }
+.shoexo-promo-code { padding: 8px 10px; background: rgba(255,255,255,.5); border: 1px dashed color-mix(in srgb,var(--category-ink) 30%,transparent); border-radius: 8px; font-size: 12px; line-height: 1.35; overflow-wrap: anywhere; }
+.shoexo-promo-action { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; }
+.shoexo-collection-card:focus-visible,.shoexo-collection-link:focus-visible { outline: 2px solid var(--category-ink); outline-offset: 4px; }
+.shoexo-collection-card:is(:hover,:focus-visible) .shoexo-category-arrow,.shoexo-collection-link:is(:hover,:focus-visible) .shoexo-category-arrow { transform: rotate(-30deg); background: var(--category-ink); color: white; }
+@media (hover:hover) and (pointer:fine) {
+  .shoexo-collection-card:hover { transform: translateY(-5px); box-shadow: 0 16px 32px rgba(37,46,56,.1); }
+  .shoexo-collection-card:hover .shoexo-collection-image img { transform: scale(1.07); }
+}
+@media (max-width:991px) {
+  .shoexo-collection-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .shoexo-collection-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .shoexo-collection-grid > :last-child:nth-child(odd) .shoexo-collection-card { flex-direction: row; }
+  .shoexo-collection-grid > :last-child:nth-child(odd) .shoexo-collection-image { width: 47%; flex: 0 0 47%; aspect-ratio: 4 / 3; }
+  .shoexo-collection-grid > :last-child:nth-child(odd) .shoexo-collection-body { justify-content: center; }
+}
+@media (max-width:575px) {
+  .shoexo-collection-grid { grid-template-columns: minmax(0,1fr); }
+  .shoexo-collection-grid > :last-child:nth-child(odd) .shoexo-collection-card { flex-direction: column; }
+  .shoexo-collection-grid > :last-child:nth-child(odd) .shoexo-collection-image { width: 100%; flex: auto; }
+  .shoexo-collection-grid > :last-child:nth-child(odd) .shoexo-audience-card .shoexo-collection-body { justify-content: space-between; }
+  .shoexo-collection-card { border-radius: 16px; }
+  .shoexo-collection-image, .shoexo-collection-grid > :last-child:nth-child(odd) .shoexo-collection-image { aspect-ratio: 16 / 11; }
+  .shoexo-collection-card h3 { font-size: 23px; }
+  .shoexo-promo-footer { padding-top: 12px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .shoexo-collection-card,.shoexo-collection-card *,.shoexo-collection-link * { transition:none!important; animation:none!important; transform:none!important; }
+}
