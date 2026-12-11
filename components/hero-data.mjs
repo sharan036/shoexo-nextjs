@@ -1,7 +1,7 @@
 // All names and source imagery come from the supplied Shoexo template.
 // The shorter stage labels and color palettes are presentation choices.
 export const slides = [
-  ['original-banner', 'Premium Footwear', 'Sneakers', '#d5c7b7', '#f5eee5', '#b09a80', '#fffaf3', '#252e38'],
+  ['original-banner', 'Premium Footwear', 'Premium Footwear', '#d5c7b7', '#f5eee5', '#b09a80', '#fffaf3', '#252e38'],
   ['product-1', 'Floral Print Casual Sneakers', 'Floral Sneakers', '#b6c9c1', '#e9f2ec', '#8ba99b', '#f6fff9', '#253d35'],
   ['product-2', 'Beige Comfort Slide Sandals', 'Comfort Slides', '#d2bda5', '#f6eadb', '#ad9478', '#fff9ef', '#403329'],
   ['product-3', 'Performance Running Shoes', 'Running Shoes', '#98c0d4', '#e0f1f8', '#6999b1', '#f2fbff', '#20394c'],
