@@ -20,7 +20,7 @@ export default function View404() {
                   <ol className={"breadcrumb"}>
                     {" "}
                     <li className={"breadcrumb-item"}>
-                      <a href={"/index.html"}>{"Home"}</a>
+                      <a href={"/"}>{"Home"}</a>
                     </li>
                     {" "}
                     <li className={"breadcrumb-item active"} aria-current={"page"}>{"404 Error Page"}</li>
@@ -71,7 +71,7 @@ export default function View404() {
                   {" "}
                   <div className={"error-page-content-body"}>
                     {" "}
-                    <a className={"btn-default wow fadeInUp"} data-wow-delay={"0.4s"} href={"/index.html"}>{"Back To Homepage"}</a>
+                    <a className={"btn-default wow fadeInUp"} data-wow-delay={"0.4s"} href={"/"}>{"Back To Homepage"}</a>
                     {" "}
                   </div>
                   {" "}
