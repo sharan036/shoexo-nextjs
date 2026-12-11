@@ -76,7 +76,7 @@ test('home uses the new hero without replacing other storefront sections', () =>
 test('hero CTA and shared navigation use scoped theme and scroll styles', () => {
   const css=read('public/css/animated-hero.css');
   assert.match(css,/\.shoe-hero \.shoe-hero-cta \.btn-default/);
-  assert.match(css,/header\.main-header\s*\{position:sticky/);
+  assert.match(read('public/css/boutique-navbar.css'),/header\.main-header\.boutique-header\s*\{position:sticky/);
   assert.match(read('components/Header.jsx'),/classList\.toggle\('is-scrolled'/);
 });
 
@@ -92,4 +92,18 @@ test('homepage category cards keep all six original assets and shop links', () =
   assert.match(categories,/IntersectionObserver/);
   assert.match(read('app/layout.jsx'),/animated-categories\.css/);
   assert.match(read('public/css/animated-categories.css'),/prefers-reduced-motion/);
+});
+
+test('boutique navigation keeps storefront routes, accessible controls and responsive breakpoints', () => {
+  const header=read('components/Header.jsx');
+  const css=read('public/css/boutique-navbar.css');
+  for(const href of ['/index.html','/products.html','/blog.html','/contact.html','/login.html','/account-wishlist.html','/account-dashboard.html','/cart.html','/checkout.html','/faqs.html','/about.html','/forgot-password.html','/account-order.html','/account-download.html','/order-received.html','/testimonials.html','/404.html']) assert.ok(header.includes(href),href);
+  assert.match(header,/aria-expanded/);
+  assert.match(header,/aria-controls="shoexo-navigation"/);
+  assert.match(header,/data-bs-target="#exampleModal"/);
+  assert.match(header,/Escape/);
+  assert.match(css,/max-width:1179px/);
+  assert.match(css,/max-width:767px/);
+  assert.match(css,/prefers-reduced-motion/);
+  assert.match(read('app/layout.jsx'),/boutique-navbar\.css/);
 });
