@@ -107,3 +107,13 @@ test('boutique navigation keeps storefront routes, accessible controls and respo
   assert.match(css,/prefers-reduced-motion/);
   assert.match(read('app/layout.jsx'),/boutique-navbar\.css/);
 });
+
+
+test('initial navbar is transparent with a scrollable page and hero spacing', () => {
+  const css=read('public/css/boutique-navbar.css');
+  assert.match(css,/\.boutique-nav-surface\s*\{position:relative;background:transparent/);
+  assert.match(css,/\.boutique-header\.is-scrolled \.boutique-nav-surface\s*\{background-color:rgba/);
+  assert.match(css,/html, body\s*\{\s*scrollbar-width: none/);
+  assert.match(css,/html::-webkit-scrollbar, body::-webkit-scrollbar\s*\{\s*display: none/);
+  assert.match(css,/padding-top: calc\(43px \+ var\(--boutique-hero-nav-height\)\)/);
+});
