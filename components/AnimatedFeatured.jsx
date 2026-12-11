@@ -32,7 +32,7 @@ export default function AnimatedFeatured() {
         animation.finished.catch(() => {}).finally(() => animations.delete(animation));
       }
     }, { threshold: .12 });
-    root.current.querySelectorAll('[data-feature-reveal]').forEach(el => observer.observe(el));
+    root.current.querySelectorAll('[data-feature-reveal]').forEach(el => { if (!el.closest('.shoexo-product-grid-root')) observer.observe(el); });
     const onPreference = () => {
       if (reduced.matches) { observer.disconnect(); animations.forEach(a => a.cancel()); }
     };
