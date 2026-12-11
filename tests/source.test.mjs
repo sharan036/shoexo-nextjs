@@ -79,3 +79,17 @@ test('hero CTA and shared navigation use scoped theme and scroll styles', () => 
   assert.match(css,/header\.main-header\s*\{position:sticky/);
   assert.match(read('components/Header.jsx'),/classList\.toggle\('is-scrolled'/);
 });
+
+
+test('homepage category cards keep all six original assets and shop links', () => {
+  const home=read('views/ViewIndex.jsx');
+  const categories=read('components/AnimatedCategories.jsx');
+  assert.match(home,/<AnimatedCategories\s*\/>/);
+  assert.match(home,/featured-category-item-list/);
+  for (const name of ['Sneaker Shoes','Running Shoes','Casual Shoes','Sports Shoes','Formal Shoes','Canvas Shoes']) assert.ok(categories.includes(name),name);
+  for(let i=1;i<=6;i++) assert.ok(existsSync(new URL(`public/images/category-item-image-${i}.jpg`,root)));
+  assert.match(categories,/href="\/products\.html"/);
+  assert.match(categories,/IntersectionObserver/);
+  assert.match(read('app/layout.jsx'),/animated-categories\.css/);
+  assert.match(read('public/css/animated-categories.css'),/prefers-reduced-motion/);
+});
