@@ -3,24 +3,24 @@
 import { useEffect, useRef, useState } from 'react';
 
 const links = [
-  { label: 'Home', href: '/index.html' },
-  { label: 'Shop', href: '/products.html' },
-  { label: 'Blog', href: '/blog.html' },
+  { label: 'Home', href: '/' },
+  { label: 'Shop', href: '/products' },
+  { label: 'Blog', href: '/blog' },
   { label: 'My Account', children: [
-    ['Login / Register', '/login.html'],
-    ['Forgot Password', '/forgot-password.html'],
-    ['My Order', '/account-order.html'],
-    ['My Download', '/account-download.html'],
+    ['Login / Register', '/login'],
+    ['Forgot Password', '/forgot-password'],
+    ['My Order', '/account-order'],
+    ['My Download', '/account-download'],
   ] },
   { label: 'Pages', children: [
-    ['Checkout', '/checkout.html'],
-    ['Order Received', '/order-received.html'],
-    ['About Us', '/about.html'],
-    ['Testimonials', '/testimonials.html'],
-    ['FAQs', '/faqs.html'],
-    ['404', '/404.html'],
+    ['Checkout', '/checkout'],
+    ['Order Received', '/order-received'],
+    ['About Us', '/about'],
+    ['Testimonials', '/testimonials'],
+    ['FAQs', '/faqs'],
+    ['404', '/404'],
   ] },
-  { label: 'Contact Us', href: '/contact.html' },
+  { label: 'Contact Us', href: '/contact' },
 ];
 
 function Icon({ name }) {
@@ -87,7 +87,7 @@ export default function Header() {
       <header ref={headerRef} className="main-header boutique-header">
         <div className="boutique-nav-surface">
           <nav className="boutique-nav container" aria-label="Main navigation">
-            <a className="boutique-brand" href="/index.html" aria-label="Shoexo home">
+            <a className="boutique-brand" href="/" aria-label="Shoexo home">
               <img src="/images/logo.svg" alt="Shoexo" />
             </a>
             <div id="shoexo-navigation" className="boutique-navigation" data-open={mobileOpen} data-lenis-prevent>
@@ -112,18 +112,18 @@ export default function Header() {
                 ))}
               </ul>
               <div className="boutique-mobile-shortcuts">
-                <a href="/account-wishlist.html">Wishlist</a>
-                <a href="/account-dashboard.html">My account</a>
-                <a href="/cart.html">Shopping bag</a>
+                <a href="/account-wishlist">Wishlist</a>
+                <a href="/account-dashboard">My account</a>
+                <a href="/cart">Shopping bag</a>
               </div>
             </div>
             <div className="boutique-actions">
               <button type="button" className="boutique-search" aria-label="Search products" data-bs-toggle="modal" data-bs-target="#exampleModal" onClick={closeMenu}>
                 <Icon name="search" /><span>Search</span>
               </button>
-              <a className="boutique-icon boutique-wishlist" href="/account-wishlist.html" aria-label="Wishlist"><Icon name="wishlist" /></a>
-              <a className="boutique-icon boutique-account" href="/account-dashboard.html" aria-label="My account"><Icon name="user" /></a>
-              <a className="boutique-icon boutique-cart" href="/cart.html" aria-label="Shopping bag"><Icon name="cart" /></a>
+              <a className="boutique-icon boutique-wishlist" href="/account-wishlist" aria-label="Wishlist"><Icon name="wishlist" /></a>
+              <a className="boutique-icon boutique-account" href="/account-dashboard" aria-label="My account"><Icon name="user" /></a>
+              <a className="boutique-icon boutique-cart" href="/cart" aria-label="Shopping bag"><Icon name="cart" /></a>
               <button ref={menuButton} className="boutique-menu-toggle" type="button" aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={mobileOpen} aria-controls="shoexo-navigation" onClick={() => { setMobileOpen(v => !v); setExpanded(null); }}>
                 <span/><span/>
               </button>
