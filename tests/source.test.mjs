@@ -85,7 +85,7 @@ test('homepage category cards keep all six original assets and shop links', () =
   const home=read('views/ViewIndex.jsx');
   const categories=read('components/AnimatedCategories.jsx');
   assert.match(home,/<AnimatedCategories\s*\/>/);
-  assert.match(home,/featured-category-item-list/);
+  assert.match(categories,/shoexo-audience/);
   for (const name of ['Sneaker Shoes','Running Shoes','Casual Shoes','Sports Shoes','Formal Shoes','Canvas Shoes']) assert.ok(categories.includes(name),name);
   for(let i=1;i<=6;i++) assert.ok(existsSync(new URL(`public/images/category-item-image-${i}.jpg`,root)));
   assert.match(categories,/href="\/products\.html"/);
@@ -116,4 +116,19 @@ test('initial navbar is transparent with a scrollable page and hero spacing', ()
   assert.match(css,/html, body\s*\{\s*scrollbar-width: none/);
   assert.match(css,/html::-webkit-scrollbar, body::-webkit-scrollbar\s*\{\s*display: none/);
   assert.match(css,/padding-top: calc\(43px \+ var\(--boutique-hero-nav-height\)\)/);
+});
+
+test('audience and promotional collections preserve all original assets, copy and codes', () => {
+  const home=read('views/ViewIndex.jsx');
+  const component=read('components/AnimatedCategories.jsx');
+  assert.match(home,/<AnimatedCategories\s*\/>/);
+  assert.match(home,/featured-products/);
+  for (const name of ['For Men','For Women','For Kids','Premium Collection','Best Seller','Limited Offer','SANDAL20','STYLE25','BOOT30','On Orders $149 & Above','Buy Any Two & Save 25%','Flat 30% Off Winter Collection']) assert.ok(component.includes(name),name);
+  for (let i=1;i<=3;i++) {
+    assert.ok(existsSync(new URL(`public/images/featured-category-item-image-${i}.jpg`,root)));
+    assert.ok(existsSync(new URL(`public/images/promo-code-item-image-${i}.jpg`,root)));
+  }
+  assert.match(component,/shoexo-promotions/);
+  assert.match(component,/data-category-reveal=\{index\}/);
+  assert.match(read('public/css/animated-categories.css'),/\.shoexo-collection-grid/);
 });
