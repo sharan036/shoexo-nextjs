@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { products } from './product-data.mjs';
 
-const money = amount => '₹' + amount.toFixed(2);
+const money = amount => '₹' + amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const productImage = product => `/images/product-image-${product.id}.jpg`;
 
 function Arrow() {
@@ -40,7 +40,7 @@ export default function ProductGrid({ ids = [1,2,3,4,5,6,7,8,9], columns = 4 }) 
         const animation = entry.target.animate([
           { opacity: 0, transform: 'translateY(30px) scale(.975)' },
           { opacity: 1, transform: 'translateY(0) scale(1)' },
-        ], { duration: 780, delay: Number(entry.target.dataset.featureReveal) * 85, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+        ], { duration: 780, delay: (Number(entry.target.dataset.featureReveal) % columns) * 85, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
         animations.add(animation);
         animation.finished.catch(() => {}).finally(() => animations.delete(animation));
       }
@@ -51,7 +51,7 @@ export default function ProductGrid({ ids = [1,2,3,4,5,6,7,8,9], columns = 4 }) 
     };
     reduced.addEventListener('change', onPreference);
     return () => { observer.disconnect(); reduced.removeEventListener('change', onPreference); animations.forEach(a => a.cancel()); };
-  }, []);
+  }, [columns]);
 
   useEffect(() => {
     if (preview && dialog.current && !dialog.current.open) dialog.current.showModal();
