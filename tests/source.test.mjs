@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+const root = new URL('../', import.meta.url);
+const read = file => readFileSync(new URL(file, root), 'utf8');
+const manifest = JSON.parse(read('tests/route-manifest.json'));
+const sources = [...readdirSync(new URL('views/', root)).filter(f => f.endsWith('.jsx')).map(f => `views/${f}`), ...readdirSync(new URL('components/', root)).filter(f => f.endsWith('.jsx')).map(f => `components/${f}`)];
+test('all 29 reference pages have JSX views and registered routes', () => {
+  assert.equal(Object.keys(manifest).length, 29);
+  for (const [slug, page] of Object.entries(manifest)) {
+    assert.ok(existsSync(new URL(`views/${page.component}.jsx`, root)), slug);
+    assert.ok(read('views/index.js').includes(`"${slug}": ${page.component}`), slug);
+  }
+});
+test('all local links and media in views resolve to routes or copied assets', () => {
+  for (const file of sources) {
+    const text = read(file);
+    for (const [, path] of text.matchAll(/(?:href|src)=\{"(\/[^"#?]+)"\}/g)) {
+      if (path.endsWith('.html')) assert.ok(Object.hasOwn(manifest, path.slice(1,-5)), `${file}: ${path}`);
+      else assert.ok(existsSync(new URL(`public${path}`,root)), `${file}: ${path}`);
+    }
+  }
+});
+test('all 17 original runtime scripts are available', () => {
+  const loader = read('components/TemplateScripts.jsx');
+  const names = [...loader.matchAll(/'([^']+\.js)'/g)].map(m=>m[1]);
+  assert.equal(names.length,17);
+  for (const name of names) assert.ok(existsSync(new URL(`public/js/${name}`,root)),name);
+});
+test('all CSS media references resolve (webfonts installed by postinstall)', () => {
+  for (const file of readdirSync(new URL('public/css/',root))) {
+    for (const [, raw] of read(`public/css/${file}`).matchAll(/url\(\s*['"]?([^)'"\s]+)['"]?\s*\)/g)) {
+      if (raw.startsWith('../webfonts/') || /^(data:|https?:|#)/.test(raw)) continue;
+      assert.ok(existsSync(new URL(`public/css/${raw}`,root)), `${file}: ${raw}`);
+    }
+  }
+});
+
+test('animated hero uses ten local storefront images and clamps navigation', async () => {
+  const { slides, clampIndex } = await import('../components/hero-data.mjs');
+  assert.equal(slides.length, 10);
+  assert.equal(new Set(slides.map(s=>s.id)).size, slides.length);
+  assert.equal(clampIndex(-1),0);
+  assert.equal(clampIndex(100),9);
+  assert.equal(clampIndex(4),4);
+  for (const slide of slides) {
+    assert.ok(existsSync(new URL(`public${slide.image}`, root)),slide.image);
+    for (const key of ['bgA','bgB','bgDeep','glow','ink']) assert.match(slide[key],/^#[0-9a-f]{6}$/i);
+  }
+  assert.equal(typeof (await import('../components/hero-motion.mjs')).mountHero,'function');
+});
+test('home uses the new hero without replacing other storefront sections', () => {
+  const home=read('views/ViewIndex.jsx');
+  assert.match(home,/<AnimatedHero\s*\/>/);
+  assert.match(home,/our-category/);
+  const hero=read('components/AnimatedHero.jsx');
+  assert.match(hero,/Explore Collection/);
+  assert.match(hero,/Premium <span>Footwear/);
+  assert.doesNotMatch(hero,/Member points|GOLD|Add to bag|free shipping|Size guide/);
+  assert.match(read('app/layout.jsx'),/animated-hero\.css/);
+});

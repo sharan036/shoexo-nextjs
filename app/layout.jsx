@@ -1,0 +1,35 @@
+import Preloader from '../components/Preloader';
+import Topbar from '../components/Topbar';
+import Header from '../components/Header';
+import Footer from '../components/Footer';
+import TemplateScripts from '../components/TemplateScripts';
+
+export const metadata = {
+  title: 'Shoexo - Shoes Store & Footwear Shop HTML Template',
+  authors: [{ name: 'AwaikenThemes' }],
+  icons: { icon: '/images/favicon.png' },
+};
+export const viewport = { width: 'device-width', initialScale: 1, maximumScale: 1 };
+const stylesheets = ['bootstrap.min.css', 'slicknav.min.css', 'swiper-bundle.min.css', 'all.min.css', 'animate.css', 'magnific-popup.css', 'mousecursor.css', 'custom.css', 'animated-hero.css'];
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="zxx">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com/" />
+        <link rel="preconnect" href="https://fonts.gstatic.com/" crossOrigin="anonymous" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@200..700&family=Stack+Sans+Text:wght@200..700&display=swap" />
+        {stylesheets.map(file => <link key={file} rel="stylesheet" href={`/css/${file}`} />)}
+      </head>
+      <body>
+        <Preloader />
+        <Topbar />
+        <Header />
+        {children}
+        <Footer />
+        <TemplateScripts />
+        <noscript><style>{'.preloader{display:none!important}.wow{visibility:visible!important}'}</style></noscript>
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,147 @@
+{
+  "404": {
+    "component": "View404",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Page Not Found"
+  },
+  "about": {
+    "component": "ViewAbout",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "About Us"
+  },
+  "account-address": {
+    "component": "ViewAccountAddress",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Addresses"
+  },
+  "account-addresses": {
+    "component": "ViewAccountAddresses",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Billing Address"
+  },
+  "account-dashboard": {
+    "component": "ViewAccountDashboard",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "My Account"
+  },
+  "account-details": {
+    "component": "ViewAccountDetails",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Account details"
+  },
+  "account-download": {
+    "component": "ViewAccountDownload",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Downloads"
+  },
+  "account-order": {
+    "component": "ViewAccountOrder",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Orders"
+  },
+  "account-orders-details": {
+    "component": "ViewAccountOrdersDetails",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Order Details"
+  },
+  "account-wishlist": {
+    "component": "ViewAccountWishlist",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Wishlist"
+  },
+  "blog-single": {
+    "component": "ViewBlogSingle",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Walking Shoes That..."
+  },
+  "blog": {
+    "component": "ViewBlog",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Our Blog"
+  },
+  "cart": {
+    "component": "ViewCart",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Cart"
+  },
+  "checkout": {
+    "component": "ViewCheckout",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Checkout"
+  },
+  "contact": {
+    "component": "ViewContact",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Contact Us"
+  },
+  "delivery-policy": {
+    "component": "ViewDeliveryPolicy",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Shipping & Delivery Policy"
+  },
+  "empty-cart": {
+    "component": "ViewEmptyCart",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Nothing in Here!"
+  },
+  "faqs": {
+    "component": "ViewFaqs",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Frequently Asked Questions"
+  },
+  "forgot-password": {
+    "component": "ViewForgotPassword",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Forgot Password"
+  },
+  "index-2": {
+    "component": "ViewIndex2",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Premium Footwear"
+  },
+  "index": {
+    "component": "ViewIndex",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Premium Footwear"
+  },
+  "login": {
+    "component": "ViewLogin",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Login & Sign Up"
+  },
+  "order-received": {
+    "component": "ViewOrderReceived",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Order Received"
+  },
+  "privacy-policy": {
+    "component": "ViewPrivacyPolicy",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Privacy Policy"
+  },
+  "product-single": {
+    "component": "ViewProductSingle",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Floral Print Casual Sneakers"
+  },
+  "products": {
+    "component": "ViewProducts",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Our Products"
+  },
+  "refund-return": {
+    "component": "ViewRefundReturn",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Refund & Return Policy"
+  },
+  "term-condition": {
+    "component": "ViewTermCondition",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Term & Condition"
+  },
+  "testimonials": {
+    "component": "ViewTestimonials",
+    "title": "Shoexo - Shoes Store & Footwear Shop HTML Template",
+    "heading": "Testimonials"
+  }
+}
