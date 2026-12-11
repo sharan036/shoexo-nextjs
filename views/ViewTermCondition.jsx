@@ -20,7 +20,7 @@ export default function ViewTermCondition() {
                   <ol className={"breadcrumb"}>
                     {" "}
                     <li className={"breadcrumb-item"}>
-                      <a href={"/index.html"}>{"Home"}</a>
+                      <a href={"/"}>{"Home"}</a>
                     </li>
                     {" "}
                     <li className={"breadcrumb-item active"} aria-current={"page"}>{"Term & Condition"}</li>
@@ -159,7 +159,7 @@ export default function ViewTermCondition() {
                   {" "}
                   <p>
                     {"Welcome to "}
-                    <a href={"/index-2.html"}>{"Shoexo"}</a>
+                    <a href={"/index-2"}>{"Shoexo"}</a>
                     {" By accessing or using our website, you agree to comply with and be bound by the following Terms & Conditions. Please read them carefully before using our services."}
                   </p>
                   {" "}
@@ -412,7 +412,7 @@ export default function ViewTermCondition() {
                     {" "}
                     <p className={"wow fadeInUp"}>
                       {"All content on this website including images, logos, and text is the property of "}
-                      <a href={"/index-2.html"}>{"Nexfit"}</a>
+                      <a href={"/index-2"}>{"Nexfit"}</a>
                       {" and protected by copyright laws. Unauthorized use is strictly prohibited."}
                     </p>
                     {" "}
