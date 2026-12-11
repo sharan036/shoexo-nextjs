@@ -20,7 +20,7 @@ export default function ViewBlog() {
                   <ol className={"breadcrumb"}>
                     {" "}
                     <li className={"breadcrumb-item"}>
-                      <a href={"/index.html"}>{"Home"}</a>
+                      <a href={"/"}>{"Home"}</a>
                     </li>
                     {" "}
                     <li className={"breadcrumb-item active"} aria-current={"page"}>{"Our Blog"}</li>
@@ -55,7 +55,7 @@ export default function ViewBlog() {
                   {" "}
                   <div className={"post-item-image"}>
                     {" "}
-                    <a href={"/blog-single.html"} data-cursor-text={"View"}>
+                    <a href={"/blog-single"} data-cursor-text={"View"}>
                       {" "}
                       <figure className={"image-anime"}>
                         {" "}
@@ -72,14 +72,14 @@ export default function ViewBlog() {
                     <div className={"post-item-content"}>
                       {" "}
                       <h2>
-                        <a href={"/blog-single.html"}>{"Walking Shoes That Deliver Ultimate Everyday Comfort"}</a>
+                        <a href={"/blog-single"}>{"Walking Shoes That Deliver Ultimate Everyday Comfort"}</a>
                       </h2>
                       {" "}
                     </div>
                     {" "}
                     <div className={"post-item-btn"}>
                       {" "}
-                      <a href={"/blog-single.html"} className={"readmore-btn"}>{"Read More"}</a>
+                      <a href={"/blog-single"} className={"readmore-btn"}>{"Read More"}</a>
                       {" "}
                     </div>
                     {" "}
@@ -93,7 +93,7 @@ export default function ViewBlog() {
                   {" "}
                   <div className={"post-item-image"}>
                     {" "}
-                    <a href={"/blog-single.html"} data-cursor-text={"View"}>
+                    <a href={"/blog-single"} data-cursor-text={"View"}>
                       {" "}
                       <figure className={"image-anime"}>
                         {" "}
@@ -110,14 +110,14 @@ export default function ViewBlog() {
                     <div className={"post-item-content"}>
                       {" "}
                       <h2>
-                        <a href={"/blog-single.html"}>{"Office Footwear Styles For Professional Everyday Wear"}</a>
+                        <a href={"/blog-single"}>{"Office Footwear Styles For Professional Everyday Wear"}</a>
                       </h2>
                       {" "}
                     </div>
                     {" "}
                     <div className={"post-item-btn"}>
                       {" "}
-                      <a href={"/blog-single.html"} className={"readmore-btn"}>{"Read More"}</a>
+                      <a href={"/blog-single"} className={"readmore-btn"}>{"Read More"}</a>
                       {" "}
                     </div>
                     {" "}
@@ -131,7 +131,7 @@ export default function ViewBlog() {
                   {" "}
                   <div className={"post-item-image"}>
                     {" "}
-                    <a href={"/blog-single.html"} data-cursor-text={"View"}>
+                    <a href={"/blog-single"} data-cursor-text={"View"}>
                       {" "}
                       <figure className={"image-anime"}>
                         {" "}
@@ -148,14 +148,14 @@ export default function ViewBlog() {
                     <div className={"post-item-content"}>
                       {" "}
                       <h2>
-                        <a href={"/blog-single.html"}>{"Step Into Style With Trending Footwear Collections"}</a>
+                        <a href={"/blog-single"}>{"Step Into Style With Trending Footwear Collections"}</a>
                       </h2>
                       {" "}
                     </div>
                     {" "}
                     <div className={"post-item-btn"}>
                       {" "}
-                      <a href={"/blog-single.html"} className={"readmore-btn"}>{"Read More"}</a>
+                      <a href={"/blog-single"} className={"readmore-btn"}>{"Read More"}</a>
                       {" "}
                     </div>
                     {" "}
@@ -169,7 +169,7 @@ export default function ViewBlog() {
                   {" "}
                   <div className={"post-item-image"}>
                     {" "}
-                    <a href={"/blog-single.html"} data-cursor-text={"View"}>
+                    <a href={"/blog-single"} data-cursor-text={"View"}>
                       {" "}
                       <figure className={"image-anime"}>
                         {" "}
@@ -186,14 +186,14 @@ export default function ViewBlog() {
                     <div className={"post-item-content"}>
                       {" "}
                       <h2>
-                        <a href={"/blog-single.html"}>{"Your Ultimate Guide To Modern Footwear And Fashion"}</a>
+                        <a href={"/blog-single"}>{"Your Ultimate Guide To Modern Footwear And Fashion"}</a>
                       </h2>
                       {" "}
                     </div>
                     {" "}
                     <div className={"post-item-btn"}>
                       {" "}
-                      <a href={"/blog-single.html"} className={"readmore-btn"}>{"Read More"}</a>
+                      <a href={"/blog-single"} className={"readmore-btn"}>{"Read More"}</a>
                       {" "}
                     </div>
                     {" "}
@@ -207,7 +207,7 @@ export default function ViewBlog() {
                   {" "}
                   <div className={"post-item-image"}>
                     {" "}
-                    <a href={"/blog-single.html"} data-cursor-text={"View"}>
+                    <a href={"/blog-single"} data-cursor-text={"View"}>
                       {" "}
                       <figure className={"image-anime"}>
                         {" "}
@@ -224,14 +224,14 @@ export default function ViewBlog() {
                     <div className={"post-item-content"}>
                       {" "}
                       <h2>
-                        <a href={"/blog-single.html"}>{"Find Footwear Inspiration For Every Step You Take"}</a>
+                        <a href={"/blog-single"}>{"Find Footwear Inspiration For Every Step You Take"}</a>
                       </h2>
                       {" "}
                     </div>
                     {" "}
                     <div className={"post-item-btn"}>
                       {" "}
-                      <a href={"/blog-single.html"} className={"readmore-btn"}>{"Read More"}</a>
+                      <a href={"/blog-single"} className={"readmore-btn"}>{"Read More"}</a>
                       {" "}
                     </div>
                     {" "}
@@ -245,7 +245,7 @@ export default function ViewBlog() {
                   {" "}
                   <div className={"post-item-image"}>
                     {" "}
-                    <a href={"/blog-single.html"} data-cursor-text={"View"}>
+                    <a href={"/blog-single"} data-cursor-text={"View"}>
                       {" "}
                       <figure className={"image-anime"}>
                         {" "}
@@ -262,14 +262,14 @@ export default function ViewBlog() {
                     <div className={"post-item-content"}>
                       {" "}
                       <h2>
-                        <a href={"/blog-single.html"}>{"Explore Trending Footwear Guides Reviews And Style Tips"}</a>
+                        <a href={"/blog-single"}>{"Explore Trending Footwear Guides Reviews And Style Tips"}</a>
                       </h2>
                       {" "}
                     </div>
                     {" "}
                     <div className={"post-item-btn"}>
                       {" "}
-                      <a href={"/blog-single.html"} className={"readmore-btn"}>{"Read More"}</a>
+                      <a href={"/blog-single"} className={"readmore-btn"}>{"Read More"}</a>
                       {" "}
                     </div>
                     {" "}
