@@ -17,8 +17,9 @@ test('all local links and media in views resolve to routes or copied assets', ()
   for (const file of sources) {
     const text = read(file);
     for (const [, path] of text.matchAll(/(?:href|src)=\{"(\/[^"#?]+)"\}/g)) {
-      if (path.endsWith('.html')) assert.ok(Object.hasOwn(manifest, path.slice(1,-5)), `${file}: ${path}`);
-      else assert.ok(existsSync(new URL(`public${path}`,root)), `${file}: ${path}`);
+      if (path === '/' || Object.hasOwn(manifest, path.slice(1))) continue;
+      assert.ok(!path.endsWith('.html'), `${file}: legacy page link ${path}`);
+      assert.ok(existsSync(new URL(`public${path}`,root)), `${file}: ${path}`);
     }
   }
 });
@@ -88,7 +89,7 @@ test('homepage category cards keep all six original assets and shop links', () =
   assert.match(categories,/shoexo-audience/);
   for (const name of ['Sneaker Shoes','Running Shoes','Casual Shoes','Sports Shoes','Formal Shoes','Canvas Shoes']) assert.ok(categories.includes(name),name);
   for(let i=1;i<=6;i++) assert.ok(existsSync(new URL(`public/images/category-item-image-${i}.jpg`,root)));
-  assert.match(categories,/href="\/products\.html"/);
+  assert.match(categories,/href="\/products"/);
   assert.match(categories,/IntersectionObserver/);
   assert.match(read('app/layout.jsx'),/animated-categories\.css/);
   assert.match(read('public/css/animated-categories.css'),/prefers-reduced-motion/);
@@ -97,7 +98,7 @@ test('homepage category cards keep all six original assets and shop links', () =
 test('boutique navigation keeps storefront routes, accessible controls and responsive breakpoints', () => {
   const header=read('components/Header.jsx');
   const css=read('public/css/boutique-navbar.css');
-  for(const href of ['/index.html','/products.html','/blog.html','/contact.html','/login.html','/account-wishlist.html','/account-dashboard.html','/cart.html','/checkout.html','/faqs.html','/about.html','/forgot-password.html','/account-order.html','/account-download.html','/order-received.html','/testimonials.html','/404.html']) assert.ok(header.includes(href),href);
+  for(const href of ['/','/products','/blog','/contact','/login','/account-wishlist','/account-dashboard','/cart','/checkout','/faqs','/about','/forgot-password','/account-order','/account-download','/order-received','/testimonials','/404']) assert.ok(header.includes(href),href);
   assert.match(header,/aria-expanded/);
   assert.match(header,/aria-controls="shoexo-navigation"/);
   assert.match(header,/data-bs-target="#exampleModal"/);
@@ -131,4 +132,16 @@ test('audience and promotional collections preserve all original assets, copy an
   assert.match(component,/shoexo-promotions/);
   assert.match(component,/data-category-reveal=\{index\}/);
   assert.match(read('public/css/animated-categories.css'),/\.shoexo-collection-grid/);
+});
+
+
+test('all storefront pages use clean URLs and legacy addresses redirect', async () => {
+  const { default: config } = await import('../next.config.mjs');
+  const redirects=await config.redirects();
+  for (const slug of Object.keys(manifest)) {
+    assert.ok(redirects.some(rule=>rule.source===`/${slug}.html` && rule.destination===(slug==='index'?'/':`/${slug}`) && rule.permanent), slug);
+  }
+  for (const file of sources) {
+    assert.doesNotMatch(read(file), /["']\/?[a-z0-9-]+\.html(?:[?#][^"']*)?["']/i, file);
+  }
 });
