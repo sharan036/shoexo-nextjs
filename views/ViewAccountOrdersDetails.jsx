@@ -20,15 +20,15 @@ export default function ViewAccountOrdersDetails() {
                   <ol className={"breadcrumb"}>
                     {" "}
                     <li className={"breadcrumb-item"}>
-                      <a href={"/index.html"}>{"Home"}</a>
+                      <a href={"/"}>{"Home"}</a>
                     </li>
                     {" "}
                     <li className={"breadcrumb-item"}>
-                      <a href={"/account-dashboard.html"}>{"My Account"}</a>
+                      <a href={"/account-dashboard"}>{"My Account"}</a>
                     </li>
                     {" "}
                     <li className={"breadcrumb-item"}>
-                      <a href={"/account-order.html"}>{"Order"}</a>
+                      <a href={"/account-order"}>{"Order"}</a>
                     </li>
                     {" "}
                     <li className={"breadcrumb-item active"} aria-current={"page"}>{"Order Details"}</li>
@@ -64,49 +64,49 @@ export default function ViewAccountOrdersDetails() {
                   <ul>
                     {" "}
                     <li>
-                      <a href={"/account-dashboard.html"}>
+                      <a href={"/account-dashboard"}>
                         <img src={"/images/icon-dashboard-primary.svg"} alt={""} />
                         {"Dashboard"}
                       </a>
                     </li>
                     {" "}
                     <li>
-                      <a href={"/account-order.html"}>
+                      <a href={"/account-order"}>
                         <img src={"/images/icon-cart-primary.svg"} alt={""} />
                         {"Orders"}
                       </a>
                     </li>
                     {" "}
                     <li>
-                      <a href={"/account-download.html"}>
+                      <a href={"/account-download"}>
                         <img src={"/images/icon-downloads-primary.svg"} alt={""} />
                         {"Downloads"}
                       </a>
                     </li>
                     {" "}
                     <li>
-                      <a href={"/account-address.html"}>
+                      <a href={"/account-address"}>
                         <img src={"/images/icon-location-primary.svg"} alt={""} />
                         {"Addresses"}
                       </a>
                     </li>
                     {" "}
                     <li>
-                      <a href={"/account-details.html"}>
+                      <a href={"/account-details"}>
                         <img src={"/images/icon-user-primary.svg"} alt={""} />
                         {"Account details"}
                       </a>
                     </li>
                     {" "}
                     <li>
-                      <a href={"/account-wishlist.html"}>
+                      <a href={"/account-wishlist"}>
                         <img src={"/images/icon-wishlist-primary.svg"} alt={""} />
                         {"Wishlist"}
                       </a>
                     </li>
                     {" "}
                     <li>
-                      <a href={"/index-2.html"}>
+                      <a href={"/index-2"}>
                         <img src={"/images/icon-logout-primary.svg"} alt={""} />
                         {"Logout"}
                       </a>
