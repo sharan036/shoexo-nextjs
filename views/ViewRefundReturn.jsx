@@ -20,7 +20,7 @@ export default function ViewRefundReturn() {
                   <ol className={"breadcrumb"}>
                     {" "}
                     <li className={"breadcrumb-item"}>
-                      <a href={"/index.html"}>{"Home"}</a>
+                      <a href={"/"}>{"Home"}</a>
                     </li>
                     {" "}
                     <li className={"breadcrumb-item active"} aria-current={"page"}>{"Refund & Return Policy"}</li>
@@ -131,7 +131,7 @@ export default function ViewRefundReturn() {
                   {" "}
                   <p>
                     {"Welcome to "}
-                    <a href={"/index-2.html"}>{"Shoexo"}</a>
+                    <a href={"/index-2"}>{"Shoexo"}</a>
                     {" we aim to ensure complete customer satisfaction. If you are not fully satisfied with your purchase, please review our return and refund policy below."}
                   </p>
                   {" "}
