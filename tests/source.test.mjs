@@ -42,6 +42,9 @@ test('animated hero uses ten local storefront images and clamps navigation', asy
   assert.equal(slides.length, 10);
   assert.equal(slides[0].label, 'Premium Footwear');
   assert.equal(new Set(slides.map(s=>s.label)).size, slides.length);
+  assert.equal(new Set(slides.map(s=>s.subtitle)).size, slides.length);
+  assert.equal(new Set(slides.map(s=>s.description)).size, slides.length);
+  for (const slide of slides) { assert.ok(slide.subtitle); assert.ok(slide.description); }
   assert.equal(new Set(slides.map(s=>s.id)).size, slides.length);
   assert.equal(clampIndex(-1),0);
   assert.equal(clampIndex(100),9);
@@ -58,9 +61,21 @@ test('home uses the new hero without replacing other storefront sections', () =>
   assert.match(home,/our-category/);
   const hero=read('components/AnimatedHero.jsx');
   assert.match(hero,/Explore Collection/);
-  assert.match(hero,/useState\(slides\[0\]\.label\)/);
-  assert.match(hero,/mountHero\(root\.current, setHeadline\)/);
-  assert.match(read('components/hero-motion.mjs'),/onHeadlineChange\(slides\[i\]\.label\)/);
+  assert.match(hero,/useState\(0\)/);
+  assert.match(hero,/mountHero\(root\.current, setSelected\)/);
+  assert.match(hero,/current\.description/);
+  assert.match(hero,/current\.subtitle/);
+  assert.doesNotMatch(hero,/shoe-hero-word-wrap/);
+  const motion = read('components/hero-motion.mjs');
+  assert.match(motion,/newS\.hidden=false;onSlideChange\(i\)/);
+  assert.doesNotMatch(motion,/wordWrap|wordSwap|data-word/);
   assert.doesNotMatch(hero,/Member points|GOLD|Add to bag|free shipping|Size guide/);
   assert.match(read('app/layout.jsx'),/animated-hero\.css/);
+});
+
+test('hero CTA and shared navigation use scoped theme and scroll styles', () => {
+  const css=read('public/css/animated-hero.css');
+  assert.match(css,/\.shoe-hero \.shoe-hero-cta \.btn-default/);
+  assert.match(css,/header\.main-header\s*\{position:sticky/);
+  assert.match(read('components/Header.jsx'),/classList\.toggle\('is-scrolled'/);
 });
