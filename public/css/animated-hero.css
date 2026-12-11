@@ -84,22 +84,3 @@
 .shoe-hero-text-enter .section-sub-title {animation:shoe-hero-copy-reveal .6s cubic-bezier(.22,1,.36,1) both;}
 .shoe-hero-text-enter p {animation:shoe-hero-copy-reveal .7s .08s cubic-bezier(.22,1,.36,1) both;}
 @keyframes shoe-hero-copy-reveal {from {opacity:0;transform:translateY(16px);} to {opacity:1;transform:translateY(0);}}
-/* Keep navigation in document flow; animate the scrolled surface, not the modal container. */
-header.main-header {position:sticky;top:0;z-index:100;}
-header.main-header .header-sticky {
-  transition:background-color .35s ease,box-shadow .35s ease,backdrop-filter .35s ease;
-}
-header.main-header .navbar-brand img {transition:transform .35s cubic-bezier(.22,1,.36,1);}
-header.main-header.is-scrolled .header-sticky {
-  background-color:color-mix(in srgb,var(--bg-color) 94%,transparent);
-  box-shadow:0 8px 24px rgba(37,46,56,.12);
-  backdrop-filter:blur(14px);
-}
-header.main-header.is-scrolled .navbar-brand img {transform:scale(.94);transform-origin:left center;}
-/* Backdrop filters create containing blocks; disable for the search dialog. */
-header.main-header:has(.modal.show),header.main-header:has(.modal.showing) {z-index:1060;}
-header.main-header:has(.modal.show) .header-sticky,header.main-header:has(.modal.showing) .header-sticky {backdrop-filter:none;}
-@media(prefers-reduced-motion:reduce) {
-  header.main-header .header-sticky,header.main-header .navbar-brand img {transition:none!important;}
-  header.main-header.is-scrolled .navbar-brand img {transform:none;}
-}
