@@ -1,8 +1,30 @@
+'use client';
+import { useEffect, useRef } from 'react';
+
 // Converted from the supplied Shoexo HTML template. Original classes and content retained.
 export default function Header() {
+  const headerRef = useRef(null);
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      header.classList.toggle('is-scrolled', window.scrollY > 0 && header.getBoundingClientRect().top <= 1);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, []);
   return (
     <>
-      <header className={"main-header"}>
+      <header ref={headerRef} className={"main-header"}>
         {" "}
         <div className={"header-sticky"}>
           {" "}
