@@ -21,11 +21,11 @@ export default function ViewProductSingle() {
                     <ol className={"breadcrumb"}>
                       {" "}
                       <li className={"breadcrumb-item"}>
-                        <a href={"/index.html"}>{"Home"}</a>
+                        <a href={"/"}>{"Home"}</a>
                       </li>
                       {" "}
                       <li className={"breadcrumb-item"}>
-                        <a href={"/products.html"}>{"Product"}</a>
+                        <a href={"/products"}>{"Product"}</a>
                       </li>
                       {" "}
                       <li className={"breadcrumb-item active"} aria-current={"page"}>{"Product Detail"}</li>
@@ -309,7 +309,7 @@ export default function ViewProductSingle() {
                       {" "}
                       <div className={"product-single-content-btn"}>
                         {" "}
-                        <a href={"/cart.html"} className={"btn-default btn-accent"}>{"Add To Cart"}</a>
+                        <a href={"/cart"} className={"btn-default btn-accent"}>{"Add To Cart"}</a>
                         {" "}
                       </div>
                       {" "}
@@ -737,7 +737,7 @@ export default function ViewProductSingle() {
                     {" "}
                     <div className={"product-item-image"}>
                       {" "}
-                      <a href={"/product-single.html"}>
+                      <a href={"/product-single"}>
                         {" "}
                         <figure>
                           {" "}
@@ -754,7 +754,7 @@ export default function ViewProductSingle() {
                       <ul>
                         {" "}
                         <li>
-                          <a href={"/account-wishlist.html"}>
+                          <a href={"/account-wishlist"}>
                             <img src={"/images/icon-wishlist-primary.svg"} alt={""} />
                           </a>
                         </li>
@@ -766,7 +766,7 @@ export default function ViewProductSingle() {
                         </li>
                         {" "}
                         <li>
-                          <a href={"/cart.html"}>
+                          <a href={"/cart"}>
                             <img src={"/images/icon-cart-primary.svg"} alt={""} />
                           </a>
                         </li>
@@ -794,7 +794,7 @@ export default function ViewProductSingle() {
                     </span>
                     {" "}
                     <h2>
-                      <a href={"/product-single.html"}>{"Floral Print Casual Sneakers"}</a>
+                      <a href={"/product-single"}>{"Floral Print Casual Sneakers"}</a>
                     </h2>
                     {" "}
                     <h3>
@@ -814,7 +814,7 @@ export default function ViewProductSingle() {
                     {" "}
                     <div className={"product-item-image"}>
                       {" "}
-                      <a href={"/product-single.html"}>
+                      <a href={"/product-single"}>
                         {" "}
                         <figure>
                           {" "}
@@ -831,7 +831,7 @@ export default function ViewProductSingle() {
                       <ul>
                         {" "}
                         <li>
-                          <a href={"/account-wishlist.html"}>
+                          <a href={"/account-wishlist"}>
                             <img src={"/images/icon-wishlist-primary.svg"} alt={""} />
                           </a>
                         </li>
@@ -843,7 +843,7 @@ export default function ViewProductSingle() {
                         </li>
                         {" "}
                         <li>
-                          <a href={"/cart.html"}>
+                          <a href={"/cart"}>
                             <img src={"/images/icon-cart-primary.svg"} alt={""} />
                           </a>
                         </li>
@@ -871,7 +871,7 @@ export default function ViewProductSingle() {
                     </span>
                     {" "}
                     <h2>
-                      <a href={"/product-single.html"}>{"Beige Comfort Slide Sandals"}</a>
+                      <a href={"/product-single"}>{"Beige Comfort Slide Sandals"}</a>
                     </h2>
                     {" "}
                     <h3>
@@ -891,7 +891,7 @@ export default function ViewProductSingle() {
                     {" "}
                     <div className={"product-item-image"}>
                       {" "}
-                      <a href={"/product-single.html"}>
+                      <a href={"/product-single"}>
                         {" "}
                         <figure>
                           {" "}
@@ -908,7 +908,7 @@ export default function ViewProductSingle() {
                       <ul>
                         {" "}
                         <li>
-                          <a href={"/account-wishlist.html"}>
+                          <a href={"/account-wishlist"}>
                             <img src={"/images/icon-wishlist-primary.svg"} alt={""} />
                           </a>
                         </li>
@@ -920,7 +920,7 @@ export default function ViewProductSingle() {
                         </li>
                         {" "}
                         <li>
-                          <a href={"/cart.html"}>
+                          <a href={"/cart"}>
                             <img src={"/images/icon-cart-primary.svg"} alt={""} />
                           </a>
                         </li>
@@ -948,7 +948,7 @@ export default function ViewProductSingle() {
                     </span>
                     {" "}
                     <h2>
-                      <a href={"/product-single.html"}>{"Performance Running Shoes"}</a>
+                      <a href={"/product-single"}>{"Performance Running Shoes"}</a>
                     </h2>
                     {" "}
                     <h3>
@@ -968,7 +968,7 @@ export default function ViewProductSingle() {
                     {" "}
                     <div className={"product-item-image"}>
                       {" "}
-                      <a href={"/product-single.html"}>
+                      <a href={"/product-single"}>
                         {" "}
                         <figure>
                           {" "}
@@ -985,7 +985,7 @@ export default function ViewProductSingle() {
                       <ul>
                         {" "}
                         <li>
-                          <a href={"/account-wishlist.html"}>
+                          <a href={"/account-wishlist"}>
                             <img src={"/images/icon-wishlist-primary.svg"} alt={""} />
                           </a>
                         </li>
@@ -997,7 +997,7 @@ export default function ViewProductSingle() {
                         </li>
                         {" "}
                         <li>
-                          <a href={"/cart.html"}>
+                          <a href={"/cart"}>
                             <img src={"/images/icon-cart-primary.svg"} alt={""} />
                           </a>
                         </li>
@@ -1025,7 +1025,7 @@ export default function ViewProductSingle() {
                     </span>
                     {" "}
                     <h2>
-                      <a href={"/product-single.html"}>{"Kids Floral Garden Clogs"}</a>
+                      <a href={"/product-single"}>{"Kids Floral Garden Clogs"}</a>
                     </h2>
                     {" "}
                     <h3>
