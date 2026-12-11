@@ -1,226 +1,135 @@
-// Converted from the supplied Shoexo HTML template. Original classes and content retained.
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+
+const navigation = [
+  ['Quick Links', [
+    ['Home', '/'],
+    ['About Us', '/about'],
+    ['New Arrivals', '/products'],
+    ['Best Sellers', '/products'],
+    ['Latest Blog', '/blog'],
+    ['Contact Us', '/contact'],
+  ]],
+  ['Customer Support', [
+    ['My Account', '/account-dashboard'],
+    ['Privacy Policy', '/privacy-policy'],
+    ['Return & Exchange', '/refund-return'],
+    ['FAQs', '/faqs'],
+    ['Track Order', '/order-received'],
+    ['Terms & Conditions', '/term-condition'],
+  ]],
+];
+
+function Arrow() {
+  return <svg viewBox="0 0 24 24" fill="none" width="18" height="18" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>;
+}
+
 export default function Footer() {
+  const root = useRef(null);
+  const [newsletterMessage, setNewsletterMessage] = useState('');
+
+  useEffect(() => {
+    const footer = root.current;
+    if (!footer || !('IntersectionObserver' in window)) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.matches) return;
+    const animations = new Set();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        if (motion.matches || !entry.target.animate) continue;
+        const wordmark = entry.target.hasAttribute('data-footer-wordmark');
+        const animation = entry.target.animate(
+          wordmark
+            ? [{ opacity: 0, transform: 'scale(.98)' }, { opacity: 1, transform: 'scale(1)' }]
+            : [{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'translateY(0)' }],
+          { duration: wordmark ? 1800 : 760, delay: wordmark ? 0 : Number(entry.target.dataset.footerReveal || 0) * 80, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }
+        );
+        animations.add(animation);
+        animation.finished.catch(() => {}).finally(() => animations.delete(animation));
+      }
+    }, { threshold: .12 });
+    footer.querySelectorAll('[data-footer-reveal],[data-footer-wordmark]').forEach(el => observer.observe(el));
+    const onPreference = () => { if (motion.matches) { observer.disconnect(); animations.forEach(a => a.cancel()); } };
+    motion.addEventListener('change', onPreference);
+    return () => { observer.disconnect(); motion.removeEventListener('change', onPreference); animations.forEach(a => a.cancel()); };
+  }, []);
+
+  function subscribe(event) {
+    event.preventDefault();
+    // The original storefront is a static template with no mailing service.
+    setNewsletterMessage('Online newsletter sign-up is not connected yet.');
+  }
+
   return (
-    <>
-      <footer className={"main-footer dark-section"}>
-        {" "}
-        <div className={"container"}>
-          {" "}
-          <div className={"row"}>
-            {" "}
-            <div className={"col-xl-4"}>
-              {" "}
-              {" "}
-              <div className={"about-footer"}>
-                {" "}
-                {" "}
-                <div className={"footer-logo"}>
-                  {" "}
-                  <img src={"/images/logo-white.svg"} alt={""} />
-                  {" "}
-                </div>
-                {" "}
-                {" "}
-                {" "}
-                <div className={"about-footer-content"}>
-                  {" "}
-                  <p>{"78 Market Street Urban, Central City Ahmedabad, Gujarat 380009"}</p>
-                  {" "}
-                  <p>{"Retail Hub, West End Mumbai, Maharashtra 400001"}</p>
-                  {" "}
-                </div>
-                {" "}
-                {" "}
+    <footer ref={root} className="shoexo-vize-footer" aria-label="Site footer">
+      <div className="container">
+        <div className="shoexo-vize-shell">
+          <div className="shoexo-vize-card">
+            <div className="shoexo-vize-grid">
+              <div className="shoexo-vize-brand" data-footer-reveal="0">
+                <a href="/" className="shoexo-vize-logo" aria-label="Shoexo home"><img src="/images/logo.svg" alt="Shoexo" /></a>
+                <p className="shoexo-vize-tagline">Walk Better, Live Better Daily.</p>
+                <address>
+                  <p>78 Market Street Urban, Central City Ahmedabad, Gujarat 380009</p>
+                  <p>Retail Hub, West End Mumbai, Maharashtra 400001</p>
+                </address>
               </div>
-              {" "}
-              {" "}
+              {navigation.map(([heading, links], index) => (
+                <nav key={heading} className="shoexo-vize-links" aria-label={heading} data-footer-reveal={index+1}>
+                  <h2>{heading}</h2>
+                  <ul>{links.map(([label, href]) => <li key={label}><a href={href}>{label}</a></li>)}</ul>
+                </nav>
+              ))}
+              <section className="shoexo-vize-newsletter" aria-labelledby="shoexo-newsletter-title" data-footer-reveal="3">
+                <h2 id="shoexo-newsletter-title">Subscribe Newsletter</h2>
+                <p>Explore new arrivals, collections and store offers.</p>
+                <form id="newslettersForm" onSubmit={subscribe}>
+                  <label className="shoexo-vize-sr" htmlFor="mail">Email address</label>
+                  <input id="mail" name="mail" type="email" autoComplete="email" placeholder="Enter email address" required onChange={() => setNewsletterMessage('')} />
+                  <button type="submit">Subscribe <Arrow /></button>
+                </form>
+                <p className="shoexo-vize-status" role="status">{newsletterMessage}</p>
+                <div className="shoexo-vize-payments" aria-label="Payment method logos">
+                  {Array.from({ length: 6 }, (_, i) => <img key={i} src={`/images/icon-payment-option-${i+1}.svg`} alt="" width="46" height="30" loading="lazy" />)}
+                </div>
+              </section>
             </div>
-            {" "}
-            <div className={"col-xl-8"}>
-              {" "}
-              {" "}
-              <div className={"footer-links-box"}>
-                {" "}
-                {" "}
-                <div className={"footer-links"}>
-                  {" "}
-                  <h2>{"Quick Links"}</h2>
-                  {" "}
-                  <ul>
-                    {" "}
-                    <li>
-                      <a href={"/index-2"}>{"Home"}</a>
-                    </li>
-                    {" "}
-                    <li>
-                      <a href={"/about"}>{"About Us"}</a>
-                    </li>
-                    {" "}
-                    <li>
-                      <a href={"/products"}>{"New Arrivals"}</a>
-                    </li>
-                    {" "}
-                    <li>
-                      <a href={"/products"}>{"Best Sellers"}</a>
-                    </li>
-                    {" "}
-                    <li>
-                      <a href={"/blog"}>{"Latest Blog"}</a>
-                    </li>
-                    {" "}
-                    <li>
-                      <a href={"/contact"}>{"Contact Us"}</a>
-                    </li>
-                    {" "}
-                  </ul>
-                  {" "}
-                </div>
-                {" "}
-                {" "}
-                {" "}
-                <div className={"footer-links"}>
-                  {" "}
-                  <h2>{"Customer Support"}</h2>
-                  {" "}
-                  <ul>
-                    {" "}
-                    <li>
-                      <a href={"/account-dashboard"}>{"My Account"}</a>
-                    </li>
-                    {" "}
-                    <li>
-                      <a href={"/privacy-policy"}>{"Privacy Policy"}</a>
-                    </li>
-                    {" "}
-                    <li>
-                      <a href={"/refund-return"}>{"Return & Exchange"}</a>
-                    </li>
-                    {" "}
-                    <li>
-                      <a href={"/faqs"}>{"FAQs"}</a>
-                    </li>
-                    {" "}
-                    <li>
-                      <a href={"/order-received"}>{"Track Order"}</a>
-                    </li>
-                    {" "}
-                    <li>
-                      <a href={"/term-condition"}>{"Terms & Conditions"}</a>
-                    </li>
-                    {" "}
-                  </ul>
-                  {" "}
-                </div>
-                {" "}
-                {" "}
-                {" "}
-                <div className={"footer-links footer-newsletter-form"}>
-                  {" "}
-                  <h2>{"Subscribe Newsletter"}</h2>
-                  {" "}
-                  {" "}
-                  <div className={"footer-newsletter-form"}>
-                    {" "}
-                    <form id={"newslettersForm"} action={"#"} method={"POST"}>
-                      {" "}
-                      <div className={"form-group"}>
-                        {" "}
-                        <input type={"email"} name={"mail"} className={"form-control"} id={"mail"} placeholder={"Enter email address"} required />
-                        {" "}
-                        <button type={"submit"} className={"btn-default btn-highlighted btn-accent"}>{"Subscribe"}</button>
-                        {" "}
-                      </div>
-                      {" "}
-                    </form>
-                    {" "}
-                  </div>
-                  {" "}
-                  {" "}
-                  {" "}
-                  <div className={"footer-payment-options"}>
-                    {" "}
-                    <ul>
-                      {" "}
-                      <li>
-                        <a href={"#"}>
-                          <img src={"/images/icon-payment-option-1.svg"} alt={""} />
-                        </a>
-                      </li>
-                      {" "}
-                      <li>
-                        <a href={"#"}>
-                          <img src={"/images/icon-payment-option-2.svg"} alt={""} />
-                        </a>
-                      </li>
-                      {" "}
-                      <li>
-                        <a href={"#"}>
-                          <img src={"/images/icon-payment-option-3.svg"} alt={""} />
-                        </a>
-                      </li>
-                      {" "}
-                      <li>
-                        <a href={"#"}>
-                          <img src={"/images/icon-payment-option-4.svg"} alt={""} />
-                        </a>
-                      </li>
-                      {" "}
-                      <li>
-                        <a href={"#"}>
-                          <img src={"/images/icon-payment-option-5.svg"} alt={""} />
-                        </a>
-                      </li>
-                      {" "}
-                      <li>
-                        <a href={"#"}>
-                          <img src={"/images/icon-payment-option-6.svg"} alt={""} />
-                        </a>
-                      </li>
-                      {" "}
-                    </ul>
-                    {" "}
-                  </div>
-                  {" "}
-                  {" "}
-                </div>
-                {" "}
-                {" "}
-              </div>
-              {" "}
-              {" "}
-            </div>
-            {" "}
           </div>
-          {" "}
-        </div>
-        {" "}
-        {" "}
-        <div className={"footer-copyright"}>
-          {" "}
-          <div className={"container"}>
-            {" "}
-            <div className={"row"}>
-              {" "}
-              <div className={"col-lg-12"}>
-                {" "}
-                {" "}
-                <div className={"footer-copyright-text"}>
-                  {" "}
-                  <p>{"Copyright © 2026 All Rights Reserved."}</p>
-                  {" "}
-                </div>
-                {" "}
-                {" "}
-              </div>
-              {" "}
-            </div>
-            {" "}
+          <div className="shoexo-vize-legal">
+            <p>© 2026 Shoexo. All rights reserved.</p>
+            <nav aria-label="Legal links">
+              <a href="/privacy-policy">Privacy Policy</a>
+              <a href="/term-condition">Terms &amp; Conditions</a>
+            </nav>
           </div>
-          {" "}
         </div>
-        {" "}
-        {" "}
-      </footer>
-    </>
+        <div className="shoexo-vize-wordmark" data-footer-wordmark aria-hidden="true">
+          <svg className="shoexo-vize-filter" width="0" height="0" focusable="false">
+            <defs>
+              <filter id="shoexo-footer-glass" x="-20%" y="-30%" width="140%" height="160%" colorInterpolationFilters="sRGB">
+                <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blurredAlpha"/>
+                <feOffset in="blurredAlpha" dx="0" dy="3" result="lowerEdge"/>
+                <feComposite in="SourceAlpha" in2="lowerEdge" operator="out" result="highlightMask"/>
+                <feFlood floodColor="#fff" floodOpacity=".92" result="highlight"/>
+                <feComposite in="highlight" in2="highlightMask" operator="in" result="litEdge"/>
+                <feOffset in="blurredAlpha" dx="0" dy="-3" result="upperEdge"/>
+                <feComposite in="SourceAlpha" in2="upperEdge" operator="out" result="shadowMask"/>
+                <feFlood floodColor="#82786e" floodOpacity=".23" result="shade"/>
+                <feComposite in="shade" in2="shadowMask" operator="in" result="darkEdge"/>
+                <feDropShadow in="SourceGraphic" dx="0" dy="6" stdDeviation="5" floodColor="#776b5e" floodOpacity=".22" result="castShadow"/>
+                <feMerge><feMergeNode in="castShadow"/><feMergeNode in="litEdge"/><feMergeNode in="darkEdge"/></feMerge>
+              </filter>
+            </defs>
+          </svg>
+          <svg className="shoexo-vize-wordmark-art" viewBox="0 0 1200 250" role="presentation" focusable="false">
+            <defs><linearGradient id="shoexo-footer-letter-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#fffdf9"/><stop offset="100%" stopColor="#e8e2d9"/></linearGradient></defs>
+            <text x="600" y="202" textAnchor="middle" textLength="1130" lengthAdjust="spacingAndGlyphs" fill="url(#shoexo-footer-letter-fill)" filter="url(#shoexo-footer-glass)">shoexo</text>
+          </svg>
+        </div>
+      </div>
+    </footer>
   );
 }
