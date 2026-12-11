@@ -1,5 +1,5 @@
-/* Featured products and collections — homepage-only Shoexo styling. */
-.shoexo-featured { --feature-ink: #252e38; --feature-ease: cubic-bezier(.22,1,.36,1); color: var(--feature-ink); }
+/* Shared product cards and homepage featured collection. */
+.shoexo-featured, .shoexo-product-grid-root { --feature-ink: #252e38; --feature-ease: cubic-bezier(.22,1,.36,1); color: var(--feature-ink); }
 .shoexo-featured .shoexo-feature-section { padding: 0 0 clamp(48px,6vw,86px); }
 .shoexo-feature-heading { display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:18px; margin-bottom:clamp(22px,3vw,38px); }
 .shoexo-feature-heading .section-title { margin:0; max-width:760px; }
@@ -41,7 +41,7 @@
 .shoexo-feature-lifestyle img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .85s var(--feature-ease); }
 .shoexo-feature-cutout { position:relative; grid-column:1; grid-row:1; display:grid; align-items:center; margin:0; padding:12px 0 12px 12px; z-index:1; }
 .shoexo-feature-cutout img { display:block; width:100%; max-height:100%; object-fit:contain; transition:transform .85s var(--feature-ease); filter:drop-shadow(0 8px 10px #252e3818); }
-.shoexo-featured :is(a,button):focus-visible { outline:2px solid #8d6c4c; outline-offset:3px; }
+:is(.shoexo-featured,.shoexo-product-grid-root) :is(a,button):focus-visible { outline:2px solid #8d6c4c; outline-offset:3px; }
 .shoexo-feature-media a:focus-visible { outline-offset:-4px; }
 @media (hover:hover) and (pointer:fine) {
   .shoexo-feature-product:hover,.shoexo-feature-collection-card:hover { transform:translateY(-5px); box-shadow:0 16px 32px rgba(37,46,56,.09); }
@@ -84,11 +84,31 @@
 }
 @media(max-width:359px) { .shoexo-feature-product-grid { grid-template-columns:minmax(0,1fr); } }
 @media(prefers-reduced-motion:reduce) {
-  .shoexo-featured *, .shoexo-featured *::before, .shoexo-featured *::after { transition:none!important; animation:none!important; }
+  :is(.shoexo-featured,.shoexo-product-grid-root) *, :is(.shoexo-featured,.shoexo-product-grid-root) *::before, :is(.shoexo-featured,.shoexo-product-grid-root) *::after { transition:none!important; animation:none!important; }
   .shoexo-feature-product,.shoexo-feature-collection-card,.shoexo-feature-media img,.shoexo-feature-cutout img,.shoexo-feature-lifestyle img,.shoexo-feature-arrow { transform:none!important; }
 }
 
 /* Preserve the original split-image collection cards and their legacy responsive layout. */
 @media (prefers-reduced-motion:reduce) {
   .shoexo-featured .featured-collection-item-image figure img { transform:none!important; }
+}
+
+/* Three-column grids in the catalog and cart retain their original available width. */
+.shoexo-product-grid-root { min-width:0; container-type:inline-size; }
+.shoexo-feature-product-grid[data-columns="3"] { grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media(max-width:991px) {
+  .shoexo-feature-product-grid[data-columns="3"] { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:359px) {
+  .shoexo-feature-product-grid[data-columns="3"] { grid-template-columns:minmax(0,1fr); }
+}
+@container (max-width:520px) {
+  .shoexo-feature-product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .shoexo-feature-product-grid[data-columns="3"] { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@container (max-width:320px) {
+  .shoexo-feature-product-grid,.shoexo-feature-product-grid[data-columns="3"] { grid-template-columns:minmax(0,1fr); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .shoexo-feature-actions, .shoexo-feature-actions :is(a,button), .shoexo-feature-arrow { transform:none!important; }
 }
