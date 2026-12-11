@@ -5,19 +5,20 @@ import { mountHero } from './hero-motion.mjs';
 
 export default function AnimatedHero() {
   const root = useRef(null);
-  const [headline, setHeadline] = useState(slides[0].label);
-  useEffect(() => mountHero(root.current, setHeadline), []);
-  const headlineWords = headline.split(' ');
+  const [selected, setSelected] = useState(0);
+  useEffect(() => mountHero(root.current, setSelected), []);
+  const current = slides[selected];
+  const headlineWords = current.label.split(' ');
   const headlineEnd = headlineWords.pop();
   const initial = slides[0];
   return (
     <section ref={root} className="shoe-hero" aria-label="Featured footwear" style={{'--hero-a':initial.bgA,'--hero-b':initial.bgB,'--hero-deep':initial.bgDeep,'--hero-glow':initial.glow,'--hero-ink':initial.ink}}>
       <div className="container shoe-hero-grid">
         <div className="hero-content shoe-hero-copy">
-          <div className="section-title">
-            <span className="section-sub-title">Walk Better, Live Better Daily</span>
+          <div key={current.id} className={`section-title shoe-hero-text${selected === 0 ? "" : " shoe-hero-text-enter"}`}>
+            <span className="section-sub-title">{current.subtitle}</span>
             <h1>{headlineWords.join(' ')} <span>{headlineEnd}</span></h1>
-            <p>Step into confidence with premium footwear crafted for quality timeless style. Explore versatile designs.</p>
+            <p>{current.description}</p>
           </div>
           <div className="hero-content-btn shoe-hero-cta">
             <a href="/products.html" className="btn-default">Explore Collection</a>
@@ -26,9 +27,6 @@ export default function AnimatedHero() {
         </div>
         <div className="shoe-hero-picker" role="region" aria-roledescription="carousel" aria-label="Footwear selector" tabIndex={0} data-lenis-prevent-wheel>
           <div className="shoe-hero-art">
-            <div className="shoe-hero-word-wrap" aria-hidden="true">
-              {slides.map((s,i) => <div key={s.id} className="shoe-hero-word" data-word={i} hidden={i!==0} style={{'--word-scale':Math.min(1, 13/s.label.length)}}>{s.label.split(' ').map((word,w) => <span key={w} className="shoe-hero-word-mask">{Array.from(word).map((ch,j)=><span key={j} className="shoe-hero-letter">{ch}</span>)}</span>)}</div>)}
-            </div>
             <div className="shoe-hero-shadow" aria-hidden="true" />
             <div className="shoe-hero-perspective"><div className="shoe-hero-float">
               {slides.map((s,i) => <div key={s.id} className="shoe-hero-layer" data-shoe={i} hidden={i!==0}><img src={s.image} alt={s.name} draggable={false} fetchPriority={i===0?'high':'auto'} /></div>)}
