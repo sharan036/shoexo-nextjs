@@ -1,11 +1,14 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { slides } from './hero-data.mjs';
 import { mountHero } from './hero-motion.mjs';
 
 export default function AnimatedHero() {
   const root = useRef(null);
-  useEffect(() => mountHero(root.current), []);
+  const [headline, setHeadline] = useState(slides[0].label);
+  useEffect(() => mountHero(root.current, setHeadline), []);
+  const headlineWords = headline.split(' ');
+  const headlineEnd = headlineWords.pop();
   const initial = slides[0];
   return (
     <section ref={root} className="shoe-hero" aria-label="Featured footwear" style={{'--hero-a':initial.bgA,'--hero-b':initial.bgB,'--hero-deep':initial.bgDeep,'--hero-glow':initial.glow,'--hero-ink':initial.ink}}>
@@ -13,7 +16,7 @@ export default function AnimatedHero() {
         <div className="hero-content shoe-hero-copy">
           <div className="section-title">
             <span className="section-sub-title">Walk Better, Live Better Daily</span>
-            <h1>Premium <span>Footwear</span></h1>
+            <h1>{headlineWords.join(' ')} <span>{headlineEnd}</span></h1>
             <p>Step into confidence with premium footwear crafted for quality timeless style. Explore versatile designs.</p>
           </div>
           <div className="hero-content-btn shoe-hero-cta">
