@@ -20,7 +20,7 @@ export default function ViewPrivacyPolicy() {
                   <ol className={"breadcrumb"}>
                     {" "}
                     <li className={"breadcrumb-item"}>
-                      <a href={"/index.html"}>{"Home"}</a>
+                      <a href={"/"}>{"Home"}</a>
                     </li>
                     {" "}
                     <li className={"breadcrumb-item active"} aria-current={"page"}>{"Privacy Policy"}</li>
@@ -139,7 +139,7 @@ export default function ViewPrivacyPolicy() {
                   {" "}
                   <p>
                     {"Welcome to "}
-                    <a href={"/index-2.html"}>{"Shoexo"}</a>
+                    <a href={"/index-2"}>{"Shoexo"}</a>
                     {" Your privacy is important to us, and we are committed to protecting your personal information. This Privacy Policy explains how we collect, use, and safeguard your data when you visit our website."}
                   </p>
                   {" "}
