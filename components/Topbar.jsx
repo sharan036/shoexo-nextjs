@@ -1,34 +1,16 @@
-// Converted from the supplied Shoexo HTML template. Original classes and content retained.
+// Boutique Rail-inspired utility strip; existing promotion and store routes.
 export default function Topbar() {
   return (
-    <>
-      <div className={"topbar"}>
-        {" "}
-        <div className={"container"}>
-          {" "}
-          <div className={"row align-items-center"}>
-            {" "}
-            <div className={"col-lg-12"}>
-              {" "}
-              {" "}
-              <div className={"topbar-info-content"}>
-                {" "}
-                <p>
-                  {" "}
-                  <img src={"/images/icon-special-offer.svg"} alt={""} />
-                  {" Exclusive Flat 50% Off Collection"}
-                </p>
-                {" "}
-              </div>
-              {" "}
-              {" "}
-            </div>
-            {" "}
-          </div>
-          {" "}
-        </div>
-        {" "}
+    <div className="boutique-utility">
+      <div className="container boutique-utility-inner">
+        <p><img src="/images/icon-special-offer.svg" alt="" /> Exclusive Flat 50% Off Collection</p>
+        <nav aria-label="Store information">
+          <a href="/about.html">About Us</a>
+          <a href="/faqs.html">Help &amp; FAQs</a>
+          <a href="/blog.html">Journal</a>
+          <a href="/login.html">Sign In</a>
+        </nav>
       </div>
-    </>
+    </div>
   );
 }
