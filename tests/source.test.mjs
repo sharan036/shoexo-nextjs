@@ -152,15 +152,37 @@ test('featured sections retain original products, prices, collections and offer'
   const css=read('public/css/animated-featured.css');
   assert.match(home,/<AnimatedFeatured\s*\/>/);
   assert.match(home,/intro-video dark-section/);
-  for (const name of ['Floral Print Casual Sneakers','Beige Comfort Slide Sandals','Performance Running Shoes','Kids Floral Garden Clogs','Sports Shoes','Formal Shoes','Casual Shoes','GET25% Off']) assert.ok(feature.includes(name),name);
-  for(const pair of [[850,920],[370,540],[1250,1500],[630,850]]) assert.ok(feature.includes(`price: ${pair[0]}, original: ${pair[1]}`));
+  for (const name of ['Floral Print Casual Sneakers','Beige Comfort Slide Sandals','Performance Running Shoes','Kids Floral Garden Clogs','Sports Shoes','Formal Shoes','Casual Shoes','GET25% Off']) assert.ok((feature + read('components/product-data.mjs')).includes(name),name);
+  for(const pair of [[850,920],[370,540],[1250,1500],[630,850]]) assert.ok(read('components/product-data.mjs').includes(`price: ${pair[0]}, original: ${pair[1]}`));
   for(let i=1;i<=4;i++) assert.ok(existsSync(new URL(`public/images/product-image-${i}.jpg`,root)));
   for(let i=1;i<=3;i++) {
     assert.ok(existsSync(new URL(`public/images/featured-collection-image-${i}.jpg`,root)));
     assert.ok(existsSync(new URL(`public/images/feature-collection-body-image-${i}.png`,root)));
   }
-  assert.match(feature,/showModal\(\)/);
+  assert.match(read('components/ProductGrid.jsx'),/showModal\(\)/);
   assert.match(feature,/IntersectionObserver/);
   assert.match(css,/prefers-reduced-motion/);
   assert.match(read('app/layout.jsx'),/animated-featured\.css/);
+});
+
+test('all storefront product grids use the same Featured Products component', async () => {
+  const { products }=await import('../components/product-data.mjs');
+  assert.equal(products.length,9);
+  assert.equal(new Set(products.map(p=>p.id)).size,9);
+  for(const p of products) {
+    assert.ok(p.price>0 && p.original>=p.price);
+    assert.ok(existsSync(new URL(`public/images/product-image-${p.id}.jpg`,root)));
+  }
+  const expected={'views/ViewIndex.jsx':[[5,6,7,8]],'views/ViewIndex2.jsx':[[1,2,3,4],[5,6,7,8]],'views/ViewCart.jsx':[[1,2,3]],'views/ViewProductSingle.jsx':[[1,2,3,4]],'views/ViewProducts.jsx':[[1,2,3,4,5,6,7,8,9]],'components/AnimatedFeatured.jsx':[[1,2,3,4]]};
+  for(const [path,groups] of Object.entries(expected)) {
+    const actual=[...read(path).matchAll(/<ProductGrid ids=\{\[([\d,]+)\]\}/g)].map(m=>m[1].split(',').map(Number));
+    assert.deepEqual(actual,groups,path);
+  }
+  for(const file of sources) assert.doesNotMatch(read(file),/className=\{"product-item wow fadeInUp"\}/,file);
+  const grid=read('components/ProductGrid.jsx');
+  assert.match(grid,/useId\(\)/);
+  assert.match(grid,/showModal\(\)/);
+  assert.match(grid,/shoexo-feature-discount/);
+  assert.match(grid,/IntersectionObserver/);
+  assert.match(read('components/AnimatedFeatured.jsx'),/featured-collection-item-body/);
 });
