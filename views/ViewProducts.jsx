@@ -66,8 +66,25 @@ export default function ViewProducts() {
             })}
           </div>
         </section>
-        <div className="shoexo-shop-layout">
-          <aside className="shoexo-shop-filter" aria-label="Product filters" data-open={filtersOpen}>
+        <section className="shoexo-shop-layout" aria-labelledby="shop-results-title">
+          <div className="shoexo-shop-results-top">
+            <div className="shoexo-shop-heading shoexo-shop-results-heading">
+              <div><span className="shoexo-shop-kicker">The Collection</span><h2 id="shop-results-title">Shop our shoes</h2></div>
+              <p role="status" aria-live="polite">Showing {results.length} of {products.length} products</p>
+            </div>
+            <div className="shoexo-shop-toolbar">
+              <label className="shoexo-shop-search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" strokeWidth="1.6"/><path d="m16 16 4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg><input aria-label="Search products" type="search" placeholder="Search shoes..." value={query} onChange={e => setQuery(e.target.value)}/></label>
+              <label className="shoexo-shop-sort"><span>Sort by</span><select aria-label="Sort products" value={sort} onChange={e => setSort(e.target.value)}><option value="default">Default sorting</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name">Name: A–Z</option><option value="discount">Biggest discount</option></select></label>
+              <button type="button" className="shoexo-shop-filter-toggle" aria-expanded={filtersOpen} aria-controls="shop-filters" onClick={() => setFiltersOpen(v => !v)}><FilterIcon /> Filters{activeCount ? ` (${activeCount})` : ''}</button>
+            </div>
+            {activeCount > 0 && <div className="shoexo-shop-active" aria-label="Active filters">
+              {categories.map(name => <button key={name} onClick={() => toggleCategory(name)} type="button">{name} <span aria-hidden="true">×</span></button>)}
+              {maxPrice < maxCatalogPrice && <button type="button" onClick={() => setMaxPrice(maxCatalogPrice)}>Up to {priceLabel(maxPrice)} <span aria-hidden="true">×</span></button>}
+              {query.trim() && <button type="button" onClick={() => setQuery('')}>Search: {query} <span aria-hidden="true">×</span></button>}
+              <button type="button" onClick={clear}>Clear All</button>
+            </div>}
+          </div>
+          <aside className="shoexo-shop-filter" id="shop-filters" aria-label="Product filters" data-open={filtersOpen} data-lenis-prevent>
             <div className="shoexo-shop-filter-head"><h2><FilterIcon /> Filter By</h2><button type="button" onClick={clear}>Clear All</button></div>
             <div className="shoexo-shop-filter-body">
               <fieldset><legend>Categories</legend>
@@ -84,26 +101,11 @@ export default function ViewProducts() {
               <button className="shoexo-shop-apply" type="button" onClick={() => setFiltersOpen(false)}>Show {results.length} products <Arrow /></button>
             </div>
           </aside>
-          <section className="shoexo-shop-results" aria-labelledby="shop-results-title">
-            <div className="shoexo-shop-heading shoexo-shop-results-heading">
-              <div><span className="shoexo-shop-kicker">The Collection</span><h2 id="shop-results-title">Shop our shoes</h2></div>
-              <p role="status" aria-live="polite">Showing {results.length} of {products.length} products</p>
-            </div>
-            <div className="shoexo-shop-toolbar">
-              <label className="shoexo-shop-search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" strokeWidth="1.6"/><path d="m16 16 4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg><input aria-label="Search products" type="search" placeholder="Search shoes..." value={query} onChange={e => setQuery(e.target.value)}/></label>
-              <label className="shoexo-shop-sort"><span>Sort by</span><select aria-label="Sort products" value={sort} onChange={e => setSort(e.target.value)}><option value="default">Default sorting</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name">Name: A–Z</option><option value="discount">Biggest discount</option></select></label>
-              <button type="button" className="shoexo-shop-filter-toggle" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(v => !v)}><FilterIcon /> Filters{activeCount ? ` (${activeCount})` : ''}</button>
-            </div>
-            {activeCount > 0 && <div className="shoexo-shop-active" aria-label="Active filters">
-              {categories.map(name => <button key={name} onClick={() => toggleCategory(name)} type="button">{name} <span aria-hidden="true">×</span></button>)}
-              {maxPrice < maxCatalogPrice && <button type="button" onClick={() => setMaxPrice(maxCatalogPrice)}>Up to {priceLabel(maxPrice)} <span aria-hidden="true">×</span></button>}
-              {query.trim() && <button type="button" onClick={() => setQuery('')}>Search: {query} <span aria-hidden="true">×</span></button>}
-              <button type="button" onClick={clear}>Clear All</button>
-            </div>}
+          <div className="shoexo-shop-results">
             {results.length ? <ProductGrid ids={results.map(p => p.id)} columns={3} /> : <div className="shoexo-shop-empty"><h3>No matching shoes</h3><p>Try a different search or reset your filters.</p><button type="button" onClick={clear}>Clear filters <Arrow /></button></div>}
             <p className="shoexo-shop-end">{results.length > 0 ? 'You’ve explored all matching products.' : 'Explore the full collection by clearing filters.'}</p>
-          </section>
-        </div>
+          </div>
+        </section>
       </div>
     </main>
   );
