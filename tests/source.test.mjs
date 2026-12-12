@@ -224,3 +224,39 @@ test('shop catalog filters and sorts the actual nine products', async () => {
   assert.match(view,/aria-expanded=\{filtersOpen\}/);
   assert.match(read('app/layout.jsx'),/shop-page\.css/);
 });
+
+test('persistent bag merges matching lines, separates sizes and computes live totals', async () => {
+  const {changeCart,summarizeCart,normalizeCart,lineKey}=await import('../components/cart-model.mjs');
+  let items=changeCart([],{type:'add',id:1,quantity:2});
+  items=changeCart(items,{type:'add',id:2,quantity:1});
+  items=changeCart(items,{type:'add',id:1,quantity:1});
+  assert.equal(summarizeCart(items).count,4);
+  assert.equal(summarizeCart(items).subtotal,2920);
+  items=changeCart(items,{type:'quantity',key:lineKey(1),quantity:2});
+  assert.equal(summarizeCart(items).subtotal,2070);
+  items=changeCart(items,{type:'add',id:1,size:'UK 7',quantity:1});
+  assert.equal(items.length,3);
+  items=changeCart(items,{type:'remove',key:lineKey(2)});
+  assert.equal(summarizeCart(items).subtotal,2550);
+  assert.deepEqual(normalizeCart([{id:999,quantity:1},{id:1,quantity:-1}]),[]);
+  assert.equal(summarizeCart(changeCart(items,{type:'clear'})).count,0);
+});
+test('all cart entry points use a shared provider and compact storefront banners', () => {
+  const provider=read('components/CartProvider.jsx');
+  const header=read('components/Header.jsx');
+  const grid=read('components/ProductGrid.jsx');
+  const cart=read('views/ViewCart.jsx');
+  const checkout=read('views/ViewCheckout.jsx');
+  const detail=read('views/ViewProductSingle.jsx');
+  assert.match(read('app/layout.jsx'),/<CartProvider>/);
+  assert.match(read('app/layout.jsx'),/storefront\.css/);
+  assert.match(provider,/localStorage\.setItem/);
+  assert.match(provider,/shoexo-bag-rail/);
+  assert.match(provider,/showModal\(\)/);
+  assert.match(header,/cart\.count/);
+  assert.match(grid,/cart\.add\(product\.id/);
+  assert.match(detail,/cart\.add\(id,quantity,size/);
+  assert.match(cart,/cart\.lines\.map/);
+  assert.match(checkout,/cart\.subtotal/);
+  assert.match(read('public/css/storefront.css'),/body \.page-header/);
+});
