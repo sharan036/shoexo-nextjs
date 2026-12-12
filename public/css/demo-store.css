@@ -1,0 +1,92 @@
+/* Fictional storefront data and owner workspace for the Shoexo video. */
+.shoexo-demo-label {display:inline-flex;align-items:center;gap:6px;background:#eee8db;color:#705438;border:1px solid #ded0bd;border-radius:100px;padding:4px 9px;font-size:11px;font-weight:600;line-height:1.35;}
+.shoexo-demo-caption {font-size:12px;color:#75695f;line-height:1.5;margin:10px 0;}
+.shoexo-demo-product-meta {display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:16px 0;}
+.shoexo-demo-product-meta>span:not(.shoexo-demo-label){font-size:12px;border:1px solid #252e381a;padding:5px 9px;border-radius:8px;background:#f9f6f2;}
+.shoexo-detail-sizes button:disabled {opacity:.45;cursor:not-allowed;text-decoration:line-through;}
+.shoexo-demo-stock {font-size:13px;color:#32634b;margin:10px 0 0;}
+.shoexo-demo-enquiry {margin-top:14px;}
+.shoexo-demo-whatsapp {display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 15px;border:1px solid #b6d7c2;background:#e9f5ec;border-radius:10px;color:#275e3e;font-weight:600;font-size:14px;cursor:pointer;}
+.shoexo-demo-whatsapp i{font-size:20px;}
+.shoexo-demo-chat {position:fixed;inset:0;margin:auto;width:min(430px,calc(100% - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:18px;padding:0;background:#f6f3ec;overflow:auto;color:#252e38;box-shadow:0 18px 70px #252e3840;}
+.shoexo-demo-chat::backdrop {background:#252e3866;backdrop-filter:blur(4px);}
+.shoexo-demo-chat[open] {animation:demo-enter .35s ease-out both;}
+.shoexo-demo-chat-head {background:#235e4d;color:#fff;padding:17px;display:flex;justify-content:space-between;align-items:center;}
+.shoexo-demo-chat-head small {display:block;font-size:11px;color:#e3f4eb;}
+.shoexo-demo-chat-head button {color:white;background:none;border:0;font-size:26px;cursor:pointer;}
+.shoexo-demo-chat-body {display:flex;flex-direction:column;gap:12px;padding:16px;background:#eae7da;}
+.shoexo-demo-chat-product {display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:10px;font-size:13px;}
+.shoexo-demo-chat-product img {width:76px;height:76px;object-fit:cover;border-radius:8px;}
+.shoexo-demo-chat-product p {font-size:12px;margin:4px 0 0;}
+.shoexo-demo-bubble {background:#d9f3d2;border-radius:12px 12px 3px 12px;padding:10px 12px;font-size:13px;margin:0 0 0 25px;animation:demo-enter .3s ease-out both;}
+.shoexo-demo-bubble.reply {background:white;border-radius:12px 12px 12px 3px;margin:0 25px 0 0;}
+.shoexo-demo-chat-input {display:flex;align-items:flex-end;gap:8px;padding:12px;}
+.shoexo-demo-chat-input textarea {flex:1;min-width:0;min-height:100px;resize:none;border:1px solid #252e381a;border-radius:10px;padding:10px;font-size:13px;background:#fff;}
+.shoexo-demo-chat-input button {border:0;border-radius:9px;background:#235e4d;color:white;font-size:12px;padding:12px 10px;cursor:pointer;}
+.shoexo-demo-chat-input button:disabled {opacity:.5;}
+.shoexo-demo-chat>.shoexo-demo-caption {padding:0 12px 12px;margin:0;}
+.shoexo-demo-confirm {margin-top:16px;padding:20px;background:#eef6ed;border:1px solid #c5dac8;border-radius:16px;text-align:center;animation:demo-enter .4s ease-out both;}
+.shoexo-demo-confirm-check {display:grid;place-items:center;width:48px;height:48px;margin:0 auto 12px;background:#367353;color:#fff;border-radius:50%;font-size:26px;}
+.shoexo-demo-confirm h3 {font-size:22px;margin:0 0 8px;}
+.shoexo-demo-confirm p {font-size:12px;margin:8px 0;}
+@keyframes demo-enter {from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.shoexo-admin {background:#f4f1ec;color:#252e38;padding:clamp(24px,4vw,54px) 0;}
+.shoexo-admin-shell {display:grid;grid-template-columns:205px minmax(0,1fr);gap:20px;align-items:start;}
+.shoexo-admin-nav {position:sticky;top:95px;border:1px solid #252e3815;background:#fff;border-radius:18px;padding:20px 14px;display:flex;flex-direction:column;gap:8px;}
+.shoexo-admin-logo {display:block;margin:5px 8px 18px;}
+.shoexo-admin-logo img {width:132px;max-width:100%;}
+.shoexo-admin-nav-label {font-size:10px;color:#75695f;letter-spacing:.1em;margin:0 10px 7px;}
+.shoexo-admin-nav button,.shoexo-admin-nav>a:not(.shoexo-admin-logo){border:0;background:transparent;padding:12px 10px;border-radius:10px;color:#514031;text-align:left;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:10px;}
+.shoexo-admin-nav button[aria-current=page]{background:#514031;color:white;}
+.shoexo-admin-demo-note {margin-top:24px;padding:12px;border:1px solid #e4d9c9;background:#faf7f1;border-radius:10px;font-size:12px;}
+.shoexo-admin-demo-note p {margin:5px 0 0;font-size:11px;color:#70665e;}
+.shoexo-admin-main{min-width:0;display:grid;gap:18px;}
+.shoexo-admin-heading {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+.shoexo-admin-heading h1{font-size:clamp(27px,3.5vw,45px);letter-spacing:-.045em;margin:9px 0 5px;}
+.shoexo-admin-heading p,.shoexo-admin-card-head p{font-size:13px;color:#70665e;margin:0;}
+.shoexo-admin-period{font-size:12px;background:#fff;border:1px solid #252e3815;padding:10px 14px;border-radius:10px;white-space:nowrap;}
+.shoexo-admin-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+.shoexo-admin-kpis article{background:#fff;border:1px solid #252e3815;border-radius:16px;padding:18px;display:grid;gap:10px;min-width:0;animation:demo-enter .5s ease-out both;}
+.shoexo-admin-kpis article:nth-child(2){animation-delay:.06s}.shoexo-admin-kpis article:nth-child(3){animation-delay:.12s}.shoexo-admin-kpis article:nth-child(4){animation-delay:.18s}
+.shoexo-admin-kpis span{font-size:12px;color:#70665e;}
+.shoexo-admin-kpis strong{font-size:clamp(22px,2.5vw,34px);letter-spacing:-.045em;line-height:1.15;overflow-wrap:anywhere;}
+.shoexo-admin-kpis small{font-size:11px;color:#70665e;}
+.shoexo-admin-panels{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:15px;}
+.shoexo-admin-card{min-width:0;border:1px solid #252e3815;border-radius:18px;background:#fff;padding:clamp(15px,2vw,23px);}
+.shoexo-admin-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
+.shoexo-admin-card-head h2{font-size:20px;margin:0 0 5px;letter-spacing:-.02em;}
+.shoexo-admin-card-head button{border:0;background:#f4eee5;border-radius:8px;color:#514031;padding:9px 12px;font-size:12px;font-weight:600;cursor:pointer;}
+.shoexo-admin-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;align-items:end;}
+.shoexo-admin-chart-col{display:grid;gap:6px;text-align:center;min-width:0;}
+.shoexo-admin-chart-col>span{font-size:10px;font-weight:600;white-space:nowrap;}
+.shoexo-admin-chart-col>small{font-size:10px;color:#70665e;}
+.shoexo-admin-bar-track{height:155px;background:#f7f4ee;border-radius:6px;display:flex;align-items:flex-end;overflow:hidden;}
+.shoexo-admin-bar{width:100%;height:var(--bar-height);background:linear-gradient(0deg,#795c44,#c5ad91);border-radius:6px 6px 0 0;transform-origin:bottom;animation:demo-bar .8s var(--bar-delay) cubic-bezier(.22,1,.36,1) both;}
+@keyframes demo-bar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.shoexo-admin-top-products{display:grid;gap:10px;}
+.shoexo-admin-top-products>div{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #252e380c;font-size:12px;}
+.shoexo-admin-top-products img{width:44px;height:44px;object-fit:cover;border-radius:8px;}
+.shoexo-admin-table-wrap{overflow-x:auto;max-width:100%;overscroll-behavior-x:contain;}
+.shoexo-admin-table{width:100%;min-width:560px;border-collapse:collapse;font-size:13px;text-align:left;}
+.shoexo-admin-table th{background:#f8f5f0;color:#70665e;font-weight:500;white-space:nowrap;padding:11px 9px;}
+.shoexo-admin-table td{padding:12px 9px;border-bottom:1px solid #252e3810;vertical-align:middle;}
+.shoexo-admin-table td:not(:first-child){white-space:nowrap;}
+.shoexo-admin-table tr:last-child td{border-bottom:0;}
+.shoexo-admin-product{display:flex;align-items:center;gap:10px;min-width:190px;}
+.shoexo-admin-product img{width:48px;height:48px;object-fit:cover;border-radius:8px;}
+.shoexo-admin-product small{display:block;color:#70665e;margin-top:3px;}
+.shoexo-admin-status{display:inline-flex;align-items:center;border-radius:100px;font-size:11px;font-weight:600;padding:5px 9px;background:#f0ebe4;color:#69513d;white-space:nowrap;}
+.shoexo-admin-status[data-status="Delivered"],.shoexo-admin-status[data-status="In stock"]{background:#e6f2e8;color:#32634b;}
+.shoexo-admin-status[data-status="Shipped"]{background:#e5edf7;color:#385778;}
+.shoexo-admin-status[data-status="Low stock"],.shoexo-admin-status[data-status="Out of stock"]{background:#f7e7e2;color:#984c37;}
+.shoexo-admin-status[data-status="New"]{background:#e9e4f4;color:#65518f;}
+.shoexo-admin-alert{font-size:12px;background:#f7e7e2;color:#984c37;border-radius:20px;padding:4px 9px;}
+.shoexo-admin-filter{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;}
+.shoexo-admin-filter input,.shoexo-admin-filter select{border:1px solid #252e3820;border-radius:10px;padding:10px 12px;min-height:44px;font-size:13px;background:#faf8f5;color:#252e38;}
+.shoexo-admin-filter input{flex:1;min-width:150px;}
+.shoexo-admin-empty{padding:20px;text-align:center;color:#70665e;}
+.shoexo-admin :is(a,button,input,select):focus-visible,.shoexo-demo-chat :is(button,textarea):focus-visible{outline:2px solid #8d6c4c;outline-offset:3px;}
+@media(max-width:1199px){.shoexo-admin-shell{grid-template-columns:180px minmax(0,1fr);gap:12px;}.shoexo-admin-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:991px){.shoexo-admin-shell{grid-template-columns:minmax(0,1fr);}.shoexo-admin-nav{position:static;flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px;}.shoexo-admin-logo{margin:0 8px;}.shoexo-admin-nav-label,.shoexo-admin-demo-note{display:none;}.shoexo-admin-panels{grid-template-columns:minmax(0,1fr);}}
+@media(max-width:575px){.shoexo-admin-nav button,.shoexo-admin-nav>a:not(.shoexo-admin-logo){font-size:12px;padding:10px 8px;}.shoexo-admin-kpis article{padding:12px;}.shoexo-admin-chart-col>span{font-size:9px;}.shoexo-admin-chart{gap:4px;}.shoexo-admin-card{padding:13px;}}
+@media(prefers-reduced-motion:reduce){.shoexo-admin *,.shoexo-demo-chat,.shoexo-demo-confirm,.shoexo-demo-bubble{animation:none!important;transition:none!important;}}
