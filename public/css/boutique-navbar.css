@@ -116,3 +116,7 @@ body:has(.shoe-hero) .shoe-hero {
   background-color: #faf7f1;
   border-bottom-color: #252e3814;
 }
+
+/* Keep mobile navigation scrollable without a visible scrollbar. */
+.boutique-navigation { scrollbar-width:none; -ms-overflow-style:none; }
+.boutique-navigation::-webkit-scrollbar { display:none; width:0; height:0; }
