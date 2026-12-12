@@ -6,42 +6,24 @@ import { useCart } from './CartProvider';
 const links = [
   { label: 'Home', href: '/' },
   { label: 'Shop', href: '/products' },
+  { label: 'About Us', href: '/about' },
   { label: 'Blog', href: '/blog' },
-  { label: 'My Account', children: [
-    ['Login / Register', '/login'],
-    ['Forgot Password', '/forgot-password'],
-    ['My Order', '/account-order'],
-    ['My Download', '/account-download'],
-  ] },
-  { label: 'Pages', children: [
-    ['Checkout', '/checkout'],
-    ['Owner Dashboard (Demo)', '/admin'],
-    ['Order Received', '/order-received'],
-    ['About Us', '/about'],
-    ['Testimonials', '/testimonials'],
-    ['FAQs', '/faqs'],
-    ['404', '/404'],
-  ] },
   { label: 'Contact Us', href: '/contact' },
+  { label: 'Owner Dashboard', href: '/admin' },
 ];
 
 function Icon({ name }) {
   return <img src={`/images/icon-${name}-primary.svg`} alt="" width="21" height="21" />;
 }
-function Chevron() {
-  return <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>;
-}
-
 export default function Header() {
   const cart = useCart();
   const headerRef = useRef(null);
   const menuButton = useRef(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [expanded, setExpanded] = useState(null);
   const [currentPath, setCurrentPath] = useState('');
   const normalize = path => path.replace(/\.html$/, '').replace(/^\/index$/, '/').replace(/\/$/, '') || '/';
   const isCurrent = href => currentPath !== '' && normalize(currentPath) === normalize(href);
-  const closeMenu = () => { setMobileOpen(false); setExpanded(null); };
+  const closeMenu = () => { setMobileOpen(false); };
 
   useEffect(() => {
     const header = headerRef.current;
@@ -54,20 +36,16 @@ export default function Header() {
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     const desktop = matchMedia('(min-width: 1180px)');
-    const onBreakpoint = () => { setMobileOpen(false); setExpanded(null); schedule(); };
+    const onBreakpoint = () => { setMobileOpen(false); schedule(); };
     const onOutside = event => {
-      if (!header.contains(event.target)) { setExpanded(null); setMobileOpen(false); }
+      if (!header.contains(event.target)) { setMobileOpen(false); }
     };
     const onEscape = event => {
       if (event.key !== 'Escape' || !header.contains(document.activeElement)) return;
-      const focused = document.activeElement;
-      const group = focused?.closest('[data-nav-group]');
-      if (group?.querySelector('button[aria-expanded="true"]')) {
-        group.querySelector('button').focus();
-        setExpanded(null);
-      } else if (!desktop.matches && menuButton.current?.getAttribute('aria-expanded') === 'true') {
-        setMobileOpen(false); setExpanded(null); menuButton.current.focus();
-      } else { setExpanded(null); }
+      if (!desktop.matches && menuButton.current?.getAttribute('aria-expanded') === 'true') {
+        setMobileOpen(false);
+        menuButton.current.focus();
+      }
     };
     update();
     window.addEventListener('scroll', schedule, { passive: true });
@@ -97,37 +75,20 @@ export default function Header() {
               <ul className="boutique-links">
                 {links.map((item, i) => (
                   <li key={item.label} className="boutique-nav-item" data-nav-group style={{ '--nav-index': i }}>
-                    {item.href ? (
-                      <a className="boutique-link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined} onClick={closeMenu}>{item.label}</a>
-                    ) : (
-                      <>
-                        <button type="button" className="boutique-link" aria-expanded={expanded === i} aria-controls={`boutique-submenu-${i}`} onClick={() => setExpanded(value => value === i ? null : i)}>
-                          {item.label}<Chevron />
-                        </button>
-                        <div id={`boutique-submenu-${i}`} className="boutique-submenu" data-open={expanded === i} inert={expanded !== i ? true : undefined}>
-                          <ul>
-                            {item.children.map(([label, href]) => <li key={href}><a href={href} aria-current={isCurrent(href) ? 'page' : undefined} onClick={closeMenu}>{label}</a></li>)}
-                          </ul>
-                        </div>
-                      </>
-                    )}
+                    <a className="boutique-link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined} onClick={closeMenu}>{item.label}</a>
                   </li>
                 ))}
               </ul>
               <div className="boutique-mobile-shortcuts">
-                <a href="/account-wishlist">Wishlist</a>
-                <a href="/account-dashboard">My account</a>
-                <a href="/cart">Shopping bag</a>
+                <a href="/cart" onClick={closeMenu}>View shopping bag</a>
               </div>
             </div>
             <div className="boutique-actions">
               <button type="button" className="boutique-search" aria-label="Search products" data-bs-toggle="modal" data-bs-target="#exampleModal" onClick={closeMenu}>
                 <Icon name="search" /><span>Search</span>
               </button>
-              <a className="boutique-icon boutique-wishlist" href="/account-wishlist" aria-label="Wishlist"><Icon name="wishlist" /></a>
-              <a className="boutique-icon boutique-account" href="/account-dashboard" aria-label="My account"><Icon name="user" /></a>
               <button type="button" className="boutique-icon boutique-cart shoexo-bag-trigger" data-cart-anchor aria-label={`Shopping bag, ${cart.count} items`} onClick={() => { closeMenu(); cart.setOpen(true); }}><Icon name="cart" /><span className="shoexo-cart-count" key={cart.revision}>{cart.count}</span></button>
-              <button ref={menuButton} className="boutique-menu-toggle" type="button" aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={mobileOpen} aria-controls="shoexo-navigation" onClick={() => { setMobileOpen(v => !v); setExpanded(null); }}>
+              <button ref={menuButton} className="boutique-menu-toggle" type="button" aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={mobileOpen} aria-controls="shoexo-navigation" onClick={() => { setMobileOpen(v => !v); }}>
                 <span/><span/>
               </button>
             </div>
@@ -139,10 +100,10 @@ export default function Header() {
           <div className="modal-dialog modal-dialog-centered">
             <div className="modal-content">
               <button type="button" className="close" data-bs-dismiss="modal" aria-label="Close"><i className="fa-solid fa-xmark" /></button>
-              <div className="modal-search-form">
-                <input type="text" name="search" className="form-control" id="search" aria-label="Search your product" placeholder="Search Your Product" />
+              <form className="modal-search-form" action="/products#shop-catalog" method="get">
+                <input type="text" name="q" className="form-control" id="search" aria-label="Search your product" placeholder="Search Your Product" />
                 <button type="submit" className="modal-search-btn" aria-label="Search"><i className="fa-solid fa-magnifying-glass" /></button>
-              </div>
+              </form>
             </div>
           </div>
         </div>
