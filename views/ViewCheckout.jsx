@@ -1,10 +1,13 @@
 'use client';
 import { useState } from 'react';
 import { useCart } from '../components/CartProvider';
+import { demoCustomer } from '../components/demo-data.mjs';
 import { money } from '../components/cart-model.mjs';
 // Converted from the supplied Shoexo HTML template. Original classes and content retained.
 export default function ViewCheckout() {
-  const cart=useCart(); const [shipping,setShipping]=useState(0); const [notice,setNotice]=useState('');
+  const cart=useCart(); const [shipping,setShipping]=useState(0); const [notice,setNotice]=useState(''); const [confirmation,setConfirmation]=useState(null);
+  function previewOrder(){if(!cart.count)return;setConfirmation({count:cart.count,total:cart.subtotal+shipping,reference:'SHX-DEMO-1055'});}
+
   return (
     <>
       <div className={"page-header parallaxie"}>
@@ -48,7 +51,7 @@ export default function ViewCheckout() {
         {" "}
         <div className={"container"}>
           {" "}
-          <form action={"#"} onSubmit={event=>{event.preventDefault();setNotice("Checkout is not connected to a payment or order service yet.");}}>
+          <form action={"#"} onSubmit={event=>{event.preventDefault();setNotice("Demo only — no information was sent.");}}>
             {" "}
             <div className={"row"}>
               {" "}
@@ -163,7 +166,7 @@ export default function ViewCheckout() {
                           {" "}
                           <label>{"First name *"}</label>
                           {" "}
-                          <input type={"text"} name={"fname"} className={"form-control"} id={"fname"} placeholder={"Enter first name"} required />
+                          <input type={"text"} name={"fname"} className={"form-control"} id={"fname"} defaultValue={demoCustomer.fname} placeholder={"Enter first name"} required />
                           {" "}
                           <div className={"help-block with-errors"}></div>
                           {" "}
@@ -173,7 +176,7 @@ export default function ViewCheckout() {
                           {" "}
                           <label>{"Last name *"}</label>
                           {" "}
-                          <input type={"text"} name={"lname"} className={"form-control"} id={"lname"} placeholder={"Enter last name"} required />
+                          <input type={"text"} name={"lname"} className={"form-control"} id={"lname"} defaultValue={demoCustomer.lname} placeholder={"Enter last name"} required />
                           {" "}
                           <div className={"help-block with-errors"}></div>
                           {" "}
@@ -183,7 +186,7 @@ export default function ViewCheckout() {
                           {" "}
                           <label>{"Company name (optional)"}</label>
                           {" "}
-                          <input type={"text"} name={"company"} className={"form-control"} id={"company"} placeholder={"Enter company name"} required />
+                          <input type={"text"} name={"company"} className={"form-control"} id={"company"} defaultValue={demoCustomer.company} placeholder={"Enter company name"} required />
                           {" "}
                           <div className={"help-block with-errors"}></div>
                           {" "}
@@ -193,7 +196,7 @@ export default function ViewCheckout() {
                           {" "}
                           <label>{"Country / Region *"}</label>
                           {" "}
-                          <select name={"country"} className={"form-control form-select"} id={"country"} required defaultValue={""}>
+                          <select name={"country"} className={"form-control form-select"} id={"country"} required defaultValue={demoCustomer.country}>
                             <option value={""} disabled>{"Select country"}</option>
                             <option value={"India"}>{"India"}</option>
                             <option value={"China"}>{"China"}</option>
@@ -208,7 +211,7 @@ export default function ViewCheckout() {
                           {" "}
                           <label>{"Town / City *"}</label>
                           {" "}
-                          <input type={"text"} name={"city"} className={"form-control"} id={"city"} placeholder={"Enter city"} required />
+                          <input type={"text"} name={"city"} className={"form-control"} id={"city"} defaultValue={demoCustomer.city} placeholder={"Enter city"} required />
                           {" "}
                           <div className={"help-block with-errors"}></div>
                           {" "}
@@ -218,7 +221,7 @@ export default function ViewCheckout() {
                           {" "}
                           <label>{"District *"}</label>
                           {" "}
-                          <select name={"district"} className={"form-control form-select"} id={"district"} required defaultValue={""}>
+                          <select name={"district"} className={"form-control form-select"} id={"district"} required defaultValue={demoCustomer.district}>
                             <option value={""} disabled>{"Select District"}</option>
                             <option value={"Delhi"}>{"Delhi"}</option>
                             <option value={"Ahmedabad"}>{"Ahmedabad"}</option>
@@ -234,7 +237,7 @@ export default function ViewCheckout() {
                           {" "}
                           <label>{"Street address *"}</label>
                           {" "}
-                          <input type={"text"} name={"address"} className={"form-control"} id={"address"} placeholder={"Enter address"} required />
+                          <input type={"text"} name={"address"} className={"form-control"} id={"address"} defaultValue={demoCustomer.address} placeholder={"Enter address"} required />
                           {" "}
                           <div className={"help-block with-errors"}></div>
                           {" "}
@@ -244,7 +247,7 @@ export default function ViewCheckout() {
                           {" "}
                           <label>{"Postcode / ZIP (optional)"}</label>
                           {" "}
-                          <input type={"text"} name={"pincode"} className={"form-control"} id={"pincode"} placeholder={"Enter pin code"} required />
+                          <input type={"text"} name={"pincode"} className={"form-control"} id={"pincode"} defaultValue={demoCustomer.pincode} placeholder={"Enter pin code"} required />
                           {" "}
                           <div className={"help-block with-errors"}></div>
                           {" "}
@@ -254,7 +257,7 @@ export default function ViewCheckout() {
                           {" "}
                           <label>{"Phone (optional)"}</label>
                           {" "}
-                          <input type={"text"} name={"phone"} className={"form-control"} id={"phone"} placeholder={"Enter number"} required />
+                          <input type={"text"} name={"phone"} className={"form-control"} id={"phone"} defaultValue={demoCustomer.phone} placeholder={"Enter number"} required />
                           {" "}
                           <div className={"help-block with-errors"}></div>
                           {" "}
@@ -264,7 +267,7 @@ export default function ViewCheckout() {
                           {" "}
                           <label>{"Email address *"}</label>
                           {" "}
-                          <input type={"email"} name={"email"} className={"form-control"} id={"email"} placeholder={"Enter e-mail"} required />
+                          <input type={"email"} name={"email"} className={"form-control"} id={"email"} defaultValue={demoCustomer.email} placeholder={"Enter e-mail"} required />
                           {" "}
                           <div className={"help-block with-errors"}></div>
                           {" "}
@@ -472,7 +475,7 @@ export default function ViewCheckout() {
                     {" "}
                     <div className={"place-order-button"}>
                       {" "}
-                      <button type="button" className="shoexo-bag-primary" disabled={!cart.count} onClick={()=>setNotice("Checkout is not connected to a payment or order service yet.")}>Place Order</button><p role="status">{notice}</p>
+                      <p className="shoexo-demo-caption">Demo checkout · no payment or real order</p><button type="button" className="shoexo-bag-primary" disabled={!cart.count} onClick={previewOrder}>Place Demo Order</button><p role="status">{notice}</p>{confirmation&&<section className="shoexo-demo-confirm" role="status"><span className="shoexo-demo-confirm-check">✓</span><h3>Order confirmed</h3><p>{confirmation.reference} · {confirmation.count} items</p><strong>{money(confirmation.total)}</strong><p>Simulated confirmation. No order was submitted or payment collected.</p><a className="shoexo-bag-secondary" href="/admin">View Demo Dashboard →</a><button type="button" className="shoexo-bag-remove" onClick={()=>setConfirmation(null)}>Close preview</button></section>}
                       {" "}
                       <div id={"msgSubmit"} className={"h4 d-none mb-0"}></div>
                       {" "}
