@@ -1,20 +1,20 @@
 /* Catalog page: homepage-inspired warm surfaces, shoe artwork and shared cards. */
 .shoexo-shop {--shop-ink:#252e38;--shop-muted:#70665e;--shop-line:#252e3817;--shop-ease:cubic-bezier(.22,1,.36,1);color:var(--shop-ink);}
-.shoexo-shop-hero {overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 70% 58%,#f8f1e7 0%,#e6d9c9 48%,#cbbba8 100%);padding:clamp(34px,5vw,78px) 0;}
+.shoexo-shop-hero {overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 70% 58%,#f8f1e7 0%,#e6d9c9 48%,#cbbba8 100%);padding:clamp(16px,2vw,28px) 0;}
 .shoexo-shop-hero-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,65px);}
 .shoexo-shop-intro {position:relative;z-index:1;animation:shop-reveal .9s var(--shop-ease) both;}
-.shoexo-shop-breadcrumb {display:flex;align-items:center;gap:12px;font-size:13px;margin-bottom:22px;color:#51473d;}
+.shoexo-shop-breadcrumb {display:flex;align-items:center;gap:12px;font-size:13px;margin-bottom:10px;color:#51473d;}
 .shoexo-shop-breadcrumb a {color:inherit;}
 .shoexo-shop-breadcrumb a:hover {text-decoration:underline;}
-.shoexo-shop-intro .section-title {margin:0 0 25px;}
-.shoexo-shop-intro h1 {font-size:clamp(48px,6.5vw,100px);letter-spacing:-.055em;line-height:.98;color:var(--shop-ink);margin:18px 0;}
-.shoexo-shop-intro h1 span {display:block;font-size:clamp(25px,3.5vw,48px);line-height:1.1;letter-spacing:-.035em;color:#69584a;margin-top:12px;}
+.shoexo-shop-intro .section-title {margin:0 0 14px;}
+.shoexo-shop-intro h1 {font-size:clamp(36px,4.3vw,64px);letter-spacing:-.055em;line-height:.98;color:var(--shop-ink);margin:10px 0;}
+.shoexo-shop-intro h1 span {display:block;font-size:clamp(20px,2.4vw,34px);line-height:1.1;letter-spacing:-.035em;color:#69584a;margin-top:6px;}
 .shoexo-shop-intro p {max-width:470px;color:#443b33;font-size:clamp(15px,1.4vw,18px);margin:0;}
 .shoexo-shop-hero-cta,.shoexo-shop-apply,.shoexo-shop-empty button {display:inline-flex;align-items:center;justify-content:space-between;gap:15px;min-height:48px;border:0;border-radius:9px;background:#514031;color:#fff;font-weight:600;font-size:14px;padding:12px 18px;cursor:pointer;transition:background .3s;}
 .shoexo-shop-hero-cta:hover,.shoexo-shop-apply:hover,.shoexo-shop-empty button:hover {background:#252e38;color:#fff;}
 .shoexo-shop-hero-cta svg,.shoexo-shop-apply svg {transition:transform .35s var(--shop-ease);}
 .shoexo-shop-hero-cta:hover svg,.shoexo-shop-apply:hover svg {transform:translateX(4px);}
-.shoexo-shop-hero-art {position:relative;height:clamp(260px,28vw,420px);min-width:0;}
+.shoexo-shop-hero-art {position:relative;height:clamp(200px,19vw,280px);min-width:0;}
 .shoexo-shop-halo {position:absolute;inset:8% 10% 12%;border-radius:50%;background:radial-gradient(ellipse,#fff9ecaa 0%,#ffffff00 73%);}
 .shoexo-shop-shoe {position:absolute;width:78%;height:70%;object-fit:contain;filter:drop-shadow(0 20px 14px #49372938);}
 .shoexo-shop-shoe-back {right:0;top:0;transform:rotate(-14deg);animation:shop-shoe-back 1.2s .12s var(--shop-ease) both;}
@@ -83,7 +83,7 @@
  .shoexo-shop-filter-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1px solid var(--shop-line);background:#fff;color:var(--shop-ink);border-radius:10px;padding:8px 12px;font-size:13px;cursor:pointer;}
  .shoexo-shop-apply{display:flex;width:100%;margin-top:16px;}
 }
-@media(max-width:767px) {.shoexo-shop-hero-grid{grid-template-columns:minmax(0,1fr);gap:8px;}.shoexo-shop-hero-art{height:clamp(200px,52vw,310px);}.shoexo-shop-hero{padding:28px 0 24px;}.shoexo-shop-intro h1{font-size:clamp(43px,9vw,66px);}.shoexo-shop-intro .section-title{margin-bottom:18px;}}
+@media(max-width:767px) {.shoexo-shop-hero-grid{grid-template-columns:minmax(0,1fr);gap:8px;}.shoexo-shop-hero-art{height:clamp(130px,34vw,200px);}.shoexo-shop-hero{padding:14px 0 12px;}.shoexo-shop-intro h1{font-size:clamp(34px,7vw,46px);}.shoexo-shop-intro .section-title{margin-bottom:12px;}}
 @media(max-width:575px) {.shoexo-shop-category-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;}.shoexo-shop-category{padding:8px 4px;min-height:112px;border-radius:11px;}.shoexo-shop-category img{height:51px;}.shoexo-shop-category span{font-size:10px;overflow-wrap:anywhere;}.shoexo-shop-toolbar{padding:8px;gap:7px;}.shoexo-shop-search{flex-basis:100%;}.shoexo-shop-sort{flex:1;}.shoexo-shop-sort > span{display:none;}.shoexo-shop-sort select{width:100%;}.shoexo-shop-filter{padding:16px;}.shoexo-shop-content{scroll-margin-top:76px;}}
 @media(max-width:359px) {.shoexo-shop-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(prefers-reduced-motion:reduce) {.shoexo-shop *,.shoexo-shop *::before,.shoexo-shop *::after{animation:none!important;transition:none!important;}}
@@ -105,6 +105,9 @@
 /* Same initial transparent header treatment as the animated homepage. */
 body:has(.shoexo-shop-hero) {--shop-nav-height:77px;}
 body:has(.shoexo-shop-hero) > header.boutique-header {margin-bottom:calc(-1 * var(--shop-nav-height));}
-body:has(.shoexo-shop-hero) .shoexo-shop-hero {padding-top:calc(clamp(34px,5vw,78px) + var(--shop-nav-height));}
+body:has(.shoexo-shop-hero) .shoexo-shop-hero {padding-top:calc(clamp(16px,2vw,28px) + var(--shop-nav-height));}
 @media(max-width:1179px) {body:has(.shoexo-shop-hero) {--shop-nav-height:69px;}}
-@media(max-width:767px) {body:has(.shoexo-shop-hero) {--shop-nav-height:63px;}body:has(.shoexo-shop-hero) .shoexo-shop-hero {padding-top:calc(28px + var(--shop-nav-height));}}
+@media(max-width:767px) {body:has(.shoexo-shop-hero) {--shop-nav-height:63px;}body:has(.shoexo-shop-hero) .shoexo-shop-hero {padding-top:calc(14px + var(--shop-nav-height));}}
+
+/* Compact shop banner; keep all copy and artwork visible below the overlay header. */
+.shoexo-shop-intro .section-sub-title {margin-bottom:0;}
