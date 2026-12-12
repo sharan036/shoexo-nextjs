@@ -2,7 +2,7 @@ import { products } from './product-data.mjs';
 export const CART_KEY = 'shoexo-cart-v1';
 export const money = n => '₹' + n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
 export const lineKey = (id,size='') => `${id}:${size}`;
-const validSize = value => typeof value === 'string' && /^UK [6-9]$/.test(value) ? value : '';
+const validSize = value => typeof value === 'string' && /^UK (?:[3-9]|10)$/.test(value) ? value : '';
 export function normalizeCart(raw) {
   const map=new Map();
   for(const item of Array.isArray(raw)?raw:[]) {
