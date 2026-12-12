@@ -82,7 +82,6 @@ export default function AnimatedCategories() {
           <div key={name} className="shoexo-category-reveal" data-category-reveal={index % 3}>
             <a className="shoexo-category-card" href="/products" style={{ '--category-tint': color }} aria-label={`Shop ${name}`}>
               <div className="shoexo-category-content">
-                <span className="shoexo-category-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                 <h3>{name}</h3>
                 <p>{subtitle}</p>
                 <CategoryArrow />
