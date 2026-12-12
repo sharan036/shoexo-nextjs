@@ -98,7 +98,8 @@ test('homepage category cards keep all six original assets and shop links', () =
 test('boutique navigation keeps storefront routes, accessible controls and responsive breakpoints', () => {
   const header=read('components/Header.jsx');
   const css=read('public/css/boutique-navbar.css');
-  for(const href of ['/','/products','/blog','/contact','/login','/account-wishlist','/account-dashboard','/cart','/checkout','/faqs','/about','/forgot-password','/account-order','/account-download','/order-received','/testimonials','/404']) assert.ok(header.includes(href),href);
+  for(const href of ["'/'", "'/products'", "'/about'", "'/blog'", "'/contact'", "'/admin'", '"/cart"']) assert.ok(header.includes(href),href);
+  for(const legacy of ['/login','/account-wishlist','/account-dashboard','/forgot-password','/account-order','/account-download','/order-received','/404']) assert.ok(!header.includes(legacy),legacy);
   assert.match(header,/aria-expanded/);
   assert.match(header,/aria-controls="shoexo-navigation"/);
   assert.match(header,/data-bs-target="#exampleModal"/);
@@ -299,4 +300,18 @@ test('fictional video fixtures power stock filters and coherent dashboard totals
   assert.match(read('components/DemoEnquiry.jsx'),/No WhatsApp message is sent/);
   assert.match(read('views/ViewCheckout.jsx'),/Place Demo Order/);
   assert.match(read('app/layout.jsx'),/demo-store\.css/);
+});
+
+
+test('demo navigation and filters remain clean and scrollable', () => {
+  const header=read('components/Header.jsx');
+  const top=read('components/Topbar.jsx');
+  const css=read('public/css/shop-page.css');
+  assert.match(header,/Owner Dashboard/);
+  assert.match(header,/action="\/products#shop-catalog" method="get"/);
+  assert.match(read('views/ViewProducts.jsx'),/URLSearchParams\(window.location.search\).get\('q'\)/);
+  assert.doesNotMatch(top,/href="\/(about|blog|login)"/);
+  assert.match(css,/\.shoexo-shop-filter \{ scrollbar-width:none/);
+  assert.match(css,/\.shoexo-shop-filter::-webkit-scrollbar \{ display:none/);
+  assert.match(css,/overflow-y:auto/);
 });
