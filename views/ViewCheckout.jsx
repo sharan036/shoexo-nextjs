@@ -1,5 +1,10 @@
+'use client';
+import { useState } from 'react';
+import { useCart } from '../components/CartProvider';
+import { money } from '../components/cart-model.mjs';
 // Converted from the supplied Shoexo HTML template. Original classes and content retained.
 export default function ViewCheckout() {
+  const cart=useCart(); const [shipping,setShipping]=useState(0); const [notice,setNotice]=useState('');
   return (
     <>
       <div className={"page-header parallaxie"}>
@@ -43,7 +48,7 @@ export default function ViewCheckout() {
         {" "}
         <div className={"container"}>
           {" "}
-          <form action={"#"}>
+          <form action={"#"} onSubmit={event=>{event.preventDefault();setNotice("Checkout is not connected to a payment or order service yet.");}}>
             {" "}
             <div className={"row"}>
               {" "}
@@ -362,144 +367,13 @@ export default function ViewCheckout() {
                       {" "}
                       {" "}
                       {" "}
-                      <div className={"product-total-order-list"}>
-                        {" "}
-                        {" "}
-                        <div className={"product-total-item-tag-list"}>
-                          {" "}
-                          <span className={"product-total-item-tag"}>{"Product"}</span>
-                          {" "}
-                          <span className={"product-total-item-tag"}>{"Subtotal"}</span>
-                          {" "}
-                        </div>
-                        {" "}
-                        {" "}
-                        {" "}
-                        <div className={"product-total-item"}>
-                          {" "}
-                          <div className={"product-total-item-header"}>
-                            {" "}
-                            <div className={"product-total-item-image"}>
-                              {" "}
-                              <figure>
-                                {" "}
-                                <img src={"/images/product-image-1.jpg"} alt={""} />
-                                {" "}
-                              </figure>
-                              {" "}
-                            </div>
-                            {" "}
-                            <div className={"product-total-item-title"}>
-                              {" "}
-                              <p>{"Floral Print Casual Sneakers"}</p>
-                              {" "}
-                            </div>
-                            {" "}
-                          </div>
-                          {" "}
-                          <div className={"product-total-item-subtotal"}>
-                            {" "}
-                            <p>{"₹850.00"}</p>
-                            {" "}
-                          </div>
-                          {" "}
-                        </div>
-                        {" "}
-                        {" "}
-                        {" "}
-                        <div className={"product-total-item"}>
-                          {" "}
-                          <div className={"product-total-item-header"}>
-                            {" "}
-                            <div className={"product-total-item-image"}>
-                              {" "}
-                              <figure>
-                                {" "}
-                                <img src={"/images/product-image-2.jpg"} alt={""} />
-                                {" "}
-                              </figure>
-                              {" "}
-                            </div>
-                            {" "}
-                            <div className={"product-total-item-title"}>
-                              {" "}
-                              <p>{"Beige Comfort Slide Sandals"}</p>
-                              {" "}
-                            </div>
-                            {" "}
-                          </div>
-                          {" "}
-                          <div className={"product-total-item-subtotal"}>
-                            {" "}
-                            <p>{"₹370.00"}</p>
-                            {" "}
-                          </div>
-                          {" "}
-                        </div>
-                        {" "}
-                        {" "}
-                        {" "}
-                        <div className={"product-total-item"}>
-                          {" "}
-                          <div className={"product-total-item-header"}>
-                            {" "}
-                            <div className={"product-total-item-image"}>
-                              {" "}
-                              <figure>
-                                {" "}
-                                <img src={"/images/product-image-3.jpg"} alt={""} />
-                                {" "}
-                              </figure>
-                              {" "}
-                            </div>
-                            {" "}
-                            <div className={"product-total-item-title"}>
-                              {" "}
-                              <p>{"Performance Running Shoes"}</p>
-                              {" "}
-                            </div>
-                            {" "}
-                          </div>
-                          {" "}
-                          <div className={"product-total-item-subtotal"}>
-                            {" "}
-                            <p>{"₹1250.00"}</p>
-                            {" "}
-                          </div>
-                          {" "}
-                        </div>
-                        {" "}
-                        {" "}
-                        {" "}
-                        <div className={"all-product-total-list"}>
-                          {" "}
-                          {" "}
-                          <div className={"all-product-total"}>
-                            {" "}
-                            <p>
-                              {"Subtotal "}
-                              <span>{"₹2470.00"}</span>
-                            </p>
-                            {" "}
-                          </div>
-                          {" "}
-                          {" "}
-                          {" "}
-                          <div className={"all-product-total"}>
-                            {" "}
-                            <p>
-                              {"Total "}
-                              <span>{"₹2470.00"}</span>
-                            </p>
-                            {" "}
-                          </div>
-                          {" "}
-                          {" "}
-                        </div>
-                        {" "}
-                        {" "}
-                        {" "}
-                        <div className={"order-summary-shipment-info"}>
+                      <div className="shoexo-checkout-live">
+                        {!cart.ready?<p role="status">Loading bag…</p>:cart.lines.length===0?<p>Your cart is empty. <a href="/products">Continue shopping</a>.</p>:cart.lines.map(line=><div className="shoexo-checkout-line" key={line.key}><img src={`/images/product-image-${line.id}.jpg`} alt=""/><div><strong>{line.product.name}</strong><p>{line.quantity} × {money(line.product.price)}{line.size?' · '+line.size:''}</p></div><strong>{money(line.quantity*line.product.price)}</strong></div>)}
+                        <div className="shoexo-bag-total"><span>Subtotal</span><strong>{money(cart.subtotal)}</strong></div>
+                        <div className="shoexo-bag-total"><span>Shipping</span><strong>{money(cart.count?shipping:0)}</strong></div>
+                        <div className="shoexo-bag-total"><span>Total (before tax)</span><strong>{money(cart.subtotal+(cart.count?shipping:0))}</strong></div>
+                      </div>
+                      <div className={"order-summary-shipment-info"}>
                           {" "}
                           <h3>{"Shipment 1:"}</h3>
                           {" "}
@@ -509,7 +383,7 @@ export default function ViewCheckout() {
                               {" "}
                               <span>
                                 {" "}
-                                <input type={"radio"} id={"Local_pickup"} name={"interest"} value={"Local_pickup"} />
+                                <input type={"radio"} id={"Local_pickup"} name={"interest"} value={"Local_pickup"} checked={shipping===100} onChange={()=>setShipping(100)} />
                                 {" "}
                                 <label htmlFor={"Local_pickup"}>{"Local pickup:"}</label>
                                 {" "}
@@ -523,7 +397,7 @@ export default function ViewCheckout() {
                               {" "}
                               <span>
                                 {" "}
-                                <input type={"radio"} id={"Free_shipping"} name={"interest"} value={"Free_shipping"} defaultChecked />
+                                <input type={"radio"} id={"Free_shipping"} name={"interest"} value={"Free_shipping"} checked={shipping===0} onChange={()=>setShipping(0)} />
                                 {" "}
                                 <label htmlFor={"Free_shipping"}>{"Free shipping"}</label>
                                 {" "}
@@ -537,7 +411,7 @@ export default function ViewCheckout() {
                               {" "}
                               <span>
                                 {" "}
-                                <input type={"radio"} id={"Flat_rate"} name={"interest"} value={"Flat_rate"} />
+                                <input type={"radio"} id={"Flat_rate"} name={"interest"} value={"Flat_rate"} checked={shipping===200} onChange={()=>setShipping(200)} />
                                 {" "}
                                 <label htmlFor={"Flat_rate"}>{"Flat rate:"}</label>
                                 {" "}
@@ -597,7 +471,7 @@ export default function ViewCheckout() {
                     {" "}
                     <div className={"place-order-button"}>
                       {" "}
-                      <a href={"#"} className={"btn-default btn-accent"}>{"Place Order"}</a>
+                      <button type="button" className="shoexo-bag-primary" disabled={!cart.count} onClick={()=>setNotice("Checkout is not connected to a payment or order service yet.")}>Place Order</button><p role="status">{notice}</p>
                       {" "}
                       <div id={"msgSubmit"} className={"h4 d-none mb-0"}></div>
                       {" "}
