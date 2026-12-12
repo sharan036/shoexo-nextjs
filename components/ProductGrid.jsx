@@ -25,6 +25,7 @@ export default function ProductGrid({ ids = [1,2,3,4,5,6,7,8,9], columns = 4 }) 
   const trigger = useRef(null);
   const [preview, setPreview] = useState(null);
   const previewTitle = useId();
+  const idsKey = ids.join(',');
   const items = ids.map(id => products.find(product => product.id === id)).filter(Boolean);
 
   useEffect(() => {
@@ -51,7 +52,7 @@ export default function ProductGrid({ ids = [1,2,3,4,5,6,7,8,9], columns = 4 }) 
     };
     reduced.addEventListener('change', onPreference);
     return () => { observer.disconnect(); reduced.removeEventListener('change', onPreference); animations.forEach(a => a.cancel()); };
-  }, [columns]);
+  }, [columns, idsKey]);
 
   useEffect(() => {
     if (preview && dialog.current && !dialog.current.open) dialog.current.showModal();
