@@ -280,3 +280,23 @@ test('main homepage lower sections retain original content and shared product gr
   assert.match(css,/prefers-reduced-motion/);
   assert.match(read('app/layout.jsx'),/home-story\.css/);
 });
+
+
+test('fictional video fixtures power stock filters and coherent dashboard totals',async()=>{
+  const {demoCatalog,demoOrders,demoMetrics,demoStock}=await import('../components/demo-data.mjs');
+  const {selectProducts}=await import('../components/shop-catalog.mjs');
+  assert.equal(demoCatalog.length,9);
+  assert.equal(demoStock(3,'UK 8'),24);
+  assert.equal(demoStock(5,'UK 6'),0);
+  assert.ok(selectProducts({sizes:['UK 8']}).every(p=>p.stock['UK 8']>0));
+  assert.ok(selectProducts({brands:['FlexWalk']}).every(p=>p.brand==='FlexWalk'));
+  const metrics=demoMetrics();
+  assert.equal(metrics.revenue,metrics.daily.reduce((a,d)=>a+d.total,0));
+  assert.equal(metrics.units,metrics.popular.reduce((a,p)=>a+p.sold,0));
+  assert.equal(metrics.low.length,2);
+  assert.equal(demoOrders.length,14);
+  assert.match(read('app/admin/page.jsx'),/DemoDashboard/);
+  assert.match(read('components/DemoEnquiry.jsx'),/No WhatsApp message is sent/);
+  assert.match(read('views/ViewCheckout.jsx'),/Place Demo Order/);
+  assert.match(read('app/layout.jsx'),/demo-store\.css/);
+});
