@@ -110,3 +110,10 @@ body .page-header-box ol li.breadcrumb-item,body .page-header-box ol .breadcrumb
 @media(max-width:767px){body:has(.page-header){--inner-nav-height:63px;}body .page-header{padding:calc(16px + var(--inner-nav-height)) 0 18px;}body .page-header::after{right:0;width:32%;opacity:.75;}body .page-header .page-header-box{max-width:76%;}body .page-header-box h1{font-size:clamp(24px,5.5vw,40px);}}
 @media(max-width:575px){.shoexo-cart-toast{left:10px;right:10px;max-width:none;bottom:10px;}.shoexo-bag-line{padding:10px;gap:10px;}.shoexo-bag-drawer-inner{padding:16px;}.shoexo-bag-qty button{width:36px;}.shoexo-bag-summary{padding:16px;}.shoexo-detail-actions .shoexo-bag-primary{flex:1;}}
 @media(prefers-reduced-motion:reduce){.page-header,.page-header::after,.page-header-box,.shoexo-cart-count,.shoexo-cart-toast,.shoexo-bag-drawer,.shoexo-bag-line,.shoexo-bag-image img,.shoexo-detail-main-image img{animation:none!important;transition:none!important;}}
+
+.shoexo-detail-original-info {margin-top:clamp(30px,5vw,64px);background:var(--store-surface);border:1px solid var(--store-line);border-radius:20px;padding:clamp(16px,3vw,32px);}
+.shoexo-detail-original-info .product-single-review-box {margin:0;}
+.shoexo-detail-original-info .product-single-review-tab {min-width:0;}
+.shoexo-detail-original-info .nav-tabs {flex-wrap:wrap;}
+/* The original page layouts are kept; shared card radius, neutral surfaces and input treatment follow the homepage. */
+:is(.about-us-body-box,.exclusive-offer-highlighted-item,.blog-item,.blog-item-image figure,.blog-item-image img,.contact-info-item,.account-address-item,.order-summary-box,.empty-cart-page-box,.error-page-box,.testimonial-item) {border-radius:16px;}
