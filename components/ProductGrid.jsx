@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import { products } from './product-data.mjs';
+import { useCart } from './CartProvider';
 
 const money = amount => '₹' + amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const productImage = product => `/images/product-image-${product.id}.jpg`;
@@ -20,6 +21,7 @@ function Icon({ name }) {
 }
 
 export default function ProductGrid({ ids = [1,2,3,4,5,6,7,8,9], columns = 4 }) {
+  const cart = useCart();
   const root = useRef(null);
   const dialog = useRef(null);
   const trigger = useRef(null);
@@ -74,17 +76,17 @@ export default function ProductGrid({ ids = [1,2,3,4,5,6,7,8,9], columns = 4 }) 
               <div key={product.id} className="shoexo-feature-reveal" data-feature-reveal={index}>
                 <article className="shoexo-feature-product">
                   <div className="shoexo-feature-media">
-                    <a href="/product-single" aria-label={`View ${product.name}`}><img src={productImage(product)} alt={product.name} loading="lazy" decoding="async" /></a>
+                    <a href={`/product-single?id=${product.id}`} aria-label={`View ${product.name}`}><img src={productImage(product)} alt={product.name} loading="lazy" decoding="async" /></a>
                     <span className="shoexo-feature-discount">-{Math.round((1-product.price/product.original)*100)}%</span>
                     <div className="shoexo-feature-actions">
                       <a href="/account-wishlist" aria-label={`View wishlist for ${product.name}`} title="Wishlist"><Icon name="wishlist" /></a>
                       <button type="button" onClick={event => openPreview(product,event)} aria-label={`Quick view ${product.name}`} title="Quick view"><Icon name="preview" /></button>
-                      <a href="/cart" aria-label="View shopping bag" title="Shopping bag"><Icon name="cart" /></a>
+                      <button type="button" aria-label={`Add ${product.name} to bag`} title="Add to bag" onClick={event => cart.add(product.id,1,'',event.currentTarget)}><Icon name="cart" /></button>
                     </div>
                   </div>
                   <div className="shoexo-feature-product-body">
                     <Rating />
-                    <h3><a href="/product-single">{product.name}</a></h3>
+                    <h3><a href={`/product-single?id=${product.id}`}>{product.name}</a></h3>
                     <Price product={product} />
                   </div>
                 </article>
@@ -100,7 +102,8 @@ export default function ProductGrid({ ids = [1,2,3,4,5,6,7,8,9], columns = 4 }) 
             <Rating />
             <h2 id={previewTitle}>{preview.name}</h2>
             <Price product={preview} />
-            <a className="shoexo-feature-link" href="/product-single">View Product <Arrow /></a>
+            <button className="shoexo-bag-primary" type="button" onClick={event => { dialog.current.close(); cart.add(preview.id,1,'',event.currentTarget); }}>Add To Cart <Arrow /></button>
+            <a className="shoexo-feature-link" href={`/product-single?id=${preview.id}`}>View Product <Arrow /></a>
           </div>
         </div>}
       </dialog>
