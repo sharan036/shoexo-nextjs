@@ -173,11 +173,12 @@ test('all storefront product grids use the same Featured Products component', as
     assert.ok(p.price>0 && p.original>=p.price);
     assert.ok(existsSync(new URL(`public/images/product-image-${p.id}.jpg`,root)));
   }
-  const expected={'views/ViewIndex.jsx':[[5,6,7,8]],'views/ViewIndex2.jsx':[[1,2,3,4],[5,6,7,8]],'views/ViewCart.jsx':[[1,2,3]],'views/ViewProductSingle.jsx':[[1,2,3,4]],'views/ViewProducts.jsx':[[1,2,3,4,5,6,7,8,9]],'components/AnimatedFeatured.jsx':[[1,2,3,4]]};
+  const expected={'views/ViewIndex.jsx':[[5,6,7,8]],'views/ViewIndex2.jsx':[[1,2,3,4],[5,6,7,8]],'views/ViewCart.jsx':[[1,2,3]],'views/ViewProductSingle.jsx':[[1,2,3,4]],'components/AnimatedFeatured.jsx':[[1,2,3,4]]};
   for(const [path,groups] of Object.entries(expected)) {
     const actual=[...read(path).matchAll(/<ProductGrid ids=\{\[([\d,]+)\]\}/g)].map(m=>m[1].split(',').map(Number));
     assert.deepEqual(actual,groups,path);
   }
+  assert.match(read('views/ViewProducts.jsx'), /<ProductGrid ids=\{results\.map\(p => p\.id\)\}/);
   for(const file of sources) assert.doesNotMatch(read(file),/className=\{"product-item wow fadeInUp"\}/,file);
   const grid=read('components/ProductGrid.jsx');
   assert.match(grid,/useId\(\)/);
@@ -204,4 +205,22 @@ test('shared Vize footer retains store links, addresses, newsletter and payment 
   assert.match(css,/max-width:575px/);
   assert.match(css,/prefers-reduced-motion/);
   assert.match(read('app/layout.jsx'),/vize-footer\.css/);
+});
+
+test('shop catalog filters and sorts the actual nine products', async () => {
+  const {selectProducts,maxCatalogPrice,shopCategories}=await import('../components/shop-catalog.mjs');
+  assert.equal(selectProducts().length,9);
+  assert.deepEqual(selectProducts({categories:['Running Shoes']}).map(p=>p.id),[3]);
+  assert.deepEqual(selectProducts({categories:['Sneakers','Casual Shoes']}).map(p=>p.id),[1,6,8,9]);
+  assert.deepEqual(selectProducts({query:'  beige  '}).map(p=>p.id),[2]);
+  assert.deepEqual(selectProducts({maxPrice:700,sort:'price-asc'}).map(p=>p.id),[2,4]);
+  assert.deepEqual(selectProducts({sort:'price-desc'}).map(p=>p.id),[5,6,7,9,8,3,1,4,2]);
+  assert.equal(selectProducts({query:'unavailable'}).length,0);
+  assert.equal(maxCatalogPrice,2499);
+  assert.ok(shopCategories.every(c=>existsSync(new URL(`public/images/animated-hero/product-${c.image}.webp`,root))));
+  const view=read('views/ViewProducts.jsx');
+  assert.match(view,/shoexo-shop-hero/);
+  assert.match(view,/selectProducts/);
+  assert.match(view,/aria-expanded=\{filtersOpen\}/);
+  assert.match(read('app/layout.jsx'),/shop-page\.css/);
 });
