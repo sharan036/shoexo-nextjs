@@ -1,3 +1,4 @@
+import CartProvider from '../components/CartProvider';
 import Preloader from '../components/Preloader';
 import Topbar from '../components/Topbar';
 import Header from '../components/Header';
@@ -10,7 +11,7 @@ export const metadata = {
   icons: { icon: '/images/favicon.png' },
 };
 export const viewport = { width: 'device-width', initialScale: 1, maximumScale: 1 };
-const stylesheets = ['bootstrap.min.css', 'slicknav.min.css', 'swiper-bundle.min.css', 'all.min.css', 'animate.css', 'magnific-popup.css', 'mousecursor.css', 'custom.css', 'animated-hero.css', 'animated-categories.css', 'boutique-navbar.css', 'animated-featured.css', 'vize-footer.css', 'shop-page.css'];
+const stylesheets = ['bootstrap.min.css', 'slicknav.min.css', 'swiper-bundle.min.css', 'all.min.css', 'animate.css', 'magnific-popup.css', 'mousecursor.css', 'custom.css', 'animated-hero.css', 'animated-categories.css', 'boutique-navbar.css', 'animated-featured.css', 'vize-footer.css', 'shop-page.css', 'storefront.css'];
 
 export default function RootLayout({ children }) {
   return (
@@ -24,9 +25,11 @@ export default function RootLayout({ children }) {
       <body>
         <Preloader />
         <Topbar />
-        <Header />
-        {children}
-        <Footer />
+        <CartProvider>
+          <Header />
+          {children}
+          <Footer />
+        </CartProvider>
         <TemplateScripts />
         <noscript><style>{'.preloader{display:none!important}.wow{visibility:visible!important}'}</style></noscript>
       </body>
