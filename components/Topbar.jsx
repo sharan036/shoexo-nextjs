@@ -5,10 +5,9 @@ export default function Topbar() {
       <div className="container boutique-utility-inner">
         <p><img src="/images/icon-special-offer.svg" alt="" /> Exclusive Flat 50% Off Collection</p>
         <nav aria-label="Store information">
-          <a href="/about">About Us</a>
           <a href="/faqs">Help &amp; FAQs</a>
-          <a href="/blog">Journal</a>
-          <a href="/login">Sign In</a>
+          <a href="/delivery-policy">Delivery</a>
+          <a href="/refund-return">Returns</a>
         </nav>
       </div>
     </div>
