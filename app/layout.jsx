@@ -11,7 +11,7 @@ export const metadata = {
   icons: { icon: '/images/favicon.png' },
 };
 export const viewport = { width: 'device-width', initialScale: 1, maximumScale: 1 };
-const stylesheets = ['bootstrap.min.css', 'slicknav.min.css', 'swiper-bundle.min.css', 'all.min.css', 'animate.css', 'magnific-popup.css', 'mousecursor.css', 'custom.css', 'animated-hero.css', 'animated-categories.css', 'boutique-navbar.css', 'animated-featured.css', 'vize-footer.css', 'shop-page.css', 'storefront.css'];
+const stylesheets = ['bootstrap.min.css', 'slicknav.min.css', 'swiper-bundle.min.css', 'all.min.css', 'animate.css', 'magnific-popup.css', 'mousecursor.css', 'custom.css', 'animated-hero.css', 'animated-categories.css', 'boutique-navbar.css', 'animated-featured.css', 'vize-footer.css', 'shop-page.css', 'storefront.css', 'home-story.css'];
 
 export default function RootLayout({ children }) {
   return (
