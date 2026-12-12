@@ -111,3 +111,7 @@ body:has(.shoexo-shop-hero) .shoexo-shop-hero {padding-top:calc(clamp(16px,2vw,2
 
 /* Compact shop banner; keep all copy and artwork visible below the overlay header. */
 .shoexo-shop-intro .section-sub-title {margin-bottom:0;}
+
+/* Hide the native filter scrollbar, while retaining wheel, touch and keyboard scrolling. */
+.shoexo-shop-filter { scrollbar-width:none; -ms-overflow-style:none; }
+.shoexo-shop-filter::-webkit-scrollbar { display:none; width:0; height:0; }
