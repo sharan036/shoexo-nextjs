@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useCart } from './CartProvider';
 
 const links = [
   { label: 'Home', href: '/' },
@@ -31,6 +32,7 @@ function Chevron() {
 }
 
 export default function Header() {
+  const cart = useCart();
   const headerRef = useRef(null);
   const menuButton = useRef(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -123,7 +125,7 @@ export default function Header() {
               </button>
               <a className="boutique-icon boutique-wishlist" href="/account-wishlist" aria-label="Wishlist"><Icon name="wishlist" /></a>
               <a className="boutique-icon boutique-account" href="/account-dashboard" aria-label="My account"><Icon name="user" /></a>
-              <a className="boutique-icon boutique-cart" href="/cart" aria-label="Shopping bag"><Icon name="cart" /></a>
+              <button type="button" className="boutique-icon boutique-cart shoexo-bag-trigger" data-cart-anchor aria-label={`Shopping bag, ${cart.count} items`} onClick={() => { closeMenu(); cart.setOpen(true); }}><Icon name="cart" /><span className="shoexo-cart-count" key={cart.revision}>{cart.count}</span></button>
               <button ref={menuButton} className="boutique-menu-toggle" type="button" aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={mobileOpen} aria-controls="shoexo-navigation" onClick={() => { setMobileOpen(v => !v); setExpanded(null); }}>
                 <span/><span/>
               </button>
