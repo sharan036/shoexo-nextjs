@@ -102,7 +102,7 @@ export default function ProductGrid({ ids = [1,2,3,4,5,6,7,8,9], columns = 4 }) 
             <Rating />
             <h2 id={previewTitle}>{preview.name}</h2>
             <Price product={preview} />
-            <button className="shoexo-bag-primary" type="button" onClick={event => { dialog.current.close(); cart.add(preview.id,1,'',event.currentTarget); }}>Add To Cart <Arrow /></button>
+            <button className="shoexo-bag-primary" type="button" onClick={event => { dialog.current.close(); cart.add(preview.id,1,'',trigger.current); }}>Add To Cart <Arrow /></button>
             <a className="shoexo-feature-link" href={`/product-single?id=${preview.id}`}>View Product <Arrow /></a>
           </div>
         </div>}
