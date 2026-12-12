@@ -15,6 +15,7 @@ const links = [
   ] },
   { label: 'Pages', children: [
     ['Checkout', '/checkout'],
+    ['Owner Dashboard (Demo)', '/admin'],
     ['Order Received', '/order-received'],
     ['About Us', '/about'],
     ['Testimonials', '/testimonials'],
