@@ -292,7 +292,7 @@
     }
 
 	/* Parallaxie js */
-	var $parallaxie = $('.parallaxie');
+	var $parallaxie = $('.parallaxie').not('.page-header');
 	if($parallaxie.length && ($window.width() > 1024))
 	{
 		if ($window.width() > 768) {
