@@ -260,3 +260,23 @@ test('all cart entry points use a shared provider and compact storefront banners
   assert.match(checkout,/cart\.subtotal/);
   assert.match(read('public/css/storefront.css'),/body \.page-header/);
 });
+
+
+test('main homepage lower sections retain original content and shared product grid',()=>{
+  const home=read('views/ViewIndex.jsx');
+  const story=read('components/HomeLowerSections.jsx');
+  const css=read('public/css/home-story.css');
+  assert.match(home,/<HomeLowerSections>/);
+  assert.match(home,/<ProductGrid ids=\{\[5,6,7,8\]\} columns=\{4\}/);
+  for(const value of ['Why Choose Us','Premium Quality','Fast Delivery','Easy Returns','Secure Payments','RUN YOUR OWN BETTER','STYLE THAT MOVES YOU','CHIC LOOKS ALL DAY LONG','Best Rated Product','Limited Time Offer','Customer Review','Emily Carter','Aarav Sharma','Neha Verma','Arjun Malhotra','Arjun Mehta','Latest Blog','Walking Shoes That Deliver Ultimate Everyday Comfort','Office Footwear Styles For Professional Everyday Wear','Step Into Style With Trending Footwear Collections'])assert.ok(story.includes(value),value);
+  for(let i=1;i<=4;i++)assert.ok(existsSync(new URL(`public/images/icon-why-choose-us-item-${i}.svg`,root)));
+  for(let i=1;i<=3;i++){assert.ok(existsSync(new URL(`public/images/why-choose-highlighted-item-image-${i}.jpg`,root)));assert.ok(existsSync(new URL(`public/images/post-${i}.jpg`,root)));}
+  for(let i=1;i<=5;i++){assert.ok(existsSync(new URL(`public/images/author-${i}.jpg`,root)));assert.ok(existsSync(new URL(`public/images/company-logo-image-${i}.svg`,root)));}
+  assert.ok(existsSync(new URL('public/images/limited-offer-image.jpg',root)));
+  assert.match(story,/new Date\(2027, 6, 30, 23, 59, 59\)/);
+  assert.match(story,/clearInterval\(timer\)/);
+  assert.match(story,/scrollBy/);
+  assert.match(story,/IntersectionObserver/);
+  assert.match(css,/prefers-reduced-motion/);
+  assert.match(read('app/layout.jsx'),/home-story\.css/);
+});
