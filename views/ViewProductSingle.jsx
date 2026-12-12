@@ -7,7 +7,7 @@ import { products } from '../components/product-data.mjs';
 import { slides } from '../components/hero-data.mjs';
 
 export default function ViewProductSingle(){
-  const cart=useCart(),[id,setId]=useState(null),[quantity,setQuantity]=useState(1),[size,setSize]=useState(''),[image,setImage]=useState(0);
+  const cart=useCart(),[id,setId]=useState(null),[quantity,setQuantity]=useState(1),[size,setSize]=useState(''),[image,setImage]=useState(0),[reviewNotice,setReviewNotice]=useState('');
   useEffect(()=>{const param=Number(new URLSearchParams(window.location.search).get('id'))||1;setId(products.some(p=>p.id===param)?param:1);},[]);
   const product=products.find(p=>p.id===id);
   const slide=slides.find(s=>s.id==='product-'+id);
@@ -22,6 +22,278 @@ export default function ViewProductSingle(){
         {id===1&&<fieldset><legend>Size (UK)</legend><div className="shoexo-detail-sizes">{['UK 6','UK 7','UK 8','UK 9'].map(value=><button key={value} type="button" aria-pressed={size===value} onClick={()=>setSize(value)}>{value}</button>)}</div><p className="shoexo-detail-note">Template size options; availability is not confirmed.</p></fieldset>}
         <div className="shoexo-detail-actions"><div className="shoexo-bag-qty"><button type="button" aria-label="Decrease quantity" disabled={quantity<=1} onClick={()=>setQuantity(n=>Math.max(1,n-1))}>−</button><span>{quantity}</span><button type="button" aria-label="Increase quantity" disabled={quantity>=99} onClick={()=>setQuantity(n=>Math.min(99,n+1))}>+</button></div><button type="button" className="shoexo-bag-primary" onClick={event=>cart.add(id,quantity,size,event.currentTarget)}>Add To Cart →</button></div><a className="shoexo-bag-secondary" href="/cart">View shopping bag ({cart.count})</a><p className="shoexo-detail-note">Product availability and delivery are confirmed when the store backend is connected.</p></section>
       </div>
+      {id===1&&<section className="shoexo-detail-original-info" aria-label="Original product information"><div className={"product-single-review-box"}>
+                  {" "}
+                  {" "}
+                  <div className={"product-single-review-tab tab-content"} id={"missionvision"}>
+                    {" "}
+                    {" "}
+                    <div className={"product-step-nav"}>
+                      {" "}
+                      <ul className={"nav nav-tabs"} id={"mvTab"} role={"tablist"}>
+                        {" "}
+                        <li className={"nav-item"} role={"presentation"}>
+                          {" "}
+                          <button className={"nav-link active"} id={"first-tab"} data-bs-toggle={"tab"} data-bs-target={"#first"} type={"button"} role={"tab"} aria-controls={"first"} aria-selected={"true"}>{"Product Description"}</button>
+                          {" "}
+                        </li>
+                        {" "}
+                        <li className={"nav-item"} role={"presentation"}>
+                          {" "}
+                          <button className={"nav-link"} id={"second-tab"} data-bs-toggle={"tab"} data-bs-target={"#second"} type={"button"} role={"tab"} aria-controls={"second"} aria-selected={"false"}>{"Additional Information"}</button>
+                          {" "}
+                        </li>
+                        {" "}
+                        <li className={"nav-item"} role={"presentation"}>
+                          {" "}
+                          <button className={"nav-link"} id={"third-tab"} data-bs-toggle={"tab"} data-bs-target={"#third"} type={"button"} role={"tab"} aria-controls={"third"} aria-selected={"false"}>{"Sample Reviews"}</button>
+                          {" "}
+                        </li>
+                        {" "}
+                      </ul>
+                      {" "}
+                    </div>
+                    {" "}
+                    {" "}
+                    {" "}
+                    <div className={"product-tab-item-box tab-pane fade show active"} id={"first"} role={"tabpanel"}>
+                      {" "}
+                      <div className={"product-tab-item-content"}>
+                        {" "}
+                        <p>{"Designed for everyday comfort, the Floral Print Casual Sneakers combine lightweight performance with elegant floral styling. The breathable upper allows continuous airflow, helping keep your feet cool throughout the day, while the cushioned insole provides superior support with every step."}</p>
+                        {" "}
+                        <p>{"Every detail has been thoughtfully crafted-from the premium stitching to the flexible sole-to ensure long-lasting durability and exceptional comfort. Whether you're spending hours on your feet or simply looking for a fashionable everyday sneaker, this pair is designed to move with you. Their versatile design pairs effortlessly with jeans, dresses, joggers, or shorts, adding a stylish touch to any outfit."}</p>
+                        {" "}
+                        <ul>
+                          {" "}
+                          <li>{"Clean your sneakers gently using a soft damp cloth and mild soap to remove dirt while preserving the material's finish"}</li>
+                          {" "}
+                          <li>{"Allow your shoes to air dry naturally in a shaded area, keeping them away from direct sunlight or heat."}</li>
+                          {" "}
+                          <li>{"Avoid harsh detergents or bleach, as they may damage the fabric, color, and overall quality of your footwear."}</li>
+                          {" "}
+                        </ul>
+                        {" "}
+                      </div>
+                      {" "}
+                    </div>
+                    {" "}
+                    {" "}
+                    {" "}
+                    <div className={"product-tab-item-box tab-pane fade"} id={"second"} role={"tabpanel"}>
+                      {" "}
+                      <div className={"product-additional-content"}>
+                        {" "}
+                        {" "}
+                        <div className={"product-additional-content-title"}>
+                          {" "}
+                          <h2>{"Additional Information"}</h2>
+                          {" "}
+                        </div>
+                        {" "}
+                        {" "}
+                        {" "}
+                        <div className={"product-additional-info-table"}>
+                          {" "}
+                          <table><tbody>
+                              <tr>
+                                <td>
+                                  <b>{"Upper Material"}</b>
+                                </td>
+                                <td>{"Premium Canvas"}</td>
+                              </tr>
+                              <tr>
+                                <td>
+                                  <b>{"Inner Material"}</b>
+                                </td>
+                                <td>{"Soft Textile Fabric"}</td>
+                              </tr>
+                              <tr>
+                                <td>
+                                  <b>{"Pattern"}</b>
+                                </td>
+                                <td>{"Floral Print"}</td>
+                              </tr>
+                              <tr>
+                                <td>
+                                  <b>{"Fit"}</b>
+                                </td>
+                                <td>{"Regular"}</td>
+                              </tr>
+                            </tbody></table>
+                          {" "}
+                        </div>
+                        {" "}
+                        {" "}
+                      </div>
+                      {" "}
+                    </div>
+                    {" "}
+                    {" "}
+                    {" "}
+                    <div className={"product-tab-item-box tab-pane fade"} id={"third"} role={"tabpanel"}>
+                      {" "}
+                      <div className={"product-review-form-content"}>
+                        {" "}
+                        {" "}
+                        <div className={"customer-review-list"}>
+                          {" "}
+                          {" "}
+                          <div className={"customer-review-item"}>
+                            {" "}
+                            <div className={"icon-box"}>
+                              {" "}
+                              <img src={"/images/author-1.jpg"} alt={""} />
+                              {" "}
+                            </div>
+                            {" "}
+                            <div className={"customer-review-item-body"}>
+                              {" "}
+                              <div className={"customer-review-item-content"}>
+                                {" "}
+                                <p>
+                                  <span>{"Author"}</span>
+                                  {" - Jun 29, 2026"}
+                                </p>
+                                {" "}
+                                <p>{"Extremely comfortable and lightweight."}</p>
+                                {" "}
+                              </div>
+                              {" "}
+                              <div className={"customer-review-item-rating"}>
+                                {" "}
+                                <i className={"fa-solid fa-star"}></i>
+                                {" "}
+                                <i className={"fa-solid fa-star"}></i>
+                                {" "}
+                                <i className={"fa-solid fa-star"}></i>
+                                {" "}
+                                <i className={"fa-solid fa-star"}></i>
+                                {" "}
+                                <i className={"fa-solid fa-star"}></i>
+                                {" "}
+                              </div>
+                              {" "}
+                            </div>
+                            {" "}
+                          </div>
+                          {" "}
+                          {" "}
+                          {" "}
+                          <div className={"customer-review-item"}>
+                            {" "}
+                            <div className={"icon-box"}>
+                              {" "}
+                              <img src={"/images/author-2.jpg"} alt={""} />
+                              {" "}
+                            </div>
+                            {" "}
+                            <div className={"customer-review-item-body"}>
+                              {" "}
+                              <div className={"customer-review-item-content"}>
+                                {" "}
+                                <p>
+                                  <span>{"Author"}</span>
+                                  {" - Apr 02, 2026"}
+                                </p>
+                                {" "}
+                                <p>{"Stylish design with premium build quality."}</p>
+                                {" "}
+                              </div>
+                              {" "}
+                              <div className={"customer-review-item-rating"}>
+                                {" "}
+                                <i className={"fa-solid fa-star"}></i>
+                                {" "}
+                                <i className={"fa-solid fa-star"}></i>
+                                {" "}
+                                <i className={"fa-solid fa-star"}></i>
+                                {" "}
+                                <i className={"fa-solid fa-star"}></i>
+                                {" "}
+                                <i className={"fa-solid fa-star"}></i>
+                                {" "}
+                              </div>
+                              {" "}
+                            </div>
+                            {" "}
+                          </div>
+                          {" "}
+                          {" "}
+                        </div>
+                        {" "}
+                        {" "}
+                        {" "}
+                        <div className={"review-form"}>
+                          {" "}
+                          <div className={"review-form-content"}>
+                            {" "}
+                            <h3>{"Add a review"}</h3>
+                            {" "}
+                            <p>{"Your email address will not be published. Required field are marked Your rating"}</p>
+                            {" "}
+                          </div>
+                          {" "}
+                          <form onSubmit={event=>{event.preventDefault();setReviewNotice("Review submission is not connected yet.");}}> 
+                            {" "}
+                            <div className={"row"}>
+                              {" "}
+                              <div className={"form-group col-md-12 mb-4"}>
+                                {" "}
+                                <input type={"text"} name={"review"} className={"form-control"} id={"review"} placeholder={"Your review"} required />
+                                {" "}
+                                <div className={"help-block with-errors"}></div>
+                                {" "}
+                              </div>
+                              {" "}
+                              <div className={"form-group col-md-6 mb-4"}>
+                                {" "}
+                                <input type={"text"} name={"name"} className={"form-control"} id={"name"} placeholder={"Full Name"} required />
+                                {" "}
+                                <div className={"help-block with-errors"}></div>
+                                {" "}
+                              </div>
+                              {" "}
+                              <div className={"form-group col-md-6 mb-4"}>
+                                {" "}
+                                <input type={"email"} name={"email"} className={"form-control"} id={"email"} placeholder={"Email"} required />
+                                {" "}
+                                <div className={"help-block with-errors"}></div>
+                                {" "}
+                              </div>
+                              {" "}
+                              <div className={"form-group review-form-note"}>
+                                {" "}
+                                <input type={"checkbox"} id={"note"} name={"note"} />
+                                {" "}
+                                <label htmlFor={"note"} className={"form-label"}>{"Save my name, email & website in this browser for the next time I comment."}</label>
+                                {" "}
+                              </div>
+                              {" "}
+                              <div className={"col-md-12"}>
+                                {" "}
+                                <button type={"submit"} className={"btn-default btn-accent"}>{"Submit Message"}</button>
+                                {" "}
+                                <p role="status">{reviewNotice}</p>
+                                {" "}
+                              </div>
+                              {" "}
+                            </div>
+                            {" "}
+                          </form>
+                          {" "}
+                        </div>
+                        {" "}
+                        {" "}
+                      </div>
+                      {" "}
+                    </div>
+                    {" "}
+                    {" "}
+                  </div>
+                  {" "}
+                  {" "}
+                </div></section>}
       <section className="shoexo-bag-recommendations"><div className="shoexo-feature-heading"><div className="section-title"><span className="section-sub-title">Featured Products</span><h2>Shop Our Featured Shoes Today</h2></div><a href="/products">View all products →</a></div><ProductGrid ids={[1,2,3,4]} columns={4} /></section>
     </div>
   </main>;
