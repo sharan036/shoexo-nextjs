@@ -1,376 +1,110 @@
+'use client';
+
+import { useState, useMemo } from 'react';
 import ProductGrid from '../components/ProductGrid';
-// Converted from the supplied Shoexo HTML template. Original classes and content retained.
+import { products } from '../components/product-data.mjs';
+import { shopCategories, maxCatalogPrice, selectProducts } from '../components/shop-catalog.mjs';
+
+const priceLabel = n => '₹' + n.toLocaleString('en-IN');
+const sizes = ['UK 3','UK 4','UK 5','UK 6','UK 7'];
+const brands = ['SoleCraft','UrbanStride','StepEase','FlexWalk','StreetPulse'];
+const materials = ['Leather','Mesh','Canvas','Suede','Synthetic'];
+
+function Arrow() {
+  return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>;
+}
+function FilterIcon() {
+  return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M7 12h10m-7 5h4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg>;
+}
+
 export default function ViewProducts() {
+  const [categories, setCategories] = useState([]);
+  const [query, setQuery] = useState('');
+  const [maxPrice, setMaxPrice] = useState(maxCatalogPrice);
+  const [sort, setSort] = useState('default');
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const results = useMemo(() => selectProducts({ categories, query, maxPrice, sort }), [categories, query, maxPrice, sort]);
+  const activeCount = categories.length + Number(maxPrice < maxCatalogPrice) + Number(!!query.trim());
+  const clear = () => { setCategories([]); setQuery(''); setMaxPrice(maxCatalogPrice); setSort('default'); };
+  const toggleCategory = name => setCategories(old => old.includes(name) ? old.filter(x => x !== name) : [...old,name]);
+
   return (
-    <>
-      <div className={"page-header parallaxie"}>
-        {" "}
-        <div className={"container"}>
-          {" "}
-          <div className={"row"}>
-            {" "}
-            <div className={"col-xl-8"}>
-              {" "}
-              {" "}
-              <div className={"page-header-box"}>
-                {" "}
-                <h1 className={"text-anime-style-3"} data-cursor={"-opaque"}>{"Our Products"}</h1>
-                {" "}
-                <nav className={"wow fadeInUp"}>
-                  {" "}
-                  <ol className={"breadcrumb"}>
-                    {" "}
-                    <li className={"breadcrumb-item"}>
-                      <a href={"/"}>{"Home"}</a>
-                    </li>
-                    {" "}
-                    <li className={"breadcrumb-item active"} aria-current={"page"}>{"Products"}</li>
-                    {" "}
-                  </ol>
-                  {" "}
-                </nav>
-                {" "}
-              </div>
-              {" "}
-              {" "}
+    <main className="shoexo-shop" id="main-content">
+      <section className="shoexo-shop-hero" aria-labelledby="shop-title">
+        <div className="container shoexo-shop-hero-grid">
+          <div className="shoexo-shop-intro">
+            <nav className="shoexo-shop-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Products</span></nav>
+            <div className="section-title">
+              <span className="section-sub-title">Walk Better, Live Better Daily</span>
+              <h1 id="shop-title">Our Products<span>Find your perfect pair.</span></h1>
+              <p>Explore premium footwear for everyday style, comfort and every occasion.</p>
             </div>
-            {" "}
+            <a className="shoexo-shop-hero-cta" href="#shop-catalog">Explore Collection <Arrow /></a>
           </div>
-          {" "}
-        </div>
-        {" "}
-      </div>
-      <div className={"page-products"}>
-        {" "}
-        <div className={"container"}>
-          {" "}
-          <div className={"row"}>
-            {" "}
-            <div className={"col-xl-3 col-lg-4"}>
-              {" "}
-              {" "}
-              <div className={"page-single-sidebar"}>
-                {" "}
-                {" "}
-                <div className={"product-category-filter-header wow fadeInUp"}>
-                  {" "}
-                  <div className={"product-category-filter-title"}>
-                    {" "}
-                    <img src={"/images/icon-filter.svg"} alt={""} />
-                    {" "}
-                    <h2>{"Filter By"}</h2>
-                    {" "}
-                  </div>
-                  {" "}
-                  <div className={"product-category-filter-clear-btn"}>
-                    {" "}
-                    <a href={"#"}>{"Clear All"}</a>
-                    {" "}
-                  </div>
-                  {" "}
-                </div>
-                {" "}
-                {" "}
-                {" "}
-                <div className={"product-category-item-list"}>
-                  {" "}
-                  {" "}
-                  <div className={"product-category-item wow fadeInUp"} data-wow-delay={"0.2s"}>
-                    {" "}
-                    <h2 className={"product-category-item-title"}>{"Categories"}</h2>
-                    {" "}
-                    <ul>
-                      {" "}
-                      <li>
-                        {" "}
-                        <input type={"checkbox"} id={"Running_Shoes"} name={"Categories"} value={"Running_Shoes"} />
-                        {" "}
-                        <label htmlFor={"Running_Shoes"}>{"Running Shoes"}</label>
-                        {" "}
-                      </li>
-                      {" "}
-                      <li>
-                        {" "}
-                        <input type={"checkbox"} id={"Casual_shoes"} name={"Categories"} value={"Casual_shoes"} />
-                        {" "}
-                        <label htmlFor={"Casual_shoes"}>{"Casual Shoes"}</label>
-                        {" "}
-                      </li>
-                      {" "}
-                      <li>
-                        {" "}
-                        <input type={"checkbox"} id={"Sneakers"} name={"Categories"} value={"Sneakers"} />
-                        {" "}
-                        <label htmlFor={"Sneakers"}>{"Sneakers"}</label>
-                        {" "}
-                      </li>
-                      {" "}
-                      <li>
-                        {" "}
-                        <input type={"checkbox"} id={"Slides"} name={"Categories"} value={"Slides"} />
-                        {" "}
-                        <label htmlFor={"Slides"}>{"Slides"}</label>
-                        {" "}
-                      </li>
-                      {" "}
-                      <li>
-                        {" "}
-                        <input type={"checkbox"} id={"Sandals"} name={"Categories"} value={"Sandals"} />
-                        {" "}
-                        <label htmlFor={"Sandals"}>{"Sandals"}</label>
-                        {" "}
-                      </li>
-                      {" "}
-                    </ul>
-                    {" "}
-                  </div>
-                  {" "}
-                  {" "}
-                  {" "}
-                  <div className={"product-category-item wow fadeInUp"} data-wow-delay={"0.4s"}>
-                    {" "}
-                    <h2 className={"product-category-item-title"}>{"Size (UK)"}</h2>
-                    {" "}
-                    <ul>
-                      {" "}
-                      <li>
-                        {" "}
-                        <input type={"checkbox"} id={"UK_3"} name={"Size"} value={"UK_3"} />
-                        {" "}
-                        <label htmlFor={"UK_3"}>{"UK 3"}</label>
-                        {" "}
-                      </li>
-                      {" "}
-                      <li>
-                        {" "}
-                        <input type={"checkbox"} id={"UK_4"} name={"Size"} value={"UK_4"} />
-                        {" "}
-                        <label htmlFor={"UK_4"}>{"UK 4"}</label>
-                        {" "}
-                      </li>
-                      {" "}
-                      <li>
-                        {" "}
-                        <input type={"checkbox"} id={"UK_5"} name={"Size"} value={"UK_5"} />
-                        {" "}
-                        <label htmlFor={"UK_5"}>{"UK 5"}</label>
-                        {" "}
-                      </li>
-                      {" "}
-                      <li>
-                        {" "}
-                        <input type={"checkbox"} id={"UK_6"} name={"Size"} value={"UK_6"} />
-                        {" "}
-                        <label htmlFor={"UK_6"}>{"UK 6"}</label>
-                        {" "}
-                      </li>
-                      {" "}
-                      <li>
-                        {" "}
-                        <input type={"checkbox"} id={"UK_7"} name={"Size"} value={"UK_7"} />
-                        {" "}
-                        <label htmlFor={"UK_7"}>{"UK 7"}</label>
-                        {" "}
-                      </li>
-                      {" "}
-                    </ul>
-                    {" "}
-                  </div>
-                  {" "}
-                  {" "}
-                  {" "}
-                  <div className={"product-category-item wow fadeInUp"} data-wow-delay={"0.4s"}>
-                    {" "}
-                    <h2 className={"product-category-item-title"}>{"Brands"}</h2>
-                    {" "}
-                    <ul>
-                      {" "}
-                      <li>
-                        {" "}
-                        <input type={"checkbox"} id={"SoleCraft"} name={"Brand"} value={"SoleCraft"} />
-                        {" "}
-                        <label htmlFor={"SoleCraft"}>{"SoleCraft"}</label>
-                        {" "}
-                      </li>
-                      {" "}
-                      <li>
-                        {" "}
-                        <input type={"checkbox"} id={"UrbanStride"} name={"Brand"} value={"UrbanStride"} />
-                        {" "}
-                        <label htmlFor={"UrbanStride"}>{"UrbanStride"}</label>
-                        {" "}
-                      </li>
-                      {" "}
-                      <li>
-                        {" "}
-                        <input type={"checkbox"} id={"StepEase"} name={"Brand"} value={"StepEase"} />
-                        {" "}
-                        <label htmlFor={"StepEase"}>{"StepEase"}</label>
-                        {" "}
-                      </li>
-                      {" "}
-                      <li>
-                        {" "}
-                        <input type={"checkbox"} id={"FlexWalk"} name={"Brand"} value={"FlexWalk"} />
-                        {" "}
-                        <label htmlFor={"FlexWalk"}>{"FlexWalk"}</label>
-                        {" "}
-                      </li>
-                      {" "}
-                      <li>
-                        {" "}
-                        <input type={"checkbox"} id={"StreetPulse"} name={"Brand"} value={"StreetPulse"} />
-                        {" "}
-                        <label htmlFor={"StreetPulse"}>{"StreetPulse"}</label>
-                        {" "}
-                      </li>
-                      {" "}
-                    </ul>
-                    {" "}
-                  </div>
-                  {" "}
-                  {" "}
-                  {" "}
-                  <div className={"product-category-item wow fadeInUp"} data-wow-delay={"0.6s"}>
-                    {" "}
-                    <h2 className={"product-category-item-title"}>{"Material"}</h2>
-                    {" "}
-                    <ul>
-                      {" "}
-                      <li>
-                        {" "}
-                        <input type={"checkbox"} id={"Leather"} name={"Material"} value={"Leather"} />
-                        {" "}
-                        <label htmlFor={"Leather"}>{"Leather"}</label>
-                        {" "}
-                      </li>
-                      {" "}
-                      <li>
-                        {" "}
-                        <input type={"checkbox"} id={"Mesh"} name={"Material"} value={"Mesh"} />
-                        {" "}
-                        <label htmlFor={"Mesh"}>{"Mesh"}</label>
-                        {" "}
-                      </li>
-                      {" "}
-                      <li>
-                        {" "}
-                        <input type={"checkbox"} id={"Canvas"} name={"Material"} value={"Canvas"} />
-                        {" "}
-                        <label htmlFor={"Canvas"}>{"Canvas"}</label>
-                        {" "}
-                      </li>
-                      {" "}
-                      <li>
-                        {" "}
-                        <input type={"checkbox"} id={"Suede"} name={"Material"} value={"Suede"} />
-                        {" "}
-                        <label htmlFor={"Suede"}>{"Suede"}</label>
-                        {" "}
-                      </li>
-                      {" "}
-                      <li>
-                        {" "}
-                        <input type={"checkbox"} id={"Synthetic"} name={"Material"} value={"Synthetic"} />
-                        {" "}
-                        <label htmlFor={"Synthetic"}>{"Synthetic"}</label>
-                        {" "}
-                      </li>
-                      {" "}
-                    </ul>
-                    {" "}
-                  </div>
-                  {" "}
-                  {" "}
-                </div>
-                {" "}
-                {" "}
-              </div>
-              {" "}
-              {" "}
-            </div>
-            {" "}
-            <div className={"col-xl-9 col-lg-8"}>
-              {" "}
-              {" "}
-              <div className={"product-item-list-box"}>
-                {" "}
-                {" "}
-                <div className={"product-category-filter-header wow fadeInUp"}>
-                  {" "}
-                  <div className={"product-category-filter-title"}>
-                    {" "}
-                    <h2>{"Showing all results"}</h2>
-                    {" "}
-                  </div>
-                  {" "}
-                  <div className={"product-category-result-info"}>
-                    {" "}
-                    <div className={"product-category-result-pagination"}>
-                      {" "}
-                      <ul>
-                        {" "}
-                        <li>
-                          <a href={"#"}>{"1"}</a>
-                        </li>
-                        {" "}
-                        <li>
-                          <a href={"#"}>{"9"}</a>
-                        </li>
-                        {" "}
-                        <li>
-                          <a href={"#"}>{"12"}</a>
-                        </li>
-                        {" "}
-                        <li>
-                          <a href={"#"}>{"15"}</a>
-                        </li>
-                        {" "}
-                      </ul>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className={"product-category-sorting-list"}>
-                      {" "}
-                      <select name={"sorting_list"} className={"form-control form-select"} id={"sorting_list"} required defaultValue={""}>
-                        <option value={""} disabled>{"Default Sorting"}</option>
-                        <option value={"Low_to_High"}>{"Low to High"}</option>
-                        <option value={"High_to_Low"}>{"High to Low"}</option>
-                        <option value={"Popularity"}>{"Popularity"}</option>
-                        <option value={"Best_Sellers"}>{"Best Sellers"}</option>
-                        <option value={"Trending"}>{"Trending"}</option>
-                        <option value={"Most_Reviewed"}>{"Most Reviewed"}</option>
-                      </select>
-                      {" "}
-                    </div>
-                    {" "}
-                  </div>
-                  {" "}
-                </div>
-                {" "}
-                {" "}
-                {" "}
-                <ProductGrid ids={[1,2,3,4,5,6,7,8,9]} columns={3} />
-                {" "}
-                {" "}
-                {" "}
-                <div className={"product-learn-more-btn wow fadeInUp"} data-wow-delay={"0.2s"}>
-                  {" "}
-                  <a href={"#"} className={"btn-default btn-border"}>{"Load More"}</a>
-                  {" "}
-                </div>
-                {" "}
-                {" "}
-              </div>
-              {" "}
-              {" "}
-            </div>
-            {" "}
+          <div className="shoexo-shop-hero-art" aria-hidden="true">
+            <div className="shoexo-shop-halo"/>
+            <img src="/images/animated-hero/product-8.webp" alt="" className="shoexo-shop-shoe shoexo-shop-shoe-back" />
+            <img src="/images/animated-hero/product-3.webp" alt="" className="shoexo-shop-shoe shoexo-shop-shoe-front" />
+            <span className="shoexo-shop-art-label">THE FOOTWEAR COLLECTION</span>
           </div>
-          {" "}
         </div>
-        {" "}
+      </section>
+      <div className="container shoexo-shop-content" id="shop-catalog">
+        <section aria-labelledby="shop-category-title" className="shoexo-shop-categories">
+          <div className="shoexo-shop-heading">
+            <div><span className="shoexo-shop-kicker">Shop By Category</span><h2 id="shop-category-title">Find your style</h2></div>
+            <span>{products.length} styles to explore</span>
+          </div>
+          <div className="shoexo-shop-category-grid">
+            {shopCategories.map((category,index) => {
+              const selected = index === 0 ? !categories.length : categories.includes(category.name);
+              return <button type="button" key={category.name} aria-pressed={selected} className="shoexo-shop-category" style={{ '--shop-tint': category.tint, '--shop-index': index }} onClick={() => index === 0 ? setCategories([]) : toggleCategory(category.name)}>
+                <img src={`/images/animated-hero/product-${category.image}.webp`} alt="" loading="lazy" decoding="async"/>
+                <span>{category.name}</span>
+                <small>{category.ids.length}</small>
+              </button>;
+            })}
+          </div>
+        </section>
+        <div className="shoexo-shop-layout">
+          <aside className="shoexo-shop-filter" aria-label="Product filters" data-open={filtersOpen}>
+            <div className="shoexo-shop-filter-head"><h2><FilterIcon /> Filter By</h2><button type="button" onClick={clear}>Clear All</button></div>
+            <div className="shoexo-shop-filter-body">
+              <fieldset><legend>Categories</legend>
+                {shopCategories.slice(1).map(category => <label className="shoexo-shop-check" key={category.name}><input type="checkbox" checked={categories.includes(category.name)} onChange={() => toggleCategory(category.name)}/><span>{category.name}</span><small>{category.ids.length}</small></label>)}
+              </fieldset>
+              <fieldset><legend>Price range</legend>
+                <div className="shoexo-shop-price-label"><span>₹0</span><strong>{priceLabel(maxPrice)}</strong></div>
+                <input className="shoexo-shop-range" type="range" min="0" max={maxCatalogPrice} step="1" value={maxPrice} onChange={e => setMaxPrice(Number(e.target.value))} aria-label="Maximum price"/>
+              </fieldset>
+              <details className="shoexo-shop-unavailable"><summary>Size (UK), brands &amp; materials</summary>
+                <p>Product-level details are not available in this catalog yet.</p>
+                {[['Size (UK)',sizes],['Brands',brands],['Material',materials]].map(([label,options]) => <fieldset disabled key={label}><legend>{label}</legend><div className="shoexo-shop-disabled-options">{options.map(option=><span key={option}>{option}</span>)}</div></fieldset>)}
+              </details>
+              <button className="shoexo-shop-apply" type="button" onClick={() => setFiltersOpen(false)}>Show {results.length} products <Arrow /></button>
+            </div>
+          </aside>
+          <section className="shoexo-shop-results" aria-labelledby="shop-results-title">
+            <div className="shoexo-shop-heading shoexo-shop-results-heading">
+              <div><span className="shoexo-shop-kicker">The Collection</span><h2 id="shop-results-title">Shop our shoes</h2></div>
+              <p role="status" aria-live="polite">Showing {results.length} of {products.length} products</p>
+            </div>
+            <div className="shoexo-shop-toolbar">
+              <label className="shoexo-shop-search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" strokeWidth="1.6"/><path d="m16 16 4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg><input aria-label="Search products" type="search" placeholder="Search shoes..." value={query} onChange={e => setQuery(e.target.value)}/></label>
+              <label className="shoexo-shop-sort"><span>Sort by</span><select aria-label="Sort products" value={sort} onChange={e => setSort(e.target.value)}><option value="default">Default sorting</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name">Name: A–Z</option><option value="discount">Biggest discount</option></select></label>
+              <button type="button" className="shoexo-shop-filter-toggle" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(v => !v)}><FilterIcon /> Filters{activeCount ? ` (${activeCount})` : ''}</button>
+            </div>
+            {activeCount > 0 && <div className="shoexo-shop-active" aria-label="Active filters">
+              {categories.map(name => <button key={name} onClick={() => toggleCategory(name)} type="button">{name} <span aria-hidden="true">×</span></button>)}
+              {maxPrice < maxCatalogPrice && <button type="button" onClick={() => setMaxPrice(maxCatalogPrice)}>Up to {priceLabel(maxPrice)} <span aria-hidden="true">×</span></button>}
+              {query.trim() && <button type="button" onClick={() => setQuery('')}>Search: {query} <span aria-hidden="true">×</span></button>}
+              <button type="button" onClick={clear}>Clear All</button>
+            </div>}
+            {results.length ? <ProductGrid ids={results.map(p => p.id)} columns={3} /> : <div className="shoexo-shop-empty"><h3>No matching shoes</h3><p>Try a different search or reset your filters.</p><button type="button" onClick={clear}>Clear filters <Arrow /></button></div>}
+            <p className="shoexo-shop-end">{results.length > 0 ? 'You’ve explored all matching products.' : 'Explore the full collection by clearing filters.'}</p>
+          </section>
+        </div>
       </div>
-    </>
+    </main>
   );
 }
