@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import ProductGrid from '../components/ProductGrid';
 import { products } from '../components/product-data.mjs';
 import { shopCategories, maxCatalogPrice, selectProducts } from '../components/shop-catalog.mjs';
@@ -20,6 +20,7 @@ export default function ViewProducts() {
   const [sizes,setSizes]=useState([]),[brands,setBrands]=useState([]),[materials,setMaterials]=useState([]);
   const toggle=(setter,value)=>setter(old=>old.includes(value)?old.filter(x=>x!==value):[...old,value]);
   const [query, setQuery] = useState('');
+  useEffect(() => { setQuery(new URLSearchParams(window.location.search).get('q') || ''); }, []);
   const [maxPrice, setMaxPrice] = useState(maxCatalogPrice);
   const [sort, setSort] = useState('default');
   const [filtersOpen, setFiltersOpen] = useState(false);
