@@ -6,7 +6,7 @@ import { money } from '../components/cart-model.mjs';
 // Converted from the supplied Shoexo HTML template. Original classes and content retained.
 export default function ViewCheckout() {
   const cart=useCart(); const [shipping,setShipping]=useState(0); const [notice,setNotice]=useState(''); const [confirmation,setConfirmation]=useState(null);
-  function previewOrder(){if(!cart.count)return;setConfirmation({count:cart.count,total:cart.subtotal+shipping,reference:'SHX-DEMO-1055'});}
+  function previewOrder(){if(!cart.count)return;const reference='SHX-DEMO-1055';setConfirmation({count:cart.count,total:cart.subtotal+shipping,reference});try{sessionStorage.setItem('shoexo-demo-order',JSON.stringify({id:reference,shipping,lines:cart.lines.map(({id,quantity})=>({id,quantity}))}));}catch{}}
 
   return (
     <>
