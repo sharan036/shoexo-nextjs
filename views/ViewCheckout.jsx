@@ -367,6 +367,7 @@ export default function ViewCheckout() {
                       {" "}
                       {" "}
                       {" "}
+                      <div className={"product-total-order-list"}>
                       <div className="shoexo-checkout-live">
                         {!cart.ready?<p role="status">Loading bag…</p>:cart.lines.length===0?<p>Your cart is empty. <a href="/products">Continue shopping</a>.</p>:cart.lines.map(line=><div className="shoexo-checkout-line" key={line.key}><img src={`/images/product-image-${line.id}.jpg`} alt=""/><div><strong>{line.product.name}</strong><p>{line.quantity} × {money(line.product.price)}{line.size?' · '+line.size:''}</p></div><strong>{money(line.quantity*line.product.price)}</strong></div>)}
                         <div className="shoexo-bag-total"><span>Subtotal</span><strong>{money(cart.subtotal)}</strong></div>
