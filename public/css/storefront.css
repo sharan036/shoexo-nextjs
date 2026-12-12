@@ -1,0 +1,112 @@
+/* Shared inner-page design and persistent shopping bag. */
+:root {--store-ink:#252e38;--store-warm:#514031;--store-surface:#faf7f2;--store-line:#252e381a;--store-ease:cubic-bezier(.22,1,.36,1);}
+body:has(.page-header) {--inner-nav-height:77px;}
+body:has(.page-header) > header.boutique-header {margin-bottom:calc(-1 * var(--inner-nav-height));}
+body .page-header {position:relative;isolation:isolate;background:radial-gradient(ellipse at 77% 50%,#f8f1e7,#dfd0be 70%,#d2c1ad)!important;padding:calc(24px + var(--inner-nav-height,77px)) 0 26px;overflow:hidden;}
+body .page-header::before {content:none!important;}
+body .page-header::after {content:'';position:absolute;inset:var(--inner-nav-height,77px) 5% 4px auto;width:clamp(120px,27vw,380px);background:url('../images/animated-hero/product-6.webp') center/contain no-repeat;opacity:.92;pointer-events:none;z-index:0;animation:store-banner-art .9s var(--store-ease) both;}
+body .page-header .page-header-box {position:relative;z-index:2;max-width:70%;animation:store-banner-in .75s var(--store-ease) both;}
+body .page-header-box h1 {font-size:clamp(28px,4vw,58px);line-height:1.08;letter-spacing:-.04em;color:var(--store-ink);cursor:auto;margin:0 0 12px;overflow-wrap:anywhere;}
+body .page-header-box ol {gap:4px 0;flex-wrap:wrap;}
+body .page-header-box ol li.breadcrumb-item,body .page-header-box ol .breadcrumb-item+.breadcrumb-item::before {color:#51473d;font-size:13px;}
+@keyframes store-banner-in {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes store-banner-art {from{opacity:0;transform:translateY(-12px) rotate(-4deg)}to{opacity:.92;transform:none}}
+/* Restyle legacy content containers without changing their form fields or copy. */
+:is(.my-account-sidebar-item,.account-address-item,.account-order-table-box,.account-details-content-item,.wishlist-item-table,.checkout-bill-address-box,.checkout-sidebar-box,.checkout-login-box,.contact-form,.contact-info-item,.faq-accordion .accordion-item,.blog-item,.sidebar-widget,.order-summary-box) {border-radius:16px;}
+:is(.my-account-sidebar-item,.checkout-bill-address-box,.checkout-sidebar-box,.checkout-login-box,.contact-form,.order-summary-box) {background-color:var(--store-surface);border:1px solid var(--store-line);}
+:is(.page-login,.page-contact-us,.page-checkout,.page-account-addresses,.page-account-details,.page-account-wishlist,.page-account-order,.page-faqs) :is(input.form-control,textarea.form-control,select.form-select) {border-radius:10px;border-color:var(--store-line);}
+:is(.page-login,.page-contact-us,.page-checkout,.page-account-addresses,.page-account-details,.page-account-wishlist,.page-account-order) .btn-default {border-radius:9px;}
+/* Navbar badge and feedback. */
+.boutique-cart.shoexo-bag-trigger {position:relative;}
+.shoexo-cart-count {position:absolute;top:0;right:0;min-width:18px;height:18px;padding:0 4px;border:1px solid #fff;border-radius:100px;background:var(--store-warm);color:#fff;font:600 10px/16px var(--default-font);text-align:center;pointer-events:none;animation:store-badge-pop .45s cubic-bezier(.3,1.5,.5,1) both;}
+@keyframes store-badge-pop {0%,100%{transform:scale(1)}45%{transform:scale(1.38)}}
+.shoexo-cart-flight {position:fixed;width:80px;height:80px;object-fit:contain;z-index:1090;pointer-events:none;filter:drop-shadow(0 6px 6px #252e3833);}
+.shoexo-cart-toast {position:fixed;bottom:18px;right:18px;z-index:1100;display:flex;align-items:center;gap:14px;max-width:calc(100% - 36px);padding:13px 16px;background:#252e38;color:white;border-radius:14px;box-shadow:0 12px 32px #252e3833;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .35s var(--store-ease),visibility .25s;font-size:13px;}
+.shoexo-cart-toast[data-visible=true] {opacity:1;visibility:visible;transform:none;}
+.shoexo-cart-toast button {border:0;background:#fff;color:#252e38;border-radius:100px;padding:9px 12px;white-space:nowrap;font-weight:600;cursor:pointer;}
+/* The modal lives in the native top layer, above sticky nav and hero. */
+.shoexo-bag-drawer {position:fixed;inset:0 0 0 auto;margin:0;width:min(510px,100%);height:100dvh;max-width:none;max-height:none;padding:0;border:0;background:#faf7f2;color:var(--store-ink);overflow:auto;overscroll-behavior:contain;}
+.shoexo-bag-drawer::backdrop {background:#252e3866;backdrop-filter:blur(5px);}
+.shoexo-bag-drawer[open] {animation:store-bag-in .4s var(--store-ease) both;}
+@keyframes store-bag-in {from{opacity:0;transform:translateX(100%)}to{opacity:1;transform:none}}
+.shoexo-bag-drawer-inner {min-height:100%;display:flex;flex-direction:column;padding:clamp(16px,4vw,30px);gap:16px;}
+.shoexo-bag-head,.shoexo-bag-page-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.shoexo-bag-head span {font-size:10px;letter-spacing:.14em;font-weight:600;color:#795d44;}
+.shoexo-bag-head h2 {font-size:clamp(24px,4vw,34px);letter-spacing:-.04em;margin:5px 0 0;}
+.shoexo-bag-head small {font-size:17px;color:#795d44;}
+.shoexo-bag-close,.shoexo-bag-carousel-top button {border:1px solid var(--store-line);border-radius:50%;width:44px;height:44px;flex:none;display:grid;place-items:center;background:#fff;color:var(--store-ink);font-size:22px;cursor:pointer;}
+.shoexo-bag-carousel-top {display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#70665e;}
+.shoexo-bag-carousel-top > div {display:flex;gap:8px;}
+.shoexo-bag-carousel-top button:disabled {opacity:.35;cursor:default;}
+.shoexo-bag-rail {display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;}
+.shoexo-bag-slide {flex:0 0 100%;min-width:0;scroll-snap-align:start;}
+.shoexo-bag-dots {display:flex;justify-content:center;gap:6px;}
+.shoexo-bag-dots button {width:24px;height:24px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0;}
+.shoexo-bag-dots button::after {content:'';display:block;width:7px;height:7px;border-radius:50%;background:#c5b7a6;transition:transform .25s,background .25s;}
+.shoexo-bag-dots button[aria-current=true]::after {background:var(--store-warm);transform:scale(1.5);}
+.shoexo-bag-line {display:grid;grid-template-columns:clamp(90px,14vw,160px) minmax(0,1fr);gap:16px;align-items:center;background:#fff;border:1px solid var(--store-line);border-radius:16px;padding:14px;animation:store-banner-in .4s var(--store-ease) both;}
+.shoexo-bag-line.is-compact {display:flex;flex-direction:column;align-items:stretch;padding:14px;gap:14px;}
+.shoexo-bag-image {display:block;overflow:hidden;aspect-ratio:1;border-radius:12px;background:#eee8df;}
+.shoexo-bag-image img {display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--store-ease);}
+.shoexo-bag-image:hover img {transform:scale(1.05);}
+.shoexo-bag-line.is-compact .shoexo-bag-image {aspect-ratio:1.6;}
+.shoexo-bag-copy {min-width:0;}
+.shoexo-bag-copy h3 {font-size:clamp(16px,2vw,21px);line-height:1.25;margin:0 0 5px;}
+.shoexo-bag-copy h3 a {color:inherit;}
+.shoexo-bag-copy p {font-size:12px;color:#70665e;margin:0 0 5px;}
+.shoexo-bag-controls {display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:12px;}
+.shoexo-bag-qty {display:inline-flex;align-items:center;border:1px solid var(--store-line);border-radius:100px;background:#fff;flex-shrink:0;}
+.shoexo-bag-qty button {display:grid;place-items:center;width:40px;height:40px;background:transparent;border:0;font-size:19px;cursor:pointer;color:inherit;}
+.shoexo-bag-qty button:disabled {opacity:.4;cursor:default;}
+.shoexo-bag-qty span {min-width:24px;text-align:center;font-size:13px;font-weight:600;}
+.shoexo-bag-remove {background:none;border:0;color:#795d44;text-decoration:underline;text-underline-offset:3px;font-size:13px;min-height:36px;cursor:pointer;}
+.shoexo-bag-total {display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--store-line);font-size:15px;}
+.shoexo-bag-bottom {margin-top:auto;}
+.shoexo-bag-bottom p,.shoexo-bag-summary p {font-size:12px;color:#70665e;margin:0 0 16px;}
+.shoexo-bag-primary,.shoexo-bag-secondary {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 16px;border:1px solid var(--store-warm);border-radius:9px;background:var(--store-warm);color:white;font-size:14px;font-weight:600;cursor:pointer;transition:background .25s,color .25s;}
+.shoexo-bag-primary:hover {background:#252e38;color:white;}
+.shoexo-bag-primary:disabled {opacity:.45;cursor:default;}
+.shoexo-bag-secondary {background:transparent;color:var(--store-warm);margin-top:10px;}
+.shoexo-bag-secondary:hover {background:var(--store-warm);color:#fff;}
+.shoexo-bag-bottom :is(.shoexo-bag-primary,.shoexo-bag-secondary),.shoexo-bag-summary .shoexo-bag-primary {width:100%;}
+.shoexo-bag-empty {display:grid;justify-items:center;text-align:center;gap:10px;padding:30px 10px;}
+.shoexo-bag-empty img {width:min(160px,60%);height:auto;}
+.shoexo-bag-empty p,.shoexo-bag-empty h2,.shoexo-bag-empty h3 {margin:0;}
+.shoexo-bag-page-content,.shoexo-detail-content {padding-top:clamp(30px,4vw,60px);padding-bottom:clamp(40px,6vw,80px);}
+.shoexo-bag-page-grid {display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:24px;align-items:start;}
+.shoexo-bag-page-heading {margin-bottom:16px;}
+.shoexo-bag-page-heading h2,.shoexo-bag-summary h2 {font-size:clamp(20px,2vw,28px);margin:0;}
+.shoexo-bag-lines {display:grid;gap:12px;}
+.shoexo-bag-summary {position:sticky;top:95px;background:var(--store-surface);border:1px solid var(--store-line);border-radius:20px;padding:22px;}
+.shoexo-bag-summary h2 {margin-bottom:16px;}
+.shoexo-bag-recommendations {margin-top:clamp(35px,6vw,76px);}
+.shoexo-bag-recommendations .shoexo-feature-heading a {color:var(--store-warm);}
+.shoexo-checkout-line {display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--store-line);font-size:13px;}
+.shoexo-checkout-line img {width:52px;height:52px;object-fit:cover;border-radius:8px;}
+.shoexo-checkout-line p {font-size:12px;margin:4px 0 0;color:#70665e;}
+.shoexo-checkout-live .shoexo-bag-total {font-size:14px;}
+/* Product detail uses the same imagery, buttons and typography as product cards. */
+.shoexo-detail-loading {padding:60px 0;}
+.shoexo-detail-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:clamp(24px,5vw,70px);}
+.shoexo-detail-main-image {position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;}
+.shoexo-detail-main-image img {width:100%;height:100%;object-fit:contain;animation:store-banner-in .5s var(--store-ease) both;}
+.shoexo-detail-thumbs {display:flex;gap:9px;flex-wrap:wrap;margin-top:12px;}
+.shoexo-detail-thumbs button {width:clamp(52px,6vw,78px);aspect-ratio:1;padding:0;background:#f4f1eb;overflow:hidden;border:1px solid var(--store-line);border-radius:10px;cursor:pointer;}
+.shoexo-detail-thumbs button[aria-pressed=true] {border:2px solid var(--store-warm);}
+.shoexo-detail-thumbs img {width:100%;height:100%;object-fit:contain;}
+.shoexo-detail-info h2 {font-size:clamp(30px,4vw,54px);line-height:1.08;letter-spacing:-.045em;margin:12px 0;}
+.shoexo-detail-info > p {margin:16px 0;color:#655b52;}
+.shoexo-detail-info .shoexo-feature-price strong {font-size:25px;}
+.shoexo-detail-info fieldset {margin:22px 0 0;}
+.shoexo-detail-info legend {font-size:16px;font-weight:600;}
+.shoexo-detail-sizes,.shoexo-detail-actions {display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+.shoexo-detail-sizes button {min-width:58px;min-height:44px;border:1px solid var(--store-line);border-radius:9px;background:#fff;color:var(--store-ink);cursor:pointer;}
+.shoexo-detail-sizes button[aria-pressed=true] {background:var(--store-warm);color:white;}
+.shoexo-detail-actions {margin-top:24px;}
+.shoexo-detail-note {font-size:12px!important;color:#70665e;}
+:is(.shoexo-bag-page,.shoexo-bag-drawer,.shoexo-detail) :is(button,a):focus-visible {outline:2px solid #8d6c4c;outline-offset:3px;}
+@media(max-width:1179px){body:has(.page-header){--inner-nav-height:69px;}}
+@media(max-width:991px){.shoexo-bag-page-grid,.shoexo-detail-grid{grid-template-columns:minmax(0,1fr);}.shoexo-bag-summary{position:static;}.shoexo-detail-gallery{max-width:620px;width:100%;margin:auto;}}
+@media(max-width:767px){body:has(.page-header){--inner-nav-height:63px;}body .page-header{padding:calc(16px + var(--inner-nav-height)) 0 18px;}body .page-header::after{right:0;width:32%;opacity:.75;}body .page-header .page-header-box{max-width:76%;}body .page-header-box h1{font-size:clamp(24px,5.5vw,40px);}}
+@media(max-width:575px){.shoexo-cart-toast{left:10px;right:10px;max-width:none;bottom:10px;}.shoexo-bag-line{padding:10px;gap:10px;}.shoexo-bag-drawer-inner{padding:16px;}.shoexo-bag-qty button{width:36px;}.shoexo-bag-summary{padding:16px;}.shoexo-detail-actions .shoexo-bag-primary{flex:1;}}
+@media(prefers-reduced-motion:reduce){.page-header,.page-header::after,.page-header-box,.shoexo-cart-count,.shoexo-cart-toast,.shoexo-bag-drawer,.shoexo-bag-line,.shoexo-bag-image img,.shoexo-detail-main-image img{animation:none!important;transition:none!important;}}
