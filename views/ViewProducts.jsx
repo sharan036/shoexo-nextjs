@@ -6,9 +6,7 @@ import { products } from '../components/product-data.mjs';
 import { shopCategories, maxCatalogPrice, selectProducts } from '../components/shop-catalog.mjs';
 
 const priceLabel = n => '₹' + n.toLocaleString('en-IN');
-const sizes = ['UK 3','UK 4','UK 5','UK 6','UK 7'];
-const brands = ['SoleCraft','UrbanStride','StepEase','FlexWalk','StreetPulse'];
-const materials = ['Leather','Mesh','Canvas','Suede','Synthetic'];
+import { demoSizes, demoBrands, demoMaterials } from '../components/demo-data.mjs';
 
 function Arrow() {
   return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>;
@@ -19,13 +17,15 @@ function FilterIcon() {
 
 export default function ViewProducts() {
   const [categories, setCategories] = useState([]);
+  const [sizes,setSizes]=useState([]),[brands,setBrands]=useState([]),[materials,setMaterials]=useState([]);
+  const toggle=(setter,value)=>setter(old=>old.includes(value)?old.filter(x=>x!==value):[...old,value]);
   const [query, setQuery] = useState('');
   const [maxPrice, setMaxPrice] = useState(maxCatalogPrice);
   const [sort, setSort] = useState('default');
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const results = useMemo(() => selectProducts({ categories, query, maxPrice, sort }), [categories, query, maxPrice, sort]);
-  const activeCount = categories.length + Number(maxPrice < maxCatalogPrice) + Number(!!query.trim());
-  const clear = () => { setCategories([]); setQuery(''); setMaxPrice(maxCatalogPrice); setSort('default'); };
+  const results = useMemo(() => selectProducts({ categories, query, maxPrice, sort, sizes, brands, materials }), [categories, query, maxPrice, sort, sizes, brands, materials]);
+  const activeCount = sizes.length + brands.length + materials.length + categories.length + Number(maxPrice < maxCatalogPrice) + Number(!!query.trim());
+  const clear = () => { setCategories([]); setSizes([]); setBrands([]); setMaterials([]); setQuery(''); setMaxPrice(maxCatalogPrice); setSort('default'); };
   const toggleCategory = name => setCategories(old => old.includes(name) ? old.filter(x => x !== name) : [...old,name]);
 
   return (
@@ -79,6 +79,7 @@ export default function ViewProducts() {
             </div>
             {activeCount > 0 && <div className="shoexo-shop-active" aria-label="Active filters">
               {categories.map(name => <button key={name} onClick={() => toggleCategory(name)} type="button">{name} <span aria-hidden="true">×</span></button>)}
+              {[[sizes,setSizes],[brands,setBrands],[materials,setMaterials]].flatMap(([values,setter])=>values.map(value=><button key={value} type="button" onClick={()=>toggle(setter,value)}>{value} <span aria-hidden="true">×</span></button>))}
               {maxPrice < maxCatalogPrice && <button type="button" onClick={() => setMaxPrice(maxCatalogPrice)}>Up to {priceLabel(maxPrice)} <span aria-hidden="true">×</span></button>}
               {query.trim() && <button type="button" onClick={() => setQuery('')}>Search: {query} <span aria-hidden="true">×</span></button>}
               <button type="button" onClick={clear}>Clear All</button>
@@ -94,10 +95,9 @@ export default function ViewProducts() {
                 <div className="shoexo-shop-price-label"><span>₹0</span><strong>{priceLabel(maxPrice)}</strong></div>
                 <input className="shoexo-shop-range" type="range" min="0" max={maxCatalogPrice} step="1" value={maxPrice} onChange={e => setMaxPrice(Number(e.target.value))} aria-label="Maximum price"/>
               </fieldset>
-              <details className="shoexo-shop-unavailable"><summary>Size (UK), brands &amp; materials</summary>
-                <p>Product-level details are not available in this catalog yet.</p>
-                {[['Size (UK)',sizes],['Brands',brands],['Material',materials]].map(([label,options]) => <fieldset disabled key={label}><legend>{label}</legend><div className="shoexo-shop-disabled-options">{options.map(option=><span key={option}>{option}</span>)}</div></fieldset>)}
-              </details>
+              <p className="shoexo-demo-caption">Demo inventory · sample stock and brands</p>
+              {[['Size (UK)',demoSizes,sizes,setSizes],['Brands',demoBrands,brands,setBrands],['Material',demoMaterials,materials,setMaterials]].map(([label,options,selected,setter])=><fieldset key={label}><legend>{label}</legend>{options.map(option=><label className="shoexo-shop-check" key={option}><input type="checkbox" checked={selected.includes(option)} onChange={()=>toggle(setter,option)}/><span>{option}</span></label>)}</fieldset>)}
+
               <button className="shoexo-shop-apply" type="button" onClick={() => setFiltersOpen(false)}>Show {results.length} products <Arrow /></button>
             </div>
           </aside>
