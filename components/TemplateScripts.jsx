@@ -34,7 +34,7 @@ function initialize() {
 export default function TemplateScripts() {
   useEffect(() => {
     initialize().catch(error => {
-      console.error('[Shoexo]', error);
+      console.error('[Royal Step]', error);
       document.querySelector('.preloader')?.style.setProperty('display', 'none');
     });
   }, []);

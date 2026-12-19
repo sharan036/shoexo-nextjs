@@ -135,7 +135,7 @@ export default function ViewDeliveryPolicy() {
                   {" "}
                   <p>
                     {"Welcome to "}
-                    <a href={"/index-2"}>{"Shoexo"}</a>
+                    <a href={"/index-2"}>{"Royal Step"}</a>
                     {" we ensure safe and timely delivery of your orders."}
                   </p>
                   {" "}

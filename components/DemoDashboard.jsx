@@ -31,7 +31,7 @@ export default function DemoDashboard(){
   return <main className="shoexo-admin">
     <div className="container shoexo-admin-shell">
       <aside className="shoexo-admin-nav" aria-label="Owner dashboard navigation">
-        <a href="/" className="shoexo-admin-logo"><img src="/images/logo.svg" alt="Shoexo"/></a><span className="shoexo-admin-nav-label">STORE MANAGEMENT</span>
+        <a href="/" className="shoexo-admin-logo"><img src="/images/logo.svg" alt="Royal Step"/></a><span className="shoexo-admin-nav-label">STORE MANAGEMENT</span>
         {['Overview','Orders','Inventory'].map((item,i)=><button type="button" key={item} aria-current={tab===item?'page':undefined} onClick={()=>selectTab(item)}><i className={['fa-solid fa-chart-line','fa-solid fa-bag-shopping','fa-solid fa-boxes-stacked'][i]} aria-hidden="true"/>{item}</button>)}
         <a href="/products">↗ View storefront</a>
         <div className="shoexo-admin-demo-note"><strong>Demo workspace</strong><p>Sample inventory and orders. No live customer data.</p></div>

@@ -70,7 +70,7 @@ export default function Footer() {
           <div className="shoexo-vize-card">
             <div className="shoexo-vize-grid">
               <div className="shoexo-vize-brand" data-footer-reveal="0">
-                <a href="/" className="shoexo-vize-logo" aria-label="Shoexo home"><img src="/images/logo.svg" alt="Shoexo" /></a>
+                <a href="/" className="shoexo-vize-logo" aria-label="Royal Step home"><img src="/images/logo.svg" alt="Royal Step" /></a>
                 <p className="shoexo-vize-tagline">Walk Better, Live Better Daily.</p>
                 <address>
                   <p>78 Market Street Urban, Central City Ahmedabad, Gujarat 380009</p>
@@ -99,7 +99,7 @@ export default function Footer() {
             </div>
           </div>
           <div className="shoexo-vize-legal">
-            <p>© 2026 Shoexo. All rights reserved.</p>
+            <p>© 2026 Royal Step. All rights reserved.</p>
             <nav aria-label="Legal links">
               <a href="/privacy-policy">Privacy Policy</a>
               <a href="/term-condition">Terms &amp; Conditions</a>
@@ -126,7 +126,7 @@ export default function Footer() {
           </svg>
           <svg className="shoexo-vize-wordmark-art" viewBox="0 0 1200 250" role="presentation" focusable="false">
             <defs><linearGradient id="shoexo-footer-letter-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#fffdf9"/><stop offset="100%" stopColor="#e8e2d9"/></linearGradient></defs>
-            <text x="600" y="202" textAnchor="middle" textLength="1130" lengthAdjust="spacingAndGlyphs" fill="url(#shoexo-footer-letter-fill)" filter="url(#shoexo-footer-glass)">shoexo</text>
+            <text x="600" y="202" textAnchor="middle" textLength="1130" lengthAdjust="spacingAndGlyphs" fill="url(#shoexo-footer-letter-fill)" filter="url(#shoexo-footer-glass)">royal step</text>
           </svg>
         </div>
       </div>

@@ -131,7 +131,7 @@ export default function ViewRefundReturn() {
                   {" "}
                   <p>
                     {"Welcome to "}
-                    <a href={"/index-2"}>{"Shoexo"}</a>
+                    <a href={"/index-2"}>{"Royal Step"}</a>
                     {" we aim to ensure complete customer satisfaction. If you are not fully satisfied with your purchase, please review our return and refund policy below."}
                   </p>
                   {" "}

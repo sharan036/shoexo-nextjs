@@ -159,7 +159,7 @@ export default function ViewTermCondition() {
                   {" "}
                   <p>
                     {"Welcome to "}
-                    <a href={"/index-2"}>{"Shoexo"}</a>
+                    <a href={"/index-2"}>{"Royal Step"}</a>
                     {" By accessing or using our website, you agree to comply with and be bound by the following Terms & Conditions. Please read them carefully before using our services."}
                   </p>
                   {" "}

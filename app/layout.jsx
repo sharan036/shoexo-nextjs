@@ -6,7 +6,7 @@ import Footer from '../components/Footer';
 import TemplateScripts from '../components/TemplateScripts';
 
 export const metadata = {
-  title: 'Shoexo - Shoes Store & Footwear Shop HTML Template',
+  title: 'Royal Step - Shoes Store & Footwear Shop',
   authors: [{ name: 'AwaikenThemes' }],
   icons: { icon: '/images/favicon.png' },
 };

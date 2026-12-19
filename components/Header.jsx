@@ -68,8 +68,8 @@ export default function Header() {
       <header ref={headerRef} className="main-header boutique-header">
         <div className="boutique-nav-surface">
           <nav className="boutique-nav container" aria-label="Main navigation">
-            <a className="boutique-brand" href="/" aria-label="Shoexo home">
-              <img src="/images/logo.svg" alt="Shoexo" />
+            <a className="boutique-brand" href="/" aria-label="Royal Step home">
+              <img src="/images/logo.svg" alt="Royal Step" />
             </a>
             <div id="shoexo-navigation" className="boutique-navigation" data-open={mobileOpen} data-lenis-prevent>
               <ul className="boutique-links">

@@ -1,4 +1,4 @@
-# Shoexo — Next.js conversion
+# Royal Step — Next.js storefront (built from the Shoexo template)
 
 A fidelity-first port of the 29-page Shoexo HTML storefront from the supplied `shoeshop.zip`. The actual template markup is now JSX rendered by the Next.js App Router; it is not an iframe or a collection of HTML files served from `public`.
 
