@@ -3,13 +3,20 @@ import { useState, useRef } from 'react';
 import { useCart } from '../components/CartProvider';
 import { money } from '../components/cart-model.mjs';
 
+// Fictional showcase defaults. Never submit these to a live order service.
+const checkoutDefaults = {
+  fname: 'Aarav', lname: 'Sharma', email: 'aarav.sharma@example.com',
+  phone: '0000000000', address: 'Flat 204, Maple Residency, Sample Avenue',
+  landmark: 'Near Central Park', pincode: '141001', city: 'Ludhiana', state: 'Punjab'
+};
+
 const methods=[
   ['upi','UPI','Google Pay, PhonePe, Paytm','fa-mobile-screen-button'],
   ['card','Credit / debit card','Visa, Mastercard, RuPay','fa-credit-card'],
   ['cod','Cash on delivery','Pay at the time of delivery','fa-money-bill-wave']
 ];
 function Field({label,name,type='text',autoComplete,pattern,optional=false,wide=false,inputMode}){
-  return <label className={wide?'rs-field rs-wide':'rs-field'}><span>{label}{optional?' (optional)':''}</span><input name={name} type={type} autoComplete={autoComplete} pattern={pattern} inputMode={inputMode} required={!optional}/></label>;
+  return <label className={wide?'rs-field rs-wide':'rs-field'}><span>{label}{optional?' (optional)':''}</span><input name={name} defaultValue={checkoutDefaults[name] ?? ''} type={type} autoComplete={autoComplete} pattern={pattern} inputMode={inputMode} required={!optional}/></label>;
 }
 export default function ViewCheckout(){
   const cart=useCart(), [step,setStep]=useState(1),[method,setMethod]=useState('upi'),[shipping,setShipping]=useState(0),[notice,setNotice]=useState(''),[review,setReview]=useState(false);
