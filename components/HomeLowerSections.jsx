@@ -77,7 +77,7 @@ function Reviews() {
     <Heading id="story-review-title" kicker="Customer Review" title="Footwear Experiences" href="/testimonials" link="View All Reviews"/>
     <div className="shoexo-story-review-panel" data-story-reveal="0">
       <div className="shoexo-story-review-toolbar">
-        <div className="shoexo-story-google"><img src="/images/icon-google.svg" alt="" width="40" height="40"/><div><span className="shoexo-story-stars" aria-label="5 out of 5 stars">★★★★★</span><p>Sample customer feedback</p><small>Illustrative reviews for this demo</small></div></div>
+        <div className="shoexo-story-google"><img src="/images/icon-google.svg" alt="" width="40" height="40"/><div><span className="shoexo-story-stars" aria-label="5 out of 5 stars">★★★★★</span><p>Sample customer feedback</p><small>Illustrative customer reviews</small></div></div>
         <div className="shoexo-story-review-controls"><button type="button" className="shoexo-story-arrow" disabled={position.start} onClick={()=>move(-1)} aria-label="Previous review" aria-controls="shoexo-review-rail"><Arrow reverse/></button><button type="button" className="shoexo-story-arrow" disabled={position.end} onClick={()=>move(1)} aria-label="Next review" aria-controls="shoexo-review-rail"><Arrow/></button></div>
       </div>
       <div id="shoexo-review-rail" className="shoexo-story-review-rail" ref={rail} tabIndex={0} role="region" aria-label="Customer review carousel" data-lenis-prevent>
