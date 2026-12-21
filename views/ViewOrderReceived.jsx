@@ -7,12 +7,14 @@ export default function ViewOrderReceived(){
  useEffect(()=>{function sync(){try{const id=new URLSearchParams(window.location.search).get('order');setOrder(JSON.parse(localStorage.getItem('shoexo-showcase-orders')||'[]').find(o=>o.id===id)||null);}catch{setOrder(null);}setReady(true);}sync();window.addEventListener('storage',sync);window.addEventListener('focus',sync);return()=>{window.removeEventListener('storage',sync);window.removeEventListener('focus',sync);};},[]);
  // Keep the receipt interactive even when the owner dashboard has not been opened.
  useEffect(()=>{
-   if(!order?.id||order.status!=='New')return;
+   if(!order?.id||!['New','Processing'].includes(order.status))return;
    const id=order.id;
+   const expected=order.status;
+   const target=expected==='New'?'Processing':'Shipped';
    const timer=window.setTimeout(()=>{
      try{
        const saved=JSON.parse(localStorage.getItem('shoexo-showcase-orders')||'[]');
-       const next=saved.map(o=>o.id===id&&o.status==='New'?{...o,status:'Processing'}:o);
+       const next=saved.map(o=>o.id===id&&o.status===expected?{...o,status:target}:o);
        localStorage.setItem('shoexo-showcase-orders',JSON.stringify(next));
        setOrder(next.find(o=>o.id===id)||null);
      }catch{}
