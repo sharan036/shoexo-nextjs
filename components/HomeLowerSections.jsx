@@ -8,7 +8,7 @@ const benefits = [
   ['Easy Returns','Read our return and exchange policy.','/refund-return','#e5eee5'],
   ['Secure Payments','Learn how your information is handled.','/privacy-policy','#f1e3e1'],
 ];
-const campaigns = ['RUN YOUR OWN BETTER','STYLE THAT MOVES YOU','CHIC LOOKS ALL DAY LONG'];
+const campaigns = ['RUN YOUR OWN WAY','STYLE THAT MOVES YOU','CHIC LOOKS ALL DAY LONG'];
 const reviewers = [
   ['Emily Carter','Fashion Enthusiast'],
   ['Aarav Sharma','Digital Marketing Specialist'],
@@ -16,7 +16,7 @@ const reviewers = [
   ['Arjun Malhotra','Business Consultant'],
   ['Arjun Mehta','Software Engineer'],
 ];
-const reviewCopy = "\"Finding running shoes that offer both comfort durability isn't easy, but this delivered exactly what cushioning is fantastic.\"";
+const reviewCopy = ['Comfortable cushioning and a clean design for everyday walks.','A versatile pair that works well with casual outfits.','Lightweight footwear with a neat, understated finish.','A classic look that pairs nicely with office wear.','An easy everyday style with a comfortable fit.'];
 const articles = [
   ['Everyday Style','Walking Shoes That Deliver Ultimate Everyday Comfort'],
   ['Workwear','Office Footwear Styles For Professional Everyday Wear'],
@@ -74,14 +74,14 @@ function Reviews() {
     el.scrollBy({left:dir*(width+gap),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   }
   return <section className="shoexo-story-section" aria-labelledby="story-review-title">
-    <Heading id="story-review-title" kicker="Customer Review" title="Hear From Satisfied Shoe Buyers" href="/testimonials" link="View All Reviews"/>
+    <Heading id="story-review-title" kicker="Customer Review" title="Footwear Experiences" href="/testimonials" link="View All Reviews"/>
     <div className="shoexo-story-review-panel" data-story-reveal="0">
       <div className="shoexo-story-review-toolbar">
-        <div className="shoexo-story-google"><img src="/images/icon-google.svg" alt="" width="40" height="40"/><div><span className="shoexo-story-stars" aria-label="5 out of 5 stars">★★★★★</span><p>1000 + Our Happy Customer Review</p><small>Template testimonials</small></div></div>
+        <div className="shoexo-story-google"><img src="/images/icon-google.svg" alt="" width="40" height="40"/><div><span className="shoexo-story-stars" aria-label="5 out of 5 stars">★★★★★</span><p>Sample customer feedback</p><small>Illustrative reviews for this demo</small></div></div>
         <div className="shoexo-story-review-controls"><button type="button" className="shoexo-story-arrow" disabled={position.start} onClick={()=>move(-1)} aria-label="Previous review" aria-controls="shoexo-review-rail"><Arrow reverse/></button><button type="button" className="shoexo-story-arrow" disabled={position.end} onClick={()=>move(1)} aria-label="Next review" aria-controls="shoexo-review-rail"><Arrow/></button></div>
       </div>
       <div id="shoexo-review-rail" className="shoexo-story-review-rail" ref={rail} tabIndex={0} role="region" aria-label="Customer review carousel" data-lenis-prevent>
-        {reviewers.map(([name,role],i)=><article key={name} className="shoexo-story-review-card"><span className="shoexo-story-quote" aria-hidden="true">“</span><span className="shoexo-story-stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>{reviewCopy}</blockquote><div className="shoexo-story-author"><img src={`/images/author-${i+1}.jpg`} alt="" loading="lazy" width="48" height="48"/><div><h3>{name}</h3><p>{role}</p></div></div></article>)}
+        {reviewers.map(([name,role],i)=><article key={name} className="shoexo-story-review-card"><span className="shoexo-story-quote" aria-hidden="true">“</span><span className="shoexo-story-stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>{reviewCopy[i]}</blockquote><div className="shoexo-story-author"><img src={`/images/author-${i+1}.jpg`} alt="" loading="lazy" width="48" height="48"/><div><h3>{name}</h3><p>{role}</p></div></div></article>)}
       </div>
       <div className="shoexo-story-review-bottom"><span>Swipe or use the arrows to explore</span><a href="/testimonials">Read more reviews <Arrow/></a></div>
     </div>

@@ -70,7 +70,7 @@ export default function AnimatedFeatured() {
                 <div className="featured-collection-item-body">
                   <div className="featured-collection-item-content">
                     <h2>{collection.name.split(' ')[0]} <span>Shoes</span></h2>
-                    <p>On Orders $154 + Use Code : GET25% Off</p>
+                    <p>Discover special prices on selected styles</p>
                   </div>
                   <div className="feature-collection-body-image">
                     <figure><img src={`/images/feature-collection-body-image-${collection.id}.png`} alt="" loading="lazy" decoding="async" /></figure>

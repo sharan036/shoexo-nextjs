@@ -7,15 +7,16 @@ import TemplateScripts from '../components/TemplateScripts';
 
 export const metadata = {
   title: 'Royal Step - Shoes Store & Footwear Shop',
-  authors: [{ name: 'AwaikenThemes' }],
+  description: 'Explore Royal Step footwear, from everyday sneakers to elegant heels and comfortable sandals.',
+  openGraph: { title: 'Royal Step | Footwear for every step', description: 'Discover the Royal Step footwear collection.', type: 'website' },
   icons: { icon: '/images/favicon.png' },
 };
-export const viewport = { width: 'device-width', initialScale: 1, maximumScale: 1 };
+export const viewport = { width: 'device-width', initialScale: 1 };
 const stylesheets = ['bootstrap.min.css', 'slicknav.min.css', 'swiper-bundle.min.css', 'all.min.css', 'animate.css', 'magnific-popup.css', 'mousecursor.css', 'custom.css', 'animated-hero.css', 'animated-categories.css', 'boutique-navbar.css', 'animated-featured.css', 'vize-footer.css', 'shop-page.css', 'storefront.css', 'home-story.css', 'demo-store.css'];
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="zxx">
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com/" />
         <link rel="preconnect" href="https://fonts.gstatic.com/" crossOrigin="anonymous" />

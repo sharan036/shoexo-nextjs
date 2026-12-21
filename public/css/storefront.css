@@ -117,3 +117,28 @@ body .page-header-box ol li.breadcrumb-item,body .page-header-box ol .breadcrumb
 .shoexo-detail-original-info .nav-tabs {flex-wrap:wrap;}
 /* The original page layouts are kept; shared card radius, neutral surfaces and input treatment follow the homepage. */
 :is(.about-us-body-box,.exclusive-offer-highlighted-item,.blog-item,.blog-item-image figure,.blog-item-image img,.contact-info-item,.account-address-item,.order-summary-box,.empty-cart-page-box,.error-page-box,.testimonial-item) {border-radius:16px;}
+
+/* Compact responsive shopping bag; scoped to the drawer. */
+.shoexo-bag-drawer{width:min(440px,100%);height:100vh;height:100dvh;overflow:hidden;}
+.shoexo-bag-drawer-inner{box-sizing:border-box;height:100%;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:0;padding:0;}
+.shoexo-bag-drawer .shoexo-bag-head{padding:20px 22px;border-bottom:1px solid var(--store-line);}
+.shoexo-bag-drawer-list{min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding:16px 20px;scrollbar-width:thin;}
+.shoexo-bag-drawer .shoexo-bag-line.is-compact{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:start;gap:12px;padding:12px;flex:none;border-radius:12px;}
+.shoexo-bag-drawer .shoexo-bag-line.is-compact .shoexo-bag-image{width:88px;height:88px;aspect-ratio:1;border-radius:8px;}
+.shoexo-bag-drawer .shoexo-bag-image img{object-fit:contain;}
+.shoexo-bag-drawer .shoexo-bag-copy h3{font-size:15px;overflow-wrap:anywhere;}
+.shoexo-bag-drawer .shoexo-bag-copy strong{font-size:15px;}
+.shoexo-bag-drawer .shoexo-bag-controls{margin-top:8px;gap:4px 10px;}
+.shoexo-bag-drawer .shoexo-bag-qty button{width:36px;height:36px;}
+.shoexo-bag-drawer .shoexo-bag-bottom{margin:0;padding:12px 22px max(16px,env(safe-area-inset-bottom));border-top:1px solid var(--store-line);background:#faf7f2;}
+.shoexo-bag-drawer .shoexo-bag-total{border:0;padding:0 0 8px;}
+.shoexo-bag-drawer .shoexo-bag-bottom p{margin:0 0 12px;}
+.shoexo-bag-drawer .shoexo-bag-secondary{margin-top:8px;}
+@media(max-width:480px){
+ .shoexo-bag-drawer .shoexo-bag-head{padding:14px 16px;}
+ .shoexo-bag-drawer-list{padding:12px;}
+ .shoexo-bag-drawer .shoexo-bag-line.is-compact{grid-template-columns:72px minmax(0,1fr);padding:10px;gap:10px;}
+ .shoexo-bag-drawer .shoexo-bag-line.is-compact .shoexo-bag-image{width:72px;height:72px;}
+ .shoexo-bag-drawer .shoexo-bag-bottom{padding:12px 16px max(12px,env(safe-area-inset-bottom));}
+}
+@media(max-height:420px){.shoexo-bag-drawer .shoexo-bag-head{padding:8px 16px;}.shoexo-bag-drawer .shoexo-bag-bottom{padding:8px 16px;}.shoexo-bag-drawer .shoexo-bag-bottom p{margin-bottom:4px;}.shoexo-bag-drawer .shoexo-bag-bottom a{min-height:36px;padding:5px;}.shoexo-bag-drawer .shoexo-bag-secondary{margin-top:4px;}}

@@ -153,7 +153,7 @@ test('featured sections retain original products, prices, collections and offer'
   const css=read('public/css/animated-featured.css');
   assert.match(home,/<AnimatedFeatured\s*\/>/);
   assert.match(home,/intro-video dark-section/);
-  for (const name of ['Floral Print Casual Sneakers','Beige Comfort Slide Sandals','Performance Running Shoes','Kids Floral Garden Clogs','Sports Shoes','Formal Shoes','Casual Shoes','GET25% Off']) assert.ok((feature + read('components/product-data.mjs')).includes(name),name);
+  for (const name of ['Floral Print Casual Sneakers','Beige Comfort Slide Sandals','Performance Running Shoes','Kids Floral Garden Clogs','Sports Shoes','Formal Shoes','Casual Shoes','Discover special prices on selected styles']) assert.ok((feature + read('components/product-data.mjs')).includes(name),name);
   for(const pair of [[850,920],[370,540],[1250,1500],[630,850]]) assert.ok(read('components/product-data.mjs').includes(`price: ${pair[0]}, original: ${pair[1]}`));
   for(let i=1;i<=4;i++) assert.ok(existsSync(new URL(`public/images/product-image-${i}.jpg`,root)));
   for(let i=1;i<=3;i++) {
@@ -252,7 +252,9 @@ test('all cart entry points use a shared provider and compact storefront banners
   assert.match(read('app/layout.jsx'),/<CartProvider>/);
   assert.match(read('app/layout.jsx'),/storefront\.css/);
   assert.match(provider,/localStorage\.setItem/);
-  assert.match(provider,/shoexo-bag-rail/);
+  assert.match(provider,/shoexo-bag-drawer-list/);
+  assert.doesNotMatch(provider,/shoexo-bag-carousel-top/);
+  assert.match(read('public/css/storefront.css'),/grid-template-columns:72px minmax\(0,1fr\)/);
   assert.match(provider,/showModal\(\)/);
   assert.match(header,/cart\.count/);
   assert.match(grid,/cart\.add\(product\.id/);
