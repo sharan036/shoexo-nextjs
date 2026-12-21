@@ -58,7 +58,7 @@ export const demoOrders=[...history,...orderFixtures].sort((a,b)=>a[0].localeCom
 export function demoMetrics(orders=demoOrders,catalog=demoCatalog){
   const revenue=orders.reduce((n,o)=>n+o.total,0);
   const units=orders.reduce((n,o)=>n+o.lines.reduce((a,l)=>a+l.quantity,0),0);
-  const days=[...new Set(orders.map(o=>o.date))]; const daily=days.map(day=>({day,total:orders.filter(o=>o.date===day).reduce((n,o)=>n+o.total,0)}));
+  const days=[...new Set(orders.map(o=>o.date))].sort((a,b)=>{const now=new Date();const stamp=s=>{const d=new Date(s+' '+now.getFullYear());if(d>now)d.setFullYear(d.getFullYear()-1);return d.getTime();};return stamp(a)-stamp(b);}); const daily=days.map(day=>({day,total:orders.filter(o=>o.date===day).reduce((n,o)=>n+o.total,0)}));
   const popular=catalog.map(p=>({...p,sold:orders.reduce((n,o)=>n+o.lines.filter(l=>l.id===p.id).reduce((a,l)=>a+l.quantity,0),0)})).sort((a,b)=>b.sold-a.sold);
   return {revenue,units,average:orders.length?revenue/orders.length:0,daily,popular,low:catalog.filter(p=>p.units<=5)};
 }
@@ -70,3 +70,5 @@ export function numberedOrders(saved){
  return saved.map((order,index)=>({...order,orderNumber:'SHX-'+(base+index)}));
 }
 export function nextOrderNumber(saved){return 'SHX-'+(1041+demoOrders.length+saved.length);}
+
+export function availableInventory(orders){return demoCatalog.map(p=>{const stock={...p.stock};for(const o of orders){if(!o.createdAt)continue;for(const l of o.lines){if(l.id!==p.id)continue;const size=l.size&&Object.hasOwn(stock,l.size)?l.size:Object.keys(stock).find(k=>stock[k]>0);if(size)stock[size]=Math.max(0,stock[size]-l.quantity);}}return {...p,stock,units:Object.values(stock).reduce((a,b)=>a+b,0)};});}
