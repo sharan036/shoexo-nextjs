@@ -162,3 +162,5 @@
 .rs-receipt-secondary{display:flex;justify-content:space-between;border:1px solid #d9d0c4;border-radius:9px;padding:12px 16px;color:#795d44;font-weight:600}
 .rs-receipt-note{text-align:center;font-size:12px;color:#746e66;margin:20px 0}
 @media(max-width:760px){.rs-receipt-grid{grid-template-columns:1fr;gap:12px}.rs-receipt-hero{padding:24px 12px!important;margin-bottom:12px}.rs-receipt-meta{gap:5px}}
+
+.rs-admin-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 4px;flex-wrap:wrap;font-size:13px}.rs-admin-pagination button{border:1px solid #d9d5ce;border-radius:8px;padding:8px 14px;background:#fff;color:#252e38}.rs-admin-pagination button:disabled{opacity:.45;cursor:not-allowed}.shoexo-admin-table tr.rs-new-order{animation:rs-order-arrival .65s ease-out}@keyframes rs-order-arrival{from{background:#e1f2e6}to{background:transparent}}@media(prefers-reduced-motion:reduce){.shoexo-admin-table tr.rs-new-order{animation:none}}
