@@ -63,3 +63,10 @@ export function demoMetrics(orders=demoOrders,catalog=demoCatalog){
   return {revenue,units,average:orders.length?revenue/orders.length:0,daily,popular,low:catalog.filter(p=>p.units<=5)};
 }
 export const demoCustomer={fname:'Riya',lname:'Sharma',company:'',country:'India',city:'Ahmedabad',district:'Ahmedabad',address:'24 Demo Market Road',pincode:'380009',phone:'00000 00000',email:'riya.sharma@example.com'};
+
+// Preserve stable internal IDs and old receipt URLs; expose sequential order numbers.
+export function numberedOrders(saved){
+ const base=1041+demoOrders.length;
+ return saved.map((order,index)=>({...order,orderNumber:'SHX-'+(base+index)}));
+}
+export function nextOrderNumber(saved){return 'SHX-'+(1041+demoOrders.length+saved.length);}
