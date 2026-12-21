@@ -1,12 +1,12 @@
 'use client';
 import { useState,useMemo,useEffect } from 'react';
-import { demoCatalog,demoOrders,demoMetrics } from './demo-data.mjs';
+import { demoCatalog,demoOrders,demoMetrics,numberedOrders } from './demo-data.mjs';
 import { money } from './cart-model.mjs';
 
 const shortMoney=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 function Status({status}){return <span className="shoexo-admin-status" data-status={status}>{status}</span>;}
 function Orders({orders,onUpdate}){
-  return <div className="shoexo-admin-table-wrap" data-lenis-prevent><table className="shoexo-admin-table"><thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Items</th><th>Amount</th><th>Payment</th><th>Status</th></tr></thead><tbody>{orders.map(order=><tr key={order.id}><td><strong>#{order.id}</strong></td><td>{order.customer}</td><td>{order.date}</td><td>{order.lines.reduce((n,l)=>n+l.quantity,0)}</td><td>{money(order.total)}</td><td>{order.payment||'—'}</td><td>{order.createdAt?<select aria-label={'Update order '+order.id} value={order.status} onChange={e=>onUpdate(order.id,e.target.value)}>{['New','Processing','Shipped','Delivered'].map(s=><option key={s}>{s}</option>)}</select>:<Status status={order.status}/>}</td></tr>)}</tbody></table>{!orders.length&&<p className="shoexo-admin-empty">No matching orders.</p>}</div>;
+  return <div className="shoexo-admin-table-wrap" data-lenis-prevent><table className="shoexo-admin-table"><thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Items</th><th>Amount</th><th>Payment</th><th>Status</th></tr></thead><tbody>{orders.map(order=><tr key={order.id}><td><strong>#{order.orderNumber||order.id}</strong></td><td>{order.customer}</td><td>{order.date}</td><td>{order.lines.reduce((n,l)=>n+l.quantity,0)}</td><td>{money(order.total)}</td><td>{order.payment||'—'}</td><td>{order.createdAt?<select aria-label={'Update order '+order.id} value={order.status} onChange={e=>onUpdate(order.id,e.target.value)}>{['New','Processing','Shipped','Delivered'].map(s=><option key={s}>{s}</option>)}</select>:<Status status={order.status}/>}</td></tr>)}</tbody></table>{!orders.length&&<p className="shoexo-admin-empty">No matching orders.</p>}</div>;
 }
 function Inventory({catalog}){
   return <div className="shoexo-admin-table-wrap" data-lenis-prevent><table className="shoexo-admin-table"><thead><tr><th>Product</th><th>SKU</th><th>Price</th><th>Stock</th><th>Status</th></tr></thead><tbody>{catalog.map(p=><tr key={p.id}><td><div className="shoexo-admin-product"><img src={`/images/product-image-${p.id}.jpg`} alt=""/><div><strong>{p.name}</strong><small>{p.brand}</small></div></div></td><td>{p.sku}</td><td>{money(p.price)}</td><td>{p.units} pairs</td><td><Status status={p.units===0?'Out of stock':p.units<=5?'Low stock':'In stock'}/></td></tr>)}</tbody></table>{!catalog.length&&<p className="shoexo-admin-empty">No matching products.</p>}</div>;
@@ -14,7 +14,7 @@ function Inventory({catalog}){
 export default function DemoDashboard(){
   const [tab,setTab]=useState('Overview'),[query,setQuery]=useState(''),[status,setStatus]=useState('All'),[orders,setOrders]=useState(demoOrders);
   useEffect(()=>{
-    function sync(){try{const saved=JSON.parse(localStorage.getItem('shoexo-showcase-orders')||'[]');setOrders([...demoOrders,...saved]);}catch{setOrders(demoOrders);}}
+    function sync(){try{const saved=JSON.parse(localStorage.getItem('shoexo-showcase-orders')||'[]');setOrders([...demoOrders,...numberedOrders(saved)]);}catch{setOrders(demoOrders);}}
     sync();window.addEventListener('storage',sync);window.addEventListener('focus',sync);
     return()=>{window.removeEventListener('storage',sync);window.removeEventListener('focus',sync);};
   },[]);
@@ -27,7 +27,7 @@ export default function DemoDashboard(){
         const saved=JSON.parse(localStorage.getItem('shoexo-showcase-orders')||'[]');
         const next=saved.map(o=>pending.has(o.id)&&pending.get(o.id)===o.status?{...o,status:o.status==='New'?'Processing':'Shipped'}:o);
         localStorage.setItem('shoexo-showcase-orders',JSON.stringify(next));
-        setOrders([...demoOrders,...next]);
+        setOrders([...demoOrders,...numberedOrders(next)]);
       }catch{}
     },2500);
     return()=>window.clearTimeout(timer);
@@ -38,24 +38,24 @@ export default function DemoDashboard(){
     const timers=[1200,2200,3000].map((delay,index)=>window.setTimeout(()=>{
       try{
         const saved=JSON.parse(localStorage.getItem(key)||'[]');
-        const id='SHX-'+(3001+index);
-        if(saved.some(o=>o.id===id||o.id==='SHX-LIVE-'+(index+1)))return;
+        const id='SHX-LIVE-'+(index+1);
+        if(saved.some(o=>o.id===id||o.id==='SHX-'+(3001+index)||o.simulated&&o.customer===['Nisha K.','Arjun M.','Simran S.'][index]))return;
         const product=demoCatalog[[2,5,7][index]];
         const quantity=index===1?2:1;
         const order={id,customer:['Nisha K.','Arjun M.','Simran S.'][index],date:new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short'}),createdAt:new Date().toISOString(),status:'New',payment:['UPI','Card','Cash on delivery'][index],lines:[{id:product.id,quantity,product:{name:product.name,price:product.price}}],total:product.price*quantity,simulated:true};
         const next=[...saved,order];
         localStorage.setItem(key,JSON.stringify(next));
-        setOrders([...demoOrders,...next]);
+        setOrders([...demoOrders,...numberedOrders(next)]);
       }catch{}
     },delay));
     return()=>timers.forEach(window.clearTimeout);
   },[]);
   function updateOrder(id,status){
-    try{const saved=JSON.parse(localStorage.getItem('shoexo-showcase-orders')||'[]').map(o=>o.id===id?{...o,status}:o);localStorage.setItem('shoexo-showcase-orders',JSON.stringify(saved));setOrders([...demoOrders,...saved]);}catch{}
+    try{const saved=JSON.parse(localStorage.getItem('shoexo-showcase-orders')||'[]').map(o=>o.id===id?{...o,status}:o);localStorage.setItem('shoexo-showcase-orders',JSON.stringify(saved));setOrders([...demoOrders,...numberedOrders(saved)]);}catch{}
   }
   const metrics=useMemo(()=>demoMetrics(orders),[orders]);
   const latest=[...orders].reverse();
-  const filteredOrders=latest.filter(o=>(status==='All'||o.status===status)&&`${o.id} ${o.customer}`.toLowerCase().includes(query.toLowerCase()));
+  const filteredOrders=latest.filter(o=>(status==='All'||o.status===status)&&`${o.orderNumber||o.id} ${o.id} ${o.customer}`.toLowerCase().includes(query.toLowerCase()));
   const filteredProducts=demoCatalog.filter(p=>(status==='All'||(status==='Low stock'?p.units<=5:p.units>5))&&`${p.name} ${p.sku} ${p.brand}`.toLowerCase().includes(query.toLowerCase()));
   const max=Math.max(1,...metrics.daily.map(d=>d.total));
   function selectTab(next){setTab(next);setQuery('');setStatus('All');}
