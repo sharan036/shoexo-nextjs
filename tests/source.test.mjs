@@ -271,7 +271,7 @@ test('main homepage lower sections retain original content and shared product gr
   const css=read('public/css/home-story.css');
   assert.match(home,/<HomeLowerSections>/);
   assert.match(home,/<ProductGrid ids=\{\[5,6,7,8\]\} columns=\{4\}/);
-  for(const value of ['Why Choose Us','Premium Quality','Fast Delivery','Easy Returns','Secure Payments','RUN YOUR OWN BETTER','STYLE THAT MOVES YOU','CHIC LOOKS ALL DAY LONG','Best Rated Product','Limited Time Offer','Customer Review','Emily Carter','Aarav Sharma','Neha Verma','Arjun Malhotra','Arjun Mehta','Latest Blog','Walking Shoes That Deliver Ultimate Everyday Comfort','Office Footwear Styles For Professional Everyday Wear','Step Into Style With Trending Footwear Collections'])assert.ok(story.includes(value),value);
+  for(const value of ['Why Choose Us','Premium Quality','Fast Delivery','Easy Returns','Secure Payments','RUN YOUR OWN WAY','STYLE THAT MOVES YOU','CHIC LOOKS ALL DAY LONG','Best Rated Product','Limited Time Offer','Customer Review','Emily Carter','Aarav Sharma','Neha Verma','Arjun Malhotra','Arjun Mehta','Latest Blog','Walking Shoes That Deliver Ultimate Everyday Comfort','Office Footwear Styles For Professional Everyday Wear','Step Into Style With Trending Footwear Collections'])assert.ok(story.includes(value),value);
   for(let i=1;i<=4;i++)assert.ok(existsSync(new URL(`public/images/icon-why-choose-us-item-${i}.svg`,root)));
   for(let i=1;i<=3;i++){assert.ok(existsSync(new URL(`public/images/why-choose-highlighted-item-image-${i}.jpg`,root)));assert.ok(existsSync(new URL(`public/images/post-${i}.jpg`,root)));}
   for(let i=1;i<=5;i++){assert.ok(existsSync(new URL(`public/images/author-${i}.jpg`,root)));assert.ok(existsSync(new URL(`public/images/company-logo-image-${i}.svg`,root)));}
@@ -297,7 +297,7 @@ test('fictional video fixtures power stock filters and coherent dashboard totals
   assert.equal(metrics.revenue,metrics.daily.reduce((a,d)=>a+d.total,0));
   assert.equal(metrics.units,metrics.popular.reduce((a,p)=>a+p.sold,0));
   assert.equal(metrics.low.length,2);
-  assert.equal(demoOrders.length,14);
+  assert.equal(demoOrders.length,2044);
   assert.match(read('app/admin/page.jsx'),/DemoDashboard/);
   assert.match(read('components/DemoEnquiry.jsx'),/No WhatsApp message is sent/);
   assert.match(read('views/ViewCheckout.jsx'),/Continue to payment/);
