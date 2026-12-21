@@ -30,14 +30,14 @@ export default function AnimatedHero() {
           <div className="shoe-hero-art">
             <div className="shoe-hero-shadow" aria-hidden="true" />
             <div className="shoe-hero-perspective"><div className="shoe-hero-float">
-              {slides.map((s,i) => <div key={s.id} className="shoe-hero-layer" data-shoe={i} hidden={i!==0}><img src={s.image} alt={s.name} draggable={false} fetchPriority={i===0?'high':'auto'} /></div>)}
+              {slides.map((s,i) => <div key={s.id} className="shoe-hero-layer" data-shoe={i} hidden={i!==0}><img src={s.image} alt={s.name} draggable={false} fetchPriority={i===0?'high':'low'} decoding="async" /></div>)}
             </div></div>
           </div>
           <div className="shoe-hero-selector">
             <button type="button" className="shoe-hero-arrow" data-prev aria-label="Previous footwear" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg></button>
             <div className="shoe-hero-rail"><div className="shoe-hero-track">
               <div className="shoe-hero-pill" aria-hidden="true"><span className="shoe-hero-glyph"/><span className="shoe-hero-select-label">Select</span></div>
-              {slides.map((s,i)=><button key={s.id} type="button" className="shoe-hero-thumb" data-thumb={i} aria-label={s.name} aria-pressed={i===0} title={s.name}><span className="shoe-hero-disc"><img src={s.image} alt="" draggable={false} /></span></button>)}
+              {slides.map((s,i)=><button key={s.id} type="button" className="shoe-hero-thumb" data-thumb={i} aria-label={s.name} aria-pressed={i===0} title={s.name}><span className="shoe-hero-disc"><img src={s.image} alt="" draggable={false} decoding="async" fetchPriority="low" /></span></button>)}
             </div></div>
             <button type="button" className="shoe-hero-arrow" data-next aria-label="Next footwear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6" /></svg></button>
           </div>
