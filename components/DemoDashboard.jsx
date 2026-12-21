@@ -18,7 +18,7 @@ export default function DemoDashboard(){
     sync();window.addEventListener('storage',sync);window.addEventListener('focus',sync);
     return()=>{window.removeEventListener('storage',sync);window.removeEventListener('focus',sync);};
   },[]);
-  // Advance newly recorded showcase orders five seconds after dashboard arrival.
+  // Advance newly recorded showcase orders every 2.5 seconds while the dashboard is open.
   useEffect(()=>{
     const pending=new Map(orders.filter(o=>o.createdAt&&['New','Processing'].includes(o.status)).map(o=>[o.id,o.status]));
     if(!pending.size)return;
@@ -29,7 +29,7 @@ export default function DemoDashboard(){
         localStorage.setItem('shoexo-showcase-orders',JSON.stringify(next));
         setOrders([...demoOrders,...next]);
       }catch{}
-    },5000);
+    },2500);
     return()=>window.clearTimeout(timer);
   },[orders]);
   function updateOrder(id,status){
