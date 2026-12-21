@@ -13,6 +13,7 @@ const files = [
   'jquery.mb.YTPlayer.min.js', 'wow.min.js', 'function.js',
 ];
 let initialization;
+let lightInitialization;
 const lightRoutes = new Set(['/checkout','/cart','/order-received','/admin','/empty-cart']);
 function load(file) {
   return new Promise((resolve, reject) => {
@@ -35,7 +36,7 @@ function initialize() {
 export default function TemplateScripts() {
   useEffect(() => {
     const path = window.location.pathname.replace(/\/$/,'') || '/';
-    const task = lightRoutes.has(path) ? load('bootstrap.min.js') : initialize();
+    const task = lightRoutes.has(path) ? (lightInitialization ||= load('bootstrap.min.js')) : initialize();
     task.catch(error => {
       console.error('[Royal Step]', error);
       document.querySelector('.preloader')?.style.setProperty('display', 'none');
