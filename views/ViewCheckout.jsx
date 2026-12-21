@@ -30,10 +30,10 @@ export default function ViewCheckout(){
           const field=address.current?.querySelector('input[name="'+name+'"]');
           if(!field||field.value||field.dataset.edited==='true')return;
           field.value=value;
-          if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)field.animate([{backgroundColor:'#f0e6d8'},{backgroundColor:'transparent'}],{duration:420});
-        },index*110));
+          if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)field.animate([{backgroundColor:'#f0e6d8'},{backgroundColor:'transparent'}],{duration:300});
+        },index*70));
       });
-    },4500);
+    },2000);
     return()=>{window.clearTimeout(start);timers.forEach(t=>window.clearTimeout(t));};
   },[]);
   function go(n){setStep(n);setNotice('');setReview(false);requestAnimationFrame(()=>heading.current?.focus());}
