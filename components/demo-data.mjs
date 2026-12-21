@@ -39,9 +39,20 @@ const orderFixtures = [
   ['12 Dec','Riya S.','New',[[1,1],[3,1]]],
   ['12 Dec','Dev M.','New',[[6,2],[8,1]]],
 ];
-export const demoOrders=orderFixtures.map(([date,customer,status,items],index)=>{
+// Deterministic synthetic sales history for a larger established-store showcase.
+const dailyVolumes=[92,118,105,143,129,167,184];
+const names=['Aarav S.','Meera K.','Rohan M.','Ananya V.','Kabir P.','Ishita R.','Neha D.','Vikram J.','Diya B.','Arjun N.','Kavya T.','Aditya G.','Riya S.','Dev M.','Priya A.','Rahul B.','Simran K.','Nikhil R.'];
+const history=dailyVolumes.flatMap((volume,day)=>Array.from({length:volume},(_,i)=>{
+  const seed=day*997+i*37;
+  const first=1+seed%9;
+  const items=[[first,1+(seed%11===0?1:0)]];
+  if(seed%5<2)items.push([1+(first+seed%7)%9,1]);
+  const status=day<4?'Delivered':day<6?(i%4===0?'Shipped':'Delivered'):i%5===0?'Processing':i%3===0?'Shipped':'Delivered';
+  return [String(day+6).padStart(2,'0')+' Dec',names[(i+day*3)%names.length],status,items];
+}));
+export const demoOrders=[...history,...orderFixtures].sort((a,b)=>a[0].localeCompare(b[0])).map(([date,customer,status,items],index)=>{
   const lines=items.map(([id,quantity])=>({id,quantity,product:products.find(p=>p.id===id)}));
-  return {id:'SHX-'+(1041+index),date,customer,status,lines,total:lines.reduce((n,l)=>n+l.product.price*l.quantity,0)};
+  return {id:'SHX-'+(1041+index),date,customer,status,payment:['UPI','Card','Cash on delivery'][index%3],lines,total:lines.reduce((n,l)=>n+l.product.price*l.quantity,0)};
 });
 export function demoMetrics(orders=demoOrders,catalog=demoCatalog){
   const revenue=orders.reduce((n,o)=>n+o.total,0);
