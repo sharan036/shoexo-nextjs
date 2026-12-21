@@ -18,7 +18,7 @@ export default function ViewOrderReceived(){
        localStorage.setItem('shoexo-showcase-orders',JSON.stringify(next));
        setOrder(next.find(o=>o.id===id)||null);
      }catch{}
-   },5000);
+   },2500);
    return()=>window.clearTimeout(timer);
  },[order?.id,order?.status]);
  const current=order?stages.indexOf(order.status):0;
