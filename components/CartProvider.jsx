@@ -66,18 +66,25 @@ export function CartLine({line,compact=false}){
   </article>;
 }
 function CartDrawer(){
-  const cart=useCart(),dialog=useRef(null),rail=useRef(null),[active,setActive]=useState(0);
-  const count=cart.lines.length, index=Math.min(active,Math.max(0,count-1));
-  useEffect(()=>{const el=dialog.current;if(!el)return;if(cart.open&&!el.open)el.showModal();if(!cart.open&&el.open)el.close();},[cart.open]);
-  useEffect(()=>{if(cart.open&&rail.current)rail.current.scrollLeft=0;setActive(0);},[cart.open]);
-  function move(n){const i=Math.max(0,Math.min(count-1,index+n));const el=rail.current?.children[i];if(el){rail.current.scrollTo({left:el.getBoundingClientRect().left-rail.current.getBoundingClientRect().left+rail.current.scrollLeft,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});setActive(i);}}
+  const cart=useCart(),dialog=useRef(null);
+  const count=cart.lines.length;
+  useEffect(()=>{
+    const el=dialog.current;
+    if(!el)return;
+    if(cart.open&&!el.open)el.showModal();
+    if(!cart.open&&el.open)el.close();
+    if(!cart.open)return;
+    const previous=document.body.style.overflow;
+    document.body.style.overflow='hidden';
+    return()=>{document.body.style.overflow=previous;};
+  },[cart.open]);
   return <dialog ref={dialog} className="shoexo-bag-drawer" aria-labelledby="bag-drawer-title" data-lenis-prevent onClose={()=>cart.setOpen(false)} onClick={e=>{if(e.target===dialog.current)cart.setOpen(false);}}>
     <div className="shoexo-bag-drawer-inner">
       <div className="shoexo-bag-head"><div><span>YOUR COLLECTION</span><h2 id="bag-drawer-title">Shopping bag <small>({cart.count})</small></h2></div><button type="button" className="shoexo-bag-close" aria-label="Close shopping bag" onClick={()=>cart.setOpen(false)}>×</button></div>
-      {count?<><div className="shoexo-bag-carousel-top"><span>{index+1} / {count}</span><div><button type="button" aria-label="Previous item" disabled={index===0} onClick={()=>move(-1)}>←</button><button type="button" aria-label="Next item" disabled={index>=count-1} onClick={()=>move(1)}>→</button></div></div>
-      <div className="shoexo-bag-rail" ref={rail} onScroll={()=>{const el=rail.current;if(!el)return;let best=0,dist=Infinity;Array.from(el.children).forEach((child,i)=>{const d=Math.abs(child.getBoundingClientRect().left-el.getBoundingClientRect().left);if(d<dist){dist=d;best=i;}});setActive(best);}}>{cart.lines.map(line=><div key={line.key} className="shoexo-bag-slide"><CartLine line={line} compact/></div>)}</div>
-      <div className="shoexo-bag-dots">{cart.lines.map((line,i)=><button key={line.key} aria-label={'View item '+(i+1)} aria-current={i===index?'true':undefined} onClick={()=>move(i-index)}/>)}</div></>:<div className="shoexo-bag-empty"><img src="/images/empty-cart-image.png" alt=""/><h3>Your bag is empty</h3><p>Find your next favourite pair.</p><a className="shoexo-bag-primary" href="/products">Explore Collection</a></div>}
-      <div className="shoexo-bag-bottom"><div className="shoexo-bag-total"><span>Subtotal</span><strong>{money(cart.subtotal)}</strong></div><p>Shipping and taxes are not included.</p><a className="shoexo-bag-primary" href="/cart">View Cart →</a>{count>0&&<a className="shoexo-bag-secondary" href="/checkout">Proceed to Checkout</a>}</div>
+      <div className="shoexo-bag-drawer-list" role="region" aria-label="Items in your shopping bag" tabIndex={0}>
+        {count?cart.lines.map(line=><CartLine key={line.key} line={line} compact/>):<div className="shoexo-bag-empty"><img src="/images/empty-cart-image.png" alt=""/><h3>Your bag is empty</h3><p>Find your next favourite pair.</p><a className="shoexo-bag-primary" href="/products">Explore Collection</a></div>}
+      </div>
+      {count>0&&<div className="shoexo-bag-bottom"><div className="shoexo-bag-total"><span>Subtotal</span><strong aria-live="polite">{money(cart.subtotal)}</strong></div><p>Shipping and applicable taxes calculated at checkout.</p><a className="shoexo-bag-primary" href="/checkout">Proceed to Checkout →</a><a className="shoexo-bag-secondary" href="/cart">View Cart</a></div>}
     </div>
   </dialog>;
 }
