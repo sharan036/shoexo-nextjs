@@ -38,8 +38,7 @@ export default function DemoDashboard(){
     const timers=[1200,2200,3000].map((delay,index)=>window.setTimeout(()=>{
       try{
         const saved=JSON.parse(localStorage.getItem(key)||'[]');
-        const id='SHX-LIVE-'+(index+1);
-        if(saved.some(o=>o.id===id||o.id==='SHX-'+(3001+index)||o.simulated&&o.customer===['Nisha K.','Arjun M.','Simran S.'][index]))return;
+        const id='SHX-AUTO-'+crypto.randomUUID();
         const product=demoCatalog[[2,5,7][index]];
         const quantity=index===1?2:1;
         const order={id,customer:['Nisha K.','Arjun M.','Simran S.'][index],date:new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short'}),createdAt:new Date().toISOString(),status:'New',payment:['UPI','Card','Cash on delivery'][index],lines:[{id:product.id,quantity,product:{name:product.name,price:product.price}}],total:product.price*quantity,simulated:true};
