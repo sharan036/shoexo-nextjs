@@ -1,5 +1,4 @@
 import CartProvider from '../components/CartProvider';
-import Preloader from '../components/Preloader';
 import Topbar from '../components/Topbar';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -21,10 +20,10 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com/" />
         <link rel="preconnect" href="https://fonts.gstatic.com/" crossOrigin="anonymous" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@200..700&family=Stack+Sans+Text:wght@200..700&display=swap" />
+        <style>{'.preloader{display:none!important}'}</style>
         {stylesheets.map(file => <link key={file} rel="stylesheet" href={`/css/${file}`} />)}
       </head>
       <body>
-        <Preloader />
         <Topbar />
         <CartProvider>
           <Header />
