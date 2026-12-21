@@ -42,7 +42,7 @@ export default function ViewCheckout(){
   function submit(e){e.preventDefault();if(!cart.count)return;if(step===1){go(2);return;}if(method!=='cod'){setNotice('Online payments are currently unavailable. Please choose another payment method.');return;}if(placing.current)return;placing.current=true;
     try{
       const orders=JSON.parse(localStorage.getItem('shoexo-showcase-orders')||'[]');
-      const order={id:nextOrderNumber(orders),customer:checkoutDefaults.fname+' '+checkoutDefaults.lname,date:new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short'}),createdAt:new Date().toISOString(),status:'New',payment:'Cash on delivery',lines:cart.lines.map(({id,size,quantity,product})=>({id,size,quantity,product:{name:product.name,price:product.price}})),total,shipping};
+      const order={id:nextOrderNumber(orders),customer:[e.currentTarget.elements.fname.value,e.currentTarget.elements.lname.value].map(v=>v.trim()).join(' '),date:new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short'}),createdAt:new Date().toISOString(),status:'New',payment:'Cash on delivery',lines:cart.lines.map(({id,size,quantity,product})=>({id,size,quantity,product:{name:product.name,price:product.price}})),total,shipping};
       localStorage.setItem('shoexo-showcase-orders',JSON.stringify([...orders,order]));
       cart.clear();window.location.href='/order-received?order='+encodeURIComponent(order.id);
     }catch{placing.current=false;setNotice('Unable to save order. Please try again.');}}
