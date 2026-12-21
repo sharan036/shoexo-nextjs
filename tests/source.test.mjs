@@ -300,7 +300,8 @@ test('fictional video fixtures power stock filters and coherent dashboard totals
   assert.equal(demoOrders.length,14);
   assert.match(read('app/admin/page.jsx'),/DemoDashboard/);
   assert.match(read('components/DemoEnquiry.jsx'),/No WhatsApp message is sent/);
-  assert.match(read('views/ViewCheckout.jsx'),/Place Demo Order/);
+  assert.match(read('views/ViewCheckout.jsx'),/Continue to payment/);
+  assert.match(read('views/ViewCheckout.jsx'),/Online payments are currently unavailable/);
   assert.match(read('app/layout.jsx'),/demo-store\.css/);
 });
 
