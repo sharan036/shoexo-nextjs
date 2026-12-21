@@ -1,3 +1,9 @@
+'use client';
+import {useEffect,useState} from 'react';
+import {money} from '../components/cart-model.mjs';
+const stages=['New','Processing','Shipped','Delivered'];
 export default function ViewOrderReceived(){
-  return <main className="rs-checkout"><div className="rs-checkout-shell"><section className="rs-panel"><h1>Order status</h1><p>No confirmed order is available. Return to your shopping bag to review your items.</p><a className="rs-primary" href="/cart">Return to shopping bag</a></section></div></main>;
+ const [order,setOrder]=useState(null),[ready,setReady]=useState(false);
+ useEffect(()=>{function sync(){try{const id=new URLSearchParams(window.location.search).get('order');setOrder(JSON.parse(localStorage.getItem('shoexo-showcase-orders')||'[]').find(o=>o.id===id)||null);}catch{setOrder(null);}setReady(true);}sync();window.addEventListener('storage',sync);window.addEventListener('focus',sync);return()=>{window.removeEventListener('storage',sync);window.removeEventListener('focus',sync);};},[]);
+ return <main className="rs-checkout"><div className="rs-checkout-shell"><section className="rs-panel">{!ready?<p>Loading order…</p>:!order?<><h1>Order status</h1><p>No saved order found.</p><a href="/cart">Return to shopping bag</a></>:<><h1>Order saved</h1><p>#{order.id} · {order.date}</p><p>Saved on this device for the showcase. No payment or shipment has been initiated.</p><h2>Order progress</h2><ol className="rs-order-progress">{stages.map((s,i)=><li key={s} aria-current={s===order.status?'step':undefined} style={{fontWeight:i<=stages.indexOf(order.status)?700:400}}>{i<=stages.indexOf(order.status)?'✓':'○'} {s}</li>)}</ol><h2>Order summary</h2><div className="rs-order-items">{order.lines.map((l,i)=><article key={i}><img src={'/images/product-image-'+l.id+'.jpg'} alt=""/><div>{l.product.name}<small>{l.size} · Qty {l.quantity}</small></div><b>{money(l.product.price*l.quantity)}</b></article>)}</div><p>{order.payment} · Total {money(order.total)}</p><a className="rs-primary" href="/products">Continue shopping</a><p><a href="/admin">Owner Dashboard</a></p></>}</section></div></main>;
 }
