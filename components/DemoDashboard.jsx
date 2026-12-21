@@ -18,6 +18,20 @@ export default function DemoDashboard(){
     sync();window.addEventListener('storage',sync);window.addEventListener('focus',sync);
     return()=>{window.removeEventListener('storage',sync);window.removeEventListener('focus',sync);};
   },[]);
+  // Advance newly recorded showcase orders five seconds after dashboard arrival.
+  useEffect(()=>{
+    const pending=orders.filter(o=>o.createdAt&&o.status==='New').map(o=>o.id);
+    if(!pending.length)return;
+    const timer=window.setTimeout(()=>{
+      try{
+        const saved=JSON.parse(localStorage.getItem('shoexo-showcase-orders')||'[]');
+        const next=saved.map(o=>pending.includes(o.id)&&o.status==='New'?{...o,status:'Processing'}:o);
+        localStorage.setItem('shoexo-showcase-orders',JSON.stringify(next));
+        setOrders([...demoOrders,...next]);
+      }catch{}
+    },5000);
+    return()=>window.clearTimeout(timer);
+  },[orders]);
   function updateOrder(id,status){
     try{const saved=JSON.parse(localStorage.getItem('shoexo-showcase-orders')||'[]').map(o=>o.id===id?{...o,status}:o);localStorage.setItem('shoexo-showcase-orders',JSON.stringify(saved));setOrders([...demoOrders,...saved]);}catch{}
   }
