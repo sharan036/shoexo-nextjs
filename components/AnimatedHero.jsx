@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { products } from './product-data.mjs';
 import { slides } from './hero-data.mjs';
 import { mountHero } from './hero-motion.mjs';
 
@@ -22,7 +23,7 @@ export default function AnimatedHero() {
           </div>
           <div className="hero-content-btn shoe-hero-cta">
             <a href="/products" className="btn-default">Explore Collection</a>
-            <div className="shoe-hero-offer"><strong>75% OFF</strong><span>Limited Offer</span></div>
+            <div className="shoe-hero-offer"><strong>Up to {Math.max(...products.map(p=>Math.floor((p.original-p.price)/p.original*100)))}% OFF</strong><span>Selected styles</span></div>
           </div>
         </div>
         <div className="shoe-hero-picker" role="region" aria-roledescription="carousel" aria-label="Footwear selector" tabIndex={0} data-lenis-prevent-wheel>
