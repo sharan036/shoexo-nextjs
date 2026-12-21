@@ -20,12 +20,12 @@ export default function DemoDashboard(){
   },[]);
   // Advance newly recorded showcase orders five seconds after dashboard arrival.
   useEffect(()=>{
-    const pending=orders.filter(o=>o.createdAt&&o.status==='New').map(o=>o.id);
-    if(!pending.length)return;
+    const pending=new Map(orders.filter(o=>o.createdAt&&['New','Processing'].includes(o.status)).map(o=>[o.id,o.status]));
+    if(!pending.size)return;
     const timer=window.setTimeout(()=>{
       try{
         const saved=JSON.parse(localStorage.getItem('shoexo-showcase-orders')||'[]');
-        const next=saved.map(o=>pending.includes(o.id)&&o.status==='New'?{...o,status:'Processing'}:o);
+        const next=saved.map(o=>pending.has(o.id)&&pending.get(o.id)===o.status?{...o,status:o.status==='New'?'Processing':'Shipped'}:o);
         localStorage.setItem('shoexo-showcase-orders',JSON.stringify(next));
         setOrders([...demoOrders,...next]);
       }catch{}
