@@ -5,8 +5,8 @@ import { money } from './cart-model.mjs';
 
 const shortMoney=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 function Status({status}){return <span className="shoexo-admin-status" data-status={status}>{status}</span>;}
-function Orders({orders}){
-  return <div className="shoexo-admin-table-wrap" data-lenis-prevent><table className="shoexo-admin-table"><thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Items</th><th>Amount</th><th>Status</th></tr></thead><tbody>{orders.map(order=><tr key={order.id}><td><strong>#{order.id}</strong></td><td>{order.customer}</td><td>{order.date}</td><td>{order.lines.reduce((n,l)=>n+l.quantity,0)}</td><td>{money(order.total)}</td><td><Status status={order.status}/></td></tr>)}</tbody></table>{!orders.length&&<p className="shoexo-admin-empty">No matching orders.</p>}</div>;
+function Orders({orders,onUpdate}){
+  return <div className="shoexo-admin-table-wrap" data-lenis-prevent><table className="shoexo-admin-table"><thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Items</th><th>Amount</th><th>Payment</th><th>Status</th></tr></thead><tbody>{orders.map(order=><tr key={order.id}><td><strong>#{order.id}</strong></td><td>{order.customer}</td><td>{order.date}</td><td>{order.lines.reduce((n,l)=>n+l.quantity,0)}</td><td>{money(order.total)}</td><td>{order.payment||'—'}</td><td>{order.createdAt?<select aria-label={'Update order '+order.id} value={order.status} onChange={e=>onUpdate(order.id,e.target.value)}>{['New','Processing','Shipped','Delivered'].map(s=><option key={s}>{s}</option>)}</select>:<Status status={order.status}/>}</td></tr>)}</tbody></table>{!orders.length&&<p className="shoexo-admin-empty">No matching orders.</p>}</div>;
 }
 function Inventory({catalog}){
   return <div className="shoexo-admin-table-wrap" data-lenis-prevent><table className="shoexo-admin-table"><thead><tr><th>Product</th><th>SKU</th><th>Price</th><th>Stock</th><th>Status</th></tr></thead><tbody>{catalog.map(p=><tr key={p.id}><td><div className="shoexo-admin-product"><img src={`/images/product-image-${p.id}.jpg`} alt=""/><div><strong>{p.name}</strong><small>{p.brand}</small></div></div></td><td>{p.sku}</td><td>{money(p.price)}</td><td>{p.units} pairs</td><td><Status status={p.units===0?'Out of stock':p.units<=5?'Low stock':'In stock'}/></td></tr>)}</tbody></table>{!catalog.length&&<p className="shoexo-admin-empty">No matching products.</p>}</div>;
@@ -14,14 +14,13 @@ function Inventory({catalog}){
 export default function DemoDashboard(){
   const [tab,setTab]=useState('Overview'),[query,setQuery]=useState(''),[status,setStatus]=useState('All'),[orders,setOrders]=useState(demoOrders);
   useEffect(()=>{
-    try{
-      const draft=JSON.parse(sessionStorage.getItem('shoexo-demo-order')||'null');
-      if(draft?.id==='SHX-DEMO-1055'&&Array.isArray(draft.lines)&&draft.lines.length){
-        const lines=draft.lines.filter(l=>demoCatalog.some(p=>p.id===l.id)&&Number.isInteger(l.quantity)&&l.quantity>0).map(l=>({id:l.id,quantity:l.quantity,product:demoCatalog.find(p=>p.id===l.id)}));
-        if(lines.length)setOrders([...demoOrders,{id:draft.id,customer:'Riya S.',date:'12 Dec',status:'New',lines,total:lines.reduce((sum,l)=>sum+l.product.price*l.quantity,0)+(Number(draft.shipping)||0)}]);
-      }
-    }catch{}
+    function sync(){try{const saved=JSON.parse(localStorage.getItem('shoexo-showcase-orders')||'[]');setOrders([...demoOrders,...saved]);}catch{setOrders(demoOrders);}}
+    sync();window.addEventListener('storage',sync);window.addEventListener('focus',sync);
+    return()=>{window.removeEventListener('storage',sync);window.removeEventListener('focus',sync);};
   },[]);
+  function updateOrder(id,status){
+    try{const saved=JSON.parse(localStorage.getItem('shoexo-showcase-orders')||'[]').map(o=>o.id===id?{...o,status}:o);localStorage.setItem('shoexo-showcase-orders',JSON.stringify(saved));setOrders([...demoOrders,...saved]);}catch{}
+  }
   const metrics=useMemo(()=>demoMetrics(orders),[orders]);
   const latest=[...orders].reverse();
   const filteredOrders=latest.filter(o=>(status==='All'||o.status===status)&&`${o.id} ${o.customer}`.toLowerCase().includes(query.toLowerCase()));
@@ -37,16 +36,16 @@ export default function DemoDashboard(){
         <div className="shoexo-admin-demo-note"><strong>Demo workspace</strong><p>Sample inventory and orders. No live customer data.</p></div>
       </aside>
       <div className="shoexo-admin-main">
-        <header className="shoexo-admin-heading"><div><span className="shoexo-demo-label">Demo dashboard</span><h1>{tab==='Overview'?'Store overview':tab}</h1><p>{tab==='Overview'?'Here’s how your footwear store is performing.':tab==='Orders'?'Track sample customer orders.':'Explore product stock, prices and availability.'}</p></div><span className="shoexo-admin-period">06–12 Dec 2026</span></header>
+        <header className="shoexo-admin-heading"><div><span className="shoexo-demo-label">Demo dashboard</span><h1>{tab==='Overview'?'Store overview':tab}</h1><p>{tab==='Overview'?'Here’s how your footwear store is performing.':tab==='Orders'?'Track and update customer orders.':'Explore product stock, prices and availability.'}</p></div><span className="shoexo-admin-period">06–12 Dec 2026</span></header>
         {tab==='Overview'?<>
           <div className="shoexo-admin-kpis">{[['Total order value',shortMoney(metrics.revenue),'Sample order value'],['Total orders',orders.length,'All demo orders'],['Pairs sold',metrics.units,'Across all orders'],['Average order',shortMoney(metrics.average),'Per sample order']].map(([label,value,note])=><article key={label}><span>{label}</span><strong>{value}</strong><small>{note}</small></article>)}</div>
           <div className="shoexo-admin-panels">
             <section className="shoexo-admin-card"><div className="shoexo-admin-card-head"><div><h2>Order value</h2><p>Last 7 days · sample data</p></div><strong>{shortMoney(metrics.revenue)}</strong></div><div className="shoexo-admin-chart" role="img" aria-label={metrics.daily.map(d=>d.day+': '+shortMoney(d.total)).join(', ')}>{metrics.daily.map((d,i)=><div className="shoexo-admin-chart-col" key={d.day}><span>{shortMoney(d.total)}</span><div className="shoexo-admin-bar-track"><div className="shoexo-admin-bar" style={{'--bar-height':Math.max(2,d.total/max*100)+'%','--bar-delay':i*65+'ms'}}/></div><small>{d.day}</small></div>)}</div></section>
             <section className="shoexo-admin-card"><div className="shoexo-admin-card-head"><div><h2>Best sellers</h2><p>Pairs ordered</p></div></div><div className="shoexo-admin-top-products">{metrics.popular.slice(0,4).map(p=><div key={p.id}><img src={`/images/product-image-${p.id}.jpg`} alt=""/><span>{p.name}</span><strong>{p.sold}</strong></div>)}</div></section>
           </div>
-          <section className="shoexo-admin-card"><div className="shoexo-admin-card-head"><div><h2>Recent orders</h2><p>Latest activity in your demo store</p></div><button type="button" onClick={()=>selectTab('Orders')}>View all orders →</button></div><Orders orders={latest.slice(0,5)}/></section>
+          <section className="shoexo-admin-card"><div className="shoexo-admin-card-head"><div><h2>Recent orders</h2><p>Latest order activity</p></div><button type="button" onClick={()=>selectTab('Orders')}>View all orders →</button></div><Orders orders={latest.slice(0,5)} onUpdate={updateOrder}/></section>
           <section className="shoexo-admin-card"><div className="shoexo-admin-card-head"><div><h2>Low-stock alerts <span className="shoexo-admin-alert">{metrics.low.length}</span></h2><p>Sample products with 5 pairs or fewer</p></div><button type="button" onClick={()=>{selectTab('Inventory');setStatus('Low stock');}}>View inventory →</button></div><Inventory catalog={metrics.low}/></section>
-        </>:<section className="shoexo-admin-card"><div className="shoexo-admin-filter"><input type="search" aria-label={tab==='Orders'?'Search orders':'Search products'} placeholder={tab==='Orders'?'Search order or customer…':'Search product, SKU or brand…'} value={query} onChange={e=>setQuery(e.target.value)}/><select aria-label="Filter status" value={status} onChange={e=>setStatus(e.target.value)}>{(tab==='Orders'?['All','New','Processing','Shipped','Delivered']:['All','In stock','Low stock']).map(value=><option key={value}>{value}</option>)}</select></div>{tab==='Orders'?<Orders orders={filteredOrders}/>:<Inventory catalog={filteredProducts}/>}</section>}
+        </>:<section className="shoexo-admin-card"><div className="shoexo-admin-filter"><input type="search" aria-label={tab==='Orders'?'Search orders':'Search products'} placeholder={tab==='Orders'?'Search order or customer…':'Search product, SKU or brand…'} value={query} onChange={e=>setQuery(e.target.value)}/><select aria-label="Filter status" value={status} onChange={e=>setStatus(e.target.value)}>{(tab==='Orders'?['All','New','Processing','Shipped','Delivered']:['All','In stock','Low stock']).map(value=><option key={value}>{value}</option>)}</select></div>{tab==='Orders'?<Orders orders={filteredOrders} onUpdate={updateOrder}/>:<Inventory catalog={filteredProducts}/>}</section>}
       </div>
     </div>
   </main>;
