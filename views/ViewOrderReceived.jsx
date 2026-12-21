@@ -5,6 +5,20 @@ const stages=['New','Processing','Shipped','Delivered'];
 export default function ViewOrderReceived(){
  const [order,setOrder]=useState(null),[ready,setReady]=useState(false);
  useEffect(()=>{function sync(){try{const id=new URLSearchParams(window.location.search).get('order');setOrder(JSON.parse(localStorage.getItem('shoexo-showcase-orders')||'[]').find(o=>o.id===id)||null);}catch{setOrder(null);}setReady(true);}sync();window.addEventListener('storage',sync);window.addEventListener('focus',sync);return()=>{window.removeEventListener('storage',sync);window.removeEventListener('focus',sync);};},[]);
+ // Keep the receipt interactive even when the owner dashboard has not been opened.
+ useEffect(()=>{
+   if(!order?.id||order.status!=='New')return;
+   const id=order.id;
+   const timer=window.setTimeout(()=>{
+     try{
+       const saved=JSON.parse(localStorage.getItem('shoexo-showcase-orders')||'[]');
+       const next=saved.map(o=>o.id===id&&o.status==='New'?{...o,status:'Processing'}:o);
+       localStorage.setItem('shoexo-showcase-orders',JSON.stringify(next));
+       setOrder(next.find(o=>o.id===id)||null);
+     }catch{}
+   },5000);
+   return()=>window.clearTimeout(timer);
+ },[order?.id,order?.status]);
  const current=order?stages.indexOf(order.status):0;
  return <main className="rs-checkout rs-receipt"><div className="rs-checkout-shell">
  {!ready?<section className="rs-panel rs-receipt-hero" aria-busy="true"><h1>Order details</h1><p>Retrieving your order…</p></section>:!order?<section className="rs-panel"><h1>Order status</h1><p>No saved order found.</p><a href="/cart">Return to shopping bag</a></section>:<>
