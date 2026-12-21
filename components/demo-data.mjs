@@ -46,7 +46,7 @@ export const demoOrders=orderFixtures.map(([date,customer,status,items],index)=>
 export function demoMetrics(orders=demoOrders,catalog=demoCatalog){
   const revenue=orders.reduce((n,o)=>n+o.total,0);
   const units=orders.reduce((n,o)=>n+o.lines.reduce((a,l)=>a+l.quantity,0),0);
-  const daily=Array.from({length:7},(_,i)=>{const day=String(i+6).padStart(2,'0')+' Dec';return {day,total:orders.filter(o=>o.date===day).reduce((n,o)=>n+o.total,0)};});
+  const days=[...new Set(orders.map(o=>o.date))]; const daily=days.map(day=>({day,total:orders.filter(o=>o.date===day).reduce((n,o)=>n+o.total,0)}));
   const popular=catalog.map(p=>({...p,sold:orders.reduce((n,o)=>n+o.lines.filter(l=>l.id===p.id).reduce((a,l)=>a+l.quantity,0),0)})).sort((a,b)=>b.sold-a.sold);
   return {revenue,units,average:orders.length?revenue/orders.length:0,daily,popular,low:catalog.filter(p=>p.units<=5)};
 }
