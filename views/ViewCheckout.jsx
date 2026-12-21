@@ -1,5 +1,5 @@
 'use client';
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useCart } from '../components/CartProvider';
 import { money } from '../components/cart-model.mjs';
 
@@ -16,12 +16,26 @@ const methods=[
   ['cod','Cash on delivery','Pay at the time of delivery','fa-money-bill-wave']
 ];
 function Field({label,name,type='text',autoComplete,pattern,optional=false,wide=false,inputMode}){
-  return <label className={wide?'rs-field rs-wide':'rs-field'}><span>{label}{optional?' (optional)':''}</span><input name={name} defaultValue={checkoutDefaults[name] ?? ''} type={type} autoComplete={autoComplete} pattern={pattern} inputMode={inputMode} required={!optional}/></label>;
+  return <label className={wide?'rs-field rs-wide':'rs-field'}><span>{label}{optional?' (optional)':''}</span><input name={name} onInput={e=>{e.currentTarget.dataset.edited="true";}} defaultValue="" type={type} autoComplete={autoComplete} pattern={pattern} inputMode={inputMode} required={!optional}/></label>;
 }
 export default function ViewCheckout(){
   const cart=useCart(), [step,setStep]=useState(1),[method,setMethod]=useState('cod'),[shipping,setShipping]=useState(0),[notice,setNotice]=useState(''),[review,setReview]=useState(false);
   const address=useRef(null), heading=useRef(null), placing=useRef(false);
   const total=cart.subtotal+shipping;
+  useEffect(()=>{
+    const timers=[];
+    const start=window.setTimeout(()=>{
+      Object.entries(checkoutDefaults).forEach(([name,value],index)=>{
+        timers.push(window.setTimeout(()=>{
+          const field=address.current?.querySelector('input[name="'+name+'"]');
+          if(!field||field.value||field.dataset.edited==='true')return;
+          field.value=value;
+          if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)field.animate([{backgroundColor:'#f0e6d8'},{backgroundColor:'transparent'}],{duration:420});
+        },index*110));
+      });
+    },4500);
+    return()=>{window.clearTimeout(start);timers.forEach(t=>window.clearTimeout(t));};
+  },[]);
   function go(n){setStep(n);setNotice('');setReview(false);requestAnimationFrame(()=>heading.current?.focus());}
   function submit(e){e.preventDefault();if(!cart.count)return;if(step===1){go(2);return;}if(method!=='cod'){setNotice('Online payments are currently unavailable. Please choose another payment method.');return;}if(placing.current)return;placing.current=true;
     try{
